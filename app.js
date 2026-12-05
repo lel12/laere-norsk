@@ -8,7 +8,7 @@
  */
 (() => {
   const S = window.LaereScheduler;
-  const APP_VERSION = "1.2.2";
+  const APP_VERSION = "1.2.3";
   const DB_NAME = "NorveguMacibuDB";
   const DB_VERSION = 2;
   const STORE_PROG = "progress";

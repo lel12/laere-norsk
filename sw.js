@@ -4,7 +4,7 @@
  * - Only cleans up caches belonging to `laere-norsk-*` so other apps on the same origin are never touched.
  */
 const CACHE_PREFIX = "laere-norsk-";
-const CACHE_NAME = "laere-norsk-v1.2.2";
+const CACHE_NAME = "laere-norsk-v1.2.3";
 const CORE_ASSETS = [
   "./",
   "./index.html",

@@ -5,3 +5,7 @@
 voice_model/
 __pycache__/
 CHECK 50 WORDS.html
+
+CHECK WORDS.html
+audit_*.json
+AUDIT REVIEW.html
