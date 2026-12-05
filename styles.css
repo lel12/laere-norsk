@@ -124,6 +124,63 @@ main {
   font-weight: 700;
 }
 
+.kind-pill {
+  background: var(--blue-bg);
+  color: var(--blue);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.kind-pill.hard {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.dict-toolbar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.ext-lookup {
+  padding: 0.9rem 1rem;
+  background: #F4F8FD;
+  border-color: #BDD5F0;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0.65rem 0 0.25rem;
+}
+
+.text-field {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 1.05rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+.text-field:focus {
+  outline: none;
+  border-color: var(--emerald);
+}
+
+.btn-danger-soft {
+  background: #FDECEC;
+  color: #9B1C1C;
+  border-color: #F5B5B5;
+}
+
 .counter {
   color: var(--muted);
   font-size: 0.95rem;

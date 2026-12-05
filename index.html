@@ -16,46 +16,33 @@
   </header>
 
   <main>
-    <!-- SCREEN 1: LEARN (Anki-style Active Recall) -->
+    <!-- SCREEN 1: LEARN (Spoiler-free Active Recall + Gentle Zero-Guilt Retention) -->
     <section id="screen-learn" class="screen active" aria-label="Mācīties">
       <div class="mode-bar" role="tablist">
-        <button id="mode-new" class="mode-btn active" type="button">Jaunie (<span id="cnt-new">0</span>)</button>
+        <button id="mode-session" class="mode-btn active" type="button">Mācīties</button>
         <button id="mode-hard" class="mode-btn" type="button">Grūtie (<span id="cnt-hard">0</span>)</button>
         <button id="mode-known" class="mode-btn" type="button">Zināmie (<span id="cnt-known">0</span>)</button>
       </div>
 
       <div id="learnCard" class="card">
         <div class="meta-row">
-          <span id="cardTopic" class="topic-pill">...</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+            <span id="cardTopic" class="topic-pill">...</span>
+            <span id="cardKindPill" class="kind-pill" style="display:none"></span>
+          </div>
           <span id="cardPos" class="counter">0 / 0</span>
         </div>
 
-        <!-- FRONT OF CARD: Norwegian word + word audio + Norwegian example + example audio (ZERO Latvian spoilers!) -->
+        <!-- FRONT OF CARD: ONLY the Norwegian word + normal/slow audio (ZERO spoilers!) -->
         <div id="cardNb" class="nb-word">Ielādē...</div>
 
-        <div class="audio-row">
+        <div id="wordAudioRow" class="audio-row">
           <button id="btnPlayWord" class="btn btn-audio" type="button">🔊 Klausīties</button>
           <button id="btnPlaySlow" class="btn btn-slow" type="button">🐢 Lēnāk</button>
         </div>
 
-        <div class="example-box">
-          <div class="lv-label">Piemērs norvēģiski</div>
-          <p id="cardExNb" class="example-nb">...</p>
-          <button id="btnPlaySent" class="btn btn-sent-audio" type="button">🔊 Klausīties teikumu</button>
-        </div>
-
-        <!-- BACK OF CARD (HIDDEN & EMPTY IN DOM UNTIL 'Parādīt atbildi' IS TAPPED!) -->
-        <div id="answerReveal" class="answer-reveal" style="display:none">
-          <div class="lv-box">
-            <div class="lv-label">Atbilde latviski</div>
-            <div id="cardLv" class="lv-word"></div>
-            <div id="cardStatusBadge"></div>
-          </div>
-          <div class="lv-sent-box">
-            <div class="lv-label">Teikuma tulkojums</div>
-            <p id="cardExLv" class="example-lv"></p>
-          </div>
-        </div>
+        <!-- BACK OF CARD: Dynamically created ONLY after tapping 'Parādīt atbildi' (empty in DOM before tap!) -->
+        <div id="answerMount"></div>
       </div>
 
       <!-- ACTION ZONE 1: BEFORE REVEAL -->
@@ -72,20 +59,54 @@
       </div>
 
       <div id="learnEmpty" class="card empty-box" style="display:none">
-        <h2 id="emptyTitle">Šeit visi vārdi izskatīti!</h2>
+        <h2 id="emptyTitle">Lieliski! Šī daļa pabeigta.</h2>
         <p id="emptyDesc" class="calm-note">Mācies savā tempā — bez steigas.</p>
         <div style="margin-top:1rem">
-          <button id="btnSwitchAll" class="btn btn-known" type="button" style="width:100%">Skatīt citus vārdus</button>
+          <button id="btnContinueSession" class="btn btn-known" type="button" style="width:100%">Turpināt mācīties</button>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 2: DICTIONARY / SEARCH -->
+    <!-- SCREEN 2: DICTIONARY / SEARCH + ADD OWN WORD -->
     <section id="screen-search" class="screen" aria-label="Vārdnīca">
       <div class="search-wrap">
         <input id="searchInput" class="search-input" type="search" placeholder="Meklēt norvēģu vai latviešu vārdu..." autocomplete="off">
         <button id="btnClearSearch" class="btn btn-clear" type="button" aria-label="Notīrīt">✕</button>
       </div>
+
+      <div class="dict-toolbar">
+        <button id="btnOpenAdd" class="btn btn-known" type="button" style="flex:1 1 11rem">＋ Pievienot savu vārdu</button>
+        <button id="btnFilterMine" class="btn btn-slow" type="button" style="flex:1 1 8rem">Mani vārdi (<span id="cnt-custom">0</span>)</button>
+      </div>
+
+      <!-- External full dictionary lookup bar (appears whenever a word is typed in Search!) -->
+      <div id="extLookupBox" class="card ext-lookup" style="display:none">
+        <p class="calm-note" style="margin:0 0 0.6rem">Meklēt "<b id="extQueryLabel"></b>" pilnajā norvēģu–latviešu vārdnīcā (nepieciešams internets):</p>
+        <div class="audio-row" style="margin-bottom:0">
+          <a id="linkGlosbe" class="btn btn-audio" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🔎 Glosbe vārdnīca</a>
+          <a id="linkGTrans" class="btn btn-slow" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🌐 Google tulkotājs</a>
+        </div>
+      </div>
+
+      <!-- Simple 2-box Add Custom Word Panel -->
+      <div id="addWordPanel" class="card" style="display:none">
+        <h2 style="margin:0 0 0.7rem; font-size:1.25rem">Pievienot savu vārdu</h2>
+        <label class="field-label" for="customNb">Norvēģu vārds</label>
+        <input id="customNb" class="text-field" type="text" placeholder="piem., kake" autocomplete="off">
+
+        <label class="field-label" for="customLv">Nozīme latviski</label>
+        <input id="customLv" class="text-field" type="text" placeholder="piem., kūka" autocomplete="off">
+
+        <label class="field-label" for="customEx">Piemērs (nav obligāti)</label>
+        <input id="customEx" class="text-field" type="text" placeholder="piem., God kake!" autocomplete="off">
+
+        <div class="action-grid" style="margin-top:0.85rem">
+          <button id="btnSaveCustom" class="btn btn-known" type="button">✓ Saglabāt vārdu</button>
+          <button id="btnCancelCustom" class="btn btn-skip" type="button" style="flex:1 1 7rem">Atcelt</button>
+        </div>
+        <div id="customMsg" class="backup-msg" role="status"></div>
+      </div>
+
       <p id="searchCount" class="calm-note" style="margin-bottom:0.7rem"></p>
       <div id="dictList"></div>
     </section>
@@ -108,13 +129,13 @@
             <div class="stat-label">Kopā vārdu</div>
           </div>
         </div>
-        <p class="calm-note">Mācies savā tempā — nav termiņu un nav sēriju spiediena.</p>
+        <p class="calm-note">Mācies savā tempā — vārdi atgriežas mierīgā atkārtojumā, bez steigas un bez sēriju spiediena.</p>
       </div>
 
       <div class="card">
         <h2 style="margin:0 0 0.5rem; font-size:1.3rem">Drošības kopija</h2>
         <p class="calm-note" style="margin-bottom:0.9rem">
-          Saglabā failu savā tālrunī (piemēram, Lejupielādēs vai Google Diskā), lai progress nekad nepazustu.
+          Saglabā gan savu progresu, gan paša pievienotos vārdus vienā failā.
         </p>
         <div class="backup-actions">
           <button id="btnExport" class="btn btn-known" type="button">💾 Saglabāt kopiju</button>
@@ -136,6 +157,7 @@
     <button id="nav-backup" class="nav-btn" type="button"><span class="nav-icon">💾</span>Kopija</button>
   </nav>
 
+  <script src="./scheduler.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
