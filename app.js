@@ -8,7 +8,9 @@
  */
 (() => {
   const S = window.LaereScheduler;
-  const APP_VERSION = "1.2.5";
+  const APP_VERSION = "1.2.6";
+  const AUDIO_CACHE_NAME = "laere-norsk-audio-v1";
+  const SS_SW_RELOAD_KEY = "laere_norsk_sw_reload_ts_v1";
   const DB_NAME = "NorveguMacibuDB";
   const DB_VERSION = 2;
   const STORE_PROG = "progress";
@@ -37,6 +39,7 @@
   let revealed = false;
   let lastUndo = null;
   let actionBusy = false;
+  let pendingSwReload = false;
   const audioPlayer = typeof Audio !== "undefined" ? new Audio() : null;
   let expandedDictId = null;
   let filterMineOnly = false;
@@ -739,6 +742,7 @@
       if (currentMode === "session") sessionIdx += 1;
       else browseIdx = (browseIdx + 1) % Math.max(1, browseList(currentMode).length);
       renderLearn();
+      flushPendingSwReload();
     };
 
     document.getElementById("btnSkipPre").onclick = advance;
@@ -759,6 +763,7 @@
         activeKey = null;
         renderLearn();
         renderSearch();
+        flushPendingSwReload();
       } finally {
         actionBusy = false;
         setStudyButtonsDisabled(false);
@@ -785,6 +790,7 @@
         activeKey = null;
         renderLearn();
         renderSearch();
+        flushPendingSwReload();
       } finally {
         actionBusy = false;
         setStudyButtonsDisabled(false);
@@ -997,19 +1003,33 @@
     if (valid === "backup") updateCounts();
   }
 
+  function safeOneShotReload() {
+    try {
+      const lastTs = parseInt(sessionStorage.getItem(SS_SW_RELOAD_KEY) || "0", 10);
+      if (Date.now() - lastTs < 15000) return; // Guard against reload loops
+      sessionStorage.setItem(SS_SW_RELOAD_KEY, String(Date.now()));
+    } catch {}
+    window.location.reload();
+  }
+
+  function flushPendingSwReload() {
+    if (pendingSwReload && !revealed) {
+      pendingSwReload = false;
+      safeOneShotReload();
+    }
+  }
+
   async function verifyOfflineCacheReady() {
     const pill = document.getElementById("offlineStatus");
     if (!("caches" in window)) return;
     try {
-      const keys = await caches.keys();
-      const activeCache = keys.find((k) => k.startsWith("laere-norsk-"));
-      if (!activeCache) return;
-      const cache = await caches.open(activeCache);
-      const cachedReqs = await cache.keys();
-      const mp3Count = cachedReqs.filter((r) => r.url.endsWith(".mp3")).length;
       const totalNeeded = pack.words.length * 2;
-      if (totalNeeded > 0 && mp3Count >= totalNeeded) pill.textContent = "Bezsaistē gatavs ✓";
-      else if (totalNeeded > 0) pill.textContent = `Sagatavo bezsaisti (${mp3Count}/${totalNeeded})...`;
+      if (totalNeeded <= 0) return;
+      const audioCache = await caches.open(AUDIO_CACHE_NAME);
+      const cachedReqs = await audioCache.keys();
+      const mp3Count = cachedReqs.filter((r) => r.url.endsWith(".mp3")).length;
+      if (mp3Count >= totalNeeded) pill.textContent = "Bezsaistē gatavs ✓";
+      else pill.textContent = `Sagatavo bezsaisti (${mp3Count}/${totalNeeded})...`;
     } catch {}
   }
 
@@ -1019,15 +1039,43 @@
       pill.textContent = "Bezsaistes režīms";
       return;
     }
+
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController) return; // Never reload on very first install
+      if (revealed) {
+        pendingSwReload = true; // Never interrupt mid-card answer!
+      } else {
+        safeOneShotReload();
+      }
+    });
+
     navigator.serviceWorker.addEventListener("message", (ev) => {
       const d = ev.data || {};
       if (d.type === "CACHE_PROGRESS") pill.textContent = `Sagatavo bezsaisti (${d.done}/${d.total})...`;
       else if (d.type === "CACHE_READY") pill.textContent = "Bezsaistē gatavs ✓";
     });
+
     try {
-      await navigator.serviceWorker.register("./sw.js");
+      const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+      let lastCheck = 0;
+      const checkUpdate = () => {
+        const now = Date.now();
+        if (now - lastCheck < 30000) return;
+        lastCheck = now;
+        reg.update().catch(() => {});
+      };
+      checkUpdate();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") checkUpdate();
+      });
+      window.addEventListener("focus", checkUpdate);
+      window.addEventListener("pageshow", checkUpdate);
+
       await navigator.serviceWorker.ready;
       await verifyOfflineCacheReady();
+      const activeSw = reg.active || navigator.serviceWorker.controller;
+      if (activeSw) activeSw.postMessage({ type: "FILL_MISSING_AUDIO" });
     } catch {
       pill.textContent = "Darbojas lokāli";
     }
