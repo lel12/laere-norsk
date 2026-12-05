@@ -1,0 +1,7 @@
+# Keep dev scripts, backups, and large 63 MB TTS model OFF GitHub Pages!
+*.py
+*.bat
+*.bak*
+voice_model/
+__pycache__/
+CHECK 50 WORDS.html

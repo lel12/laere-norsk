@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15614B">
+  <title>LÆRE NORSK</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>🇳🇴 LÆRE NORSK</h1>
+    <span id="offlineStatus" class="offline-pill">Sagatavo bezsaisti...</span>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: LEARN (Anki-style Active Recall) -->
+    <section id="screen-learn" class="screen active" aria-label="Mācīties">
+      <div class="mode-bar" role="tablist">
+        <button id="mode-new" class="mode-btn active" type="button">Jaunie (<span id="cnt-new">0</span>)</button>
+        <button id="mode-hard" class="mode-btn" type="button">Grūtie (<span id="cnt-hard">0</span>)</button>
+        <button id="mode-known" class="mode-btn" type="button">Zināmie (<span id="cnt-known">0</span>)</button>
+      </div>
+
+      <div id="learnCard" class="card">
+        <div class="meta-row">
+          <span id="cardTopic" class="topic-pill">...</span>
+          <span id="cardPos" class="counter">0 / 0</span>
+        </div>
+
+        <!-- FRONT OF CARD: Norwegian word + word audio + Norwegian example + example audio (ZERO Latvian spoilers!) -->
+        <div id="cardNb" class="nb-word">Ielādē...</div>
+
+        <div class="audio-row">
+          <button id="btnPlayWord" class="btn btn-audio" type="button">🔊 Klausīties</button>
+          <button id="btnPlaySlow" class="btn btn-slow" type="button">🐢 Lēnāk</button>
+        </div>
+
+        <div class="example-box">
+          <div class="lv-label">Piemērs norvēģiski</div>
+          <p id="cardExNb" class="example-nb">...</p>
+          <button id="btnPlaySent" class="btn btn-sent-audio" type="button">🔊 Klausīties teikumu</button>
+        </div>
+
+        <!-- BACK OF CARD (HIDDEN & EMPTY IN DOM UNTIL 'Parādīt atbildi' IS TAPPED!) -->
+        <div id="answerReveal" class="answer-reveal" style="display:none">
+          <div class="lv-box">
+            <div class="lv-label">Atbilde latviski</div>
+            <div id="cardLv" class="lv-word"></div>
+            <div id="cardStatusBadge"></div>
+          </div>
+          <div class="lv-sent-box">
+            <div class="lv-label">Teikuma tulkojums</div>
+            <p id="cardExLv" class="example-lv"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION ZONE 1: BEFORE REVEAL -->
+      <div id="preRevealActions" class="action-grid">
+        <button id="btnReveal" class="btn btn-reveal" type="button">👁️ Parādīt atbildi</button>
+        <button id="btnSkipPre" class="btn btn-skip" type="button">Nākamais vārds →</button>
+      </div>
+
+      <!-- ACTION ZONE 2: AFTER REVEAL -->
+      <div id="postRevealActions" class="action-grid" style="display:none">
+        <button id="btnKnown" class="btn btn-known" type="button">✓ Zinu</button>
+        <button id="btnHard" class="btn btn-hard" type="button">☆ Vēl grūti</button>
+        <button id="btnNext" class="btn btn-skip" type="button">Nākamais vārds →</button>
+      </div>
+
+      <div id="learnEmpty" class="card empty-box" style="display:none">
+        <h2 id="emptyTitle">Šeit visi vārdi izskatīti!</h2>
+        <p id="emptyDesc" class="calm-note">Mācies savā tempā — bez steigas.</p>
+        <div style="margin-top:1rem">
+          <button id="btnSwitchAll" class="btn btn-known" type="button" style="width:100%">Skatīt citus vārdus</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: DICTIONARY / SEARCH -->
+    <section id="screen-search" class="screen" aria-label="Vārdnīca">
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="Meklēt norvēģu vai latviešu vārdu..." autocomplete="off">
+        <button id="btnClearSearch" class="btn btn-clear" type="button" aria-label="Notīrīt">✕</button>
+      </div>
+      <p id="searchCount" class="calm-note" style="margin-bottom:0.7rem"></p>
+      <div id="dictList"></div>
+    </section>
+
+    <!-- SCREEN 3: BACKUP & PROGRESS -->
+    <section id="screen-backup" class="screen" aria-label="Kopija">
+      <div class="card">
+        <h2 style="margin:0 0 0.75rem; font-size:1.3rem">Mans progress</h2>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div id="statKnown" class="stat-num">0</div>
+            <div class="stat-label">Zināmie vārdi</div>
+          </div>
+          <div class="stat-box">
+            <div id="statHard" class="stat-num" style="color:var(--amber)">0</div>
+            <div class="stat-label">Grūtie vārdi</div>
+          </div>
+          <div class="stat-box">
+            <div id="statTotal" class="stat-num" style="color:var(--blue)">0</div>
+            <div class="stat-label">Kopā vārdu</div>
+          </div>
+        </div>
+        <p class="calm-note">Mācies savā tempā — nav termiņu un nav sēriju spiediena.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 0.5rem; font-size:1.3rem">Drošības kopija</h2>
+        <p class="calm-note" style="margin-bottom:0.9rem">
+          Saglabā failu savā tālrunī (piemēram, Lejupielādēs vai Google Diskā), lai progress nekad nepazustu.
+        </p>
+        <div class="backup-actions">
+          <button id="btnExport" class="btn btn-known" type="button">💾 Saglabāt kopiju</button>
+          <button id="btnImportTrigger" class="btn btn-audio" type="button">📂 Atjaunot kopiju</button>
+          <input id="importFile" type="file" accept=".json,application/json" style="display:none">
+        </div>
+        <div id="backupMsg" class="backup-msg" role="status"></div>
+      </div>
+
+      <div class="card">
+        <p id="packInfo" class="calm-note" style="margin:0"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Izvēlne">
+    <button id="nav-learn" class="nav-btn active" type="button"><span class="nav-icon">📖</span>Mācīties</button>
+    <button id="nav-search" class="nav-btn" type="button"><span class="nav-icon">🔎</span>Vārdnīca</button>
+    <button id="nav-backup" class="nav-btn" type="button"><span class="nav-icon">💾</span>Kopija</button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>

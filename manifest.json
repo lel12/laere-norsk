@@ -1,0 +1,16 @@
+{
+  "name": "LÆRE NORSK",
+  "short_name": "LÆRE NORSK",
+  "description": "Mierīga norvēģu valodas (Bokmål) mācīšanās lietotne latviešu valodā — darbojas bez interneta.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F0",
+  "theme_color": "#15614B",
+  "lang": "lv",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
