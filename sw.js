@@ -8,7 +8,7 @@
  */
 const APP_CACHE_PREFIX = "laere-norsk-app-";
 const LEGACY_CACHE_PREFIX = "laere-norsk-v";
-const APP_CACHE = "laere-norsk-app-v1.2.6";
+const APP_CACHE = "laere-norsk-app-v1.2.7";
 const AUDIO_CACHE = "laere-norsk-audio-v1";
 
 const CORE_ASSETS = [
@@ -117,17 +117,27 @@ async function fillMissingAudio() {
     }
 
     await notifyClients({ type: "CACHE_PROGRESS", done, total });
-    for (let i = 0; i < missing.length; i += 8) {
-      const batch = missing.slice(i, i + 8);
+    for (let i = 0; i < missing.length; i += 4) {
+      const batch = missing.slice(i, i + 4);
       await Promise.all(
         batch.map(async (u) => {
-          try {
-            const resp = await fetch(u);
-            if (resp && resp.ok && resp.status === 200 && resp.type === "basic") {
-              await audioCache.put(u, resp);
-              done += 1;
+          for (let attempt = 0; attempt < 2; attempt += 1) {
+            try {
+              const resp = await fetch(u);
+              if (resp && resp.ok && resp.status === 200 && resp.type === "basic") {
+                await audioCache.put(u, resp);
+                done += 1;
+                return;
+              }
+              if (resp && (resp.status === 429 || resp.status === 503)) {
+                await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+                continue;
+              }
+              return;
+            } catch {
+              return;
             }
-          } catch {}
+          }
         })
       );
       await notifyClients({ type: "CACHE_PROGRESS", done, total });

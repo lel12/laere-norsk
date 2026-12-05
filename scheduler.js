@@ -1,4 +1,4 @@
-/* Pure, testable Zero-Guilt Spaced-Repetition Scheduler for LÆRE NORSK (v1.2.0).
+/* Pure, testable Zero-Guilt Spaced-Repetition Scheduler for LÆRE NORSK (v1.2.7).
  * Works identically in browser (window.LaereScheduler) and Node.js tests (module.exports).
  *
  * Rules agreed by the 5-AI Family Council:
@@ -8,10 +8,19 @@
  *  - Rating 'known' advances the ladder ONLY on the first rating of the local calendar day when due/new.
  *  - Each mini-session caps at 10 cards with reserved slots (up to 4 due hard, 3 due known refreshers,
  *    3 new words), filling empty slots calmly so a 2-week break NEVER creates a stressful overdue wall!
+ *  - Topic Interleaving (v1.2.7): Survival basics (nb_0001..nb_0010) arrive first for new learners;
+ *    all other unseen words are mixed round-robin across topics (seeded) so no wall of one category
+ *    appears, and the chosen 10-card sitting is ordered to avoid back-to-back same-topic cards
+ *    whenever the selected mix permits (never dropping due cards or looping).
  */
 (function (root) {
   const LADDER = [3, 7, 14, 30, 60];
   const DAY_MS = 24 * 60 * 60 * 1000;
+  const SURVIVAL_ORDER = [
+    "nb_0001", "nb_0002", "nb_0003", "nb_0004", "nb_0005",
+    "nb_0006", "nb_0007", "nb_0008", "nb_0009", "nb_0010",
+  ];
+  const SURVIVAL_SET = new Set(SURVIVAL_ORDER);
 
   function localDayKey(nowMs) {
     const d = new Date(nowMs);
@@ -24,8 +33,111 @@
   function safeTime(iso, fallbackMs, nowMs) {
     const t = Date.parse(iso || "");
     if (!Number.isFinite(t)) return fallbackMs;
-    // Clamp bogus future clocks cleanly to now
     return Math.min(t, nowMs);
+  }
+
+  /** Deterministic PRNG (Mulberry32) so seeded topic mixing is reproducible & testable. */
+  function makeRng(seed) {
+    let a = (Number(seed) >>> 0) || 1337;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffleInPlace(arr, rng) {
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  /** Round-robin mix unseen words across categories while keeping survival basics first. */
+  function interleaveFreshByCategory(freshItems, seed) {
+    const survival = [];
+    const rest = [];
+    for (const item of freshItems) {
+      if (SURVIVAL_SET.has(item.word.id)) survival.push(item);
+      else rest.push(item);
+    }
+    survival.sort((a, b) => SURVIVAL_ORDER.indexOf(a.word.id) - SURVIVAL_ORDER.indexOf(b.word.id));
+
+    if (rest.length <= 1) return [...survival, ...rest];
+
+    const rng = makeRng(seed);
+    const byCat = new Map();
+    for (const item of rest) {
+      const cat = item.word.category || "Citi";
+      if (!byCat.has(cat)) byCat.set(cat, []);
+      byCat.get(cat).push(item);
+    }
+
+    const catNames = Array.from(byCat.keys());
+    shuffleInPlace(catNames, rng);
+    for (const cat of catNames) {
+      shuffleInPlace(byCat.get(cat), rng);
+    }
+
+    const mixed = [];
+    let progressMade = true;
+    while (progressMade) {
+      progressMade = false;
+      for (const cat of catNames) {
+        const bucket = byCat.get(cat);
+        if (bucket.length > 0) {
+          mixed.push(bucket.shift());
+          progressMade = true;
+        }
+      }
+    }
+    return [...survival, ...mixed];
+  }
+
+  /** Order selected sitting items to minimize adjacent same-topic cards (0 repeats whenever possible). */
+  function spaceTopicsInSitting(selectedItems) {
+    if (selectedItems.length <= 1) return selectedItems.slice();
+
+    const kindRank = { hard: 0, review: 1, new: 2 };
+    const remaining = selectedItems.slice();
+    const out = [];
+    let prevCat = null;
+
+    while (remaining.length > 0) {
+      const counts = new Map();
+      for (const it of remaining) {
+        const c = it.word.category || "Citi";
+        counts.set(c, (counts.get(c) || 0) + 1);
+      }
+
+      // Prefer cards whose category differs from previous; among those pick largest remaining category
+      // (mathematically guarantees 0 adjacent repeats whenever max category count <= ceil(N/2)!).
+      let bestIdx = -1;
+      let bestScore = -1;
+      for (let i = 0; i < remaining.length; i += 1) {
+        const it = remaining[i];
+        const cat = it.word.category || "Citi";
+        const diffBonus = cat !== prevCat ? 1000 : 0;
+        const countScore = (counts.get(cat) || 0) * 10;
+        // Mild tie-break favoring survival basics first when starting, then hard/review/new variety
+        const survBonus = SURVIVAL_SET.has(it.word.id) ? 4 : 0;
+        const kindBonus = 3 - (kindRank[it.kind] ?? 2);
+        const score = diffBonus + countScore + survBonus + kindBonus;
+        if (score > bestScore) {
+          bestScore = score;
+          bestIdx = i;
+        }
+      }
+      const chosen = remaining.splice(bestIdx, 1)[0];
+      out.push(chosen);
+      prevCat = chosen.word.category || "Citi";
+    }
+    return out;
   }
 
   /** Normalize any v1.0 / v1.1 / v1.2 progress record cleanly on read (preserving unknown fields). */
@@ -42,7 +154,6 @@
       interval = status === "hard" ? 1 : 3;
     }
     if (!Number.isFinite(dueMs)) {
-      // Legacy v1.1 migration: hard = due now, known = updated_at + 3 days
       dueMs = status === "hard" ? nowMs : (updatedMs + 3 * DAY_MS);
     }
 
@@ -72,8 +183,6 @@
       };
     }
 
-    // rating === "known"
-    // If this was a same-sitting hard retry, keep it calm (do NOT fling it weeks ahead!)
     if (isSessionRetry) {
       return {
         ...(prev || {}),
@@ -93,11 +202,9 @@
     if (wasNew || prev.status === "hard") {
       nextInterval = LADDER[0]; // 3 days
     } else if (wasDue && !alreadyRatedToday) {
-      // Advance one rung up the calm ladder: 3 -> 7 -> 14 -> 30 -> 60
       const idx = LADDER.findIndex((d) => d > prev.interval_days);
       nextInterval = idx >= 0 ? LADDER[idx] : LADDER[LADDER.length - 1];
     } else {
-      // Reviewed early or twice in the same day -> keep current interval without inflating
       nextInterval = prev.interval_days;
     }
 
@@ -111,19 +218,24 @@
     };
   }
 
-  /** Build a capped 10-card calm mixed session with reserved slots (4 hard, 3 due refreshers, 3 new).
-   *  Never shows an overdue wall and never pads with not-yet-due words.
+  /** Build a capped 10-card calm mixed session with reserved slots (4 hard, 3 due refreshers, 3 new)
+   *  and topic interleaving so learners don't get a wall of the same category back-to-back.
    */
-  function buildSessionQueue(words, progressMap, nowMs, { maxCards = 10, slots = { hard: 4, review: 3, newW: 3 }, excludeIds = new Set() } = {}) {
+  function buildSessionQueue(
+    words,
+    progressMap,
+    nowMs,
+    { maxCards = 10, slots = { hard: 4, review: 3, newW: 3 }, excludeIds = new Set(), seed = 1337 } = {}
+  ) {
     const dueHard = [];
     const dueKnown = [];
-    const fresh = [];
+    const freshRaw = [];
 
     for (const w of words) {
       if (excludeIds.has(w.id)) continue;
       const rec = normalizeRecord(progressMap[w.id], nowMs);
       if (!rec) {
-        fresh.push({ word: w, kind: "new", sortKey: 0 });
+        freshRaw.push({ word: w, kind: "new", sortKey: 0 });
       } else if (rec.status === "hard") {
         if (Date.parse(rec.due_at) <= nowMs) {
           dueHard.push({ word: w, kind: "hard", sortKey: Date.parse(rec.due_at) });
@@ -135,15 +247,16 @@
       }
     }
 
-    // Longest-unseen / oldest-due first within each bucket
     dueHard.sort((a, b) => a.sortKey - b.sortKey);
     dueKnown.sort((a, b) => a.sortKey - b.sortKey);
+
+    // Mix unseen words round-robin across topics (keeping core survival basics early!)
+    const fresh = interleaveFreshByCategory(freshRaw, seed);
 
     const pickHard = dueHard.splice(0, slots.hard);
     const pickRev = dueKnown.splice(0, slots.review);
     const pickNew = fresh.splice(0, slots.newW);
 
-    // Fill unused slots calmly from remaining eligible items (never from not-yet-due cards!)
     let rem = maxCards - (pickHard.length + pickRev.length + pickNew.length);
     for (const pool of [dueHard, fresh, dueKnown]) {
       while (rem > 0 && pool.length > 0) {
@@ -155,18 +268,12 @@
       }
     }
 
-    // Interleave smoothly (hard -> refresher -> new -> hard...) so it feels varied and calm
-    const queue = [];
-    const buckets = [pickHard, pickRev, pickNew];
-    while (queue.length < maxCards && buckets.some((b) => b.length > 0)) {
-      for (const b of buckets) {
-        if (b.length > 0 && queue.length < maxCards) {
-          const it = b.shift();
-          queue.push({ id: it.word.id, kind: it.kind, isSessionRetry: false });
-        }
-      }
-    }
-    return queue;
+    const selected = [...pickHard, ...pickRev, ...pickNew].slice(0, maxCards);
+    // Keep survival-only opening in clean learning order; interleave topics everywhere else!
+    const allSurvival = selected.length > 0 && selected.every((it) => SURVIVAL_SET.has(it.word.id) && it.kind === "new");
+    const ordered = allSurvival ? selected : spaceTopicsInSitting(selected);
+
+    return ordered.map((it) => ({ id: it.word.id, kind: it.kind, isSessionRetry: false }));
   }
 
   /** Insert ONE same-session retry ~3 cards later for a hard word (never duplicates an existing retry). */
@@ -179,7 +286,17 @@
     return out;
   }
 
-  const api = { LADDER, DAY_MS, localDayKey, normalizeRecord, rateWord, buildSessionQueue, insertSameSessionRetry };
+  const api = {
+    LADDER,
+    DAY_MS,
+    SURVIVAL_ORDER,
+    localDayKey,
+    normalizeRecord,
+    rateWord,
+    buildSessionQueue,
+    insertSameSessionRetry,
+  };
+
   if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else root.LaereScheduler = api;
+  root.LaereScheduler = api;
 })(typeof window !== "undefined" ? window : globalThis);

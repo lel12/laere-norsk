@@ -8,9 +8,10 @@
  */
 (() => {
   const S = window.LaereScheduler;
-  const APP_VERSION = "1.2.6";
+  const APP_VERSION = "1.2.7";
   const AUDIO_CACHE_NAME = "laere-norsk-audio-v1";
   const SS_SW_RELOAD_KEY = "laere_norsk_sw_reload_ts_v1";
+  const SS_SITTING_KEY = "laere_norsk_sitting_v1";
   const DB_NAME = "NorveguMacibuDB";
   const DB_VERSION = 2;
   const STORE_PROG = "progress";
@@ -450,20 +451,51 @@
     const v = validateBackupText(rawText);
     if (!v.ok) return { ok: false, error: v.error };
     const res = await commitValidatedBackup(v.cleanP, v.cleanC);
-    startNewSession();
+    if (!restoreSittingState()) startNewSession();
     renderLearn();
     renderSearch();
     return { ok: true, ...res };
   }
 
   // ========================================================= Session, Undo & Browse Logic
+  function saveSittingState() {
+    try {
+      sessionStorage.setItem(SS_SITTING_KEY, JSON.stringify({ queue: sessionQueue, idx: sessionIdx }));
+    } catch {}
+  }
+
+  function restoreSittingState() {
+    try {
+      const raw = JSON.parse(sessionStorage.getItem(SS_SITTING_KEY) || "null");
+      if (!raw || !Array.isArray(raw.queue) || raw.queue.length === 0) return false;
+      const validIds = new Set(allWords().map((w) => w.id));
+      const cleanQ = raw.queue.filter((x) => x && typeof x.id === "string" && validIds.has(x.id));
+      if (cleanQ.length === 0) return false;
+      const idx = Number.isInteger(raw.idx) && raw.idx >= 0 ? Math.min(raw.idx, cleanQ.length) : 0;
+      sessionQueue = cleanQ.map((x) => ({
+        id: x.id,
+        kind: ["new", "hard", "review", "retry"].includes(x.kind) ? x.kind : "new",
+        isSessionRetry: !!x.isSessionRetry,
+      }));
+      sessionIdx = idx;
+      activeKey = null;
+      revealed = false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function startNewSession() {
     stopAudio();
-    sessionQueue = S.buildSessionQueue(allWords(), progress, Date.now(), { maxCards: 10 });
+    // Fresh seeded mix per sitting so every new sitting feels varied across topics!
+    const sittingSeed = (Date.now() ^ (Object.keys(progress).length * 2654435761)) >>> 0;
+    sessionQueue = S.buildSessionQueue(allWords(), progress, Date.now(), { maxCards: 10, seed: sittingSeed });
     sessionIdx = 0;
     activeKey = null;
     revealed = false;
     lastUndo = null;
+    saveSittingState();
   }
 
   function captureUndoSnapshot(wordId, wasGraded) {
@@ -504,6 +536,7 @@
       browseIdx = snap.prevBrowseIdx;
       activeKey = `${currentMode}:${currentMode === "session" ? sessionIdx : browseIdx}:${snap.wordId}`;
       revealed = snap.wasRevealed;
+      saveSittingState();
       renderLearn();
       renderSearch();
     } finally {
@@ -739,8 +772,12 @@
       lastUndo = captureUndoSnapshot(w.id, false);
       revealed = false;
       activeKey = null;
-      if (currentMode === "session") sessionIdx += 1;
-      else browseIdx = (browseIdx + 1) % Math.max(1, browseList(currentMode).length);
+      if (currentMode === "session") {
+        sessionIdx += 1;
+        saveSittingState();
+      } else {
+        browseIdx = (browseIdx + 1) % Math.max(1, browseList(currentMode).length);
+      }
       renderLearn();
       flushPendingSwReload();
     };
@@ -758,7 +795,10 @@
         const nextRec = S.rateWord(progress[w.id], "known", Date.now(), { isSessionRetry: item.isSessionRetry });
         await saveProgressRecord(w.id, nextRec);
         lastUndo = snap;
-        if (currentMode === "session") sessionIdx += 1;
+        if (currentMode === "session") {
+          sessionIdx += 1;
+          saveSittingState();
+        }
         revealed = false;
         activeKey = null;
         renderLearn();
@@ -783,6 +823,7 @@
         if (currentMode === "session") {
           sessionQueue = S.insertSameSessionRetry(sessionQueue, sessionIdx, w.id);
           sessionIdx += 1;
+          saveSittingState();
         } else {
           browseIdx = (browseIdx + 1) % Math.max(1, browseList(currentMode).length);
         }
@@ -1202,7 +1243,7 @@
     const savedQuery = safeSessionGet(SS_SEARCH_KEY);
     if (savedQuery) searchInput.value = savedQuery;
 
-    startNewSession();
+    if (!restoreSittingState()) startNewSession();
     renderLearn();
     renderSearch();
 
