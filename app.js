@@ -8,7 +8,7 @@
  */
 (() => {
   const S = window.LaereScheduler;
-  const APP_VERSION = "1.2.3";
+  const APP_VERSION = "1.2.4";
   const DB_NAME = "NorveguMacibuDB";
   const DB_VERSION = 2;
   const STORE_PROG = "progress";
@@ -35,7 +35,9 @@
   let browseIdx = 0;
   let activeKey = null;
   let revealed = false;
-  let currentAudio = null;
+  let lastUndo = null;
+  let actionBusy = false;
+  const audioPlayer = typeof Audio !== "undefined" ? new Audio() : null;
   let expandedDictId = null;
   let filterMineOnly = false;
 
@@ -69,15 +71,20 @@
       .replace(/[\u0300-\u036f]/g, "");
   }
 
+  function stopAudio() {
+    if (!audioPlayer) return;
+    try {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+    } catch {}
+  }
+
   function playAudio(src, rate = 1.0) {
-    if (currentAudio) {
-      currentAudio.pause();
-      currentAudio = null;
-    }
-    const a = new Audio(src);
-    a.playbackRate = rate;
-    currentAudio = a;
-    a.play().catch(() => {});
+    if (!audioPlayer) return;
+    stopAudio();
+    audioPlayer.src = src;
+    audioPlayer.playbackRate = rate;
+    audioPlayer.play().catch(() => {});
   }
 
   function safeSessionGet(key) {
@@ -446,12 +453,60 @@
     return { ok: true, ...res };
   }
 
-  // ========================================================= Session & Browse Logic
+  // ========================================================= Session, Undo & Browse Logic
   function startNewSession() {
+    stopAudio();
     sessionQueue = S.buildSessionQueue(allWords(), progress, Date.now(), { maxCards: 10 });
     sessionIdx = 0;
     activeKey = null;
     revealed = false;
+    lastUndo = null;
+  }
+
+  function captureUndoSnapshot(wordId, wasGraded) {
+    const prevRec = progress[wordId] ? { ...progress[wordId] } : null;
+    return {
+      mode: currentMode,
+      wordId,
+      wasGraded: !!wasGraded,
+      prevRecord: prevRec,
+      prevQueue: sessionQueue.map((x) => ({ ...x })),
+      prevSessionIdx: sessionIdx,
+      prevBrowseIdx: browseIdx,
+      wasRevealed: revealed,
+    };
+  }
+
+  function setStudyButtonsDisabled(disabled) {
+    ["btnKnown", "btnHard", "btnNext", "btnSkipPre", "btnUndo", "btnUndoEmpty"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = !!disabled;
+    });
+  }
+
+  async function performUndo() {
+    if (!lastUndo || actionBusy) return;
+    actionBusy = true;
+    setStudyButtonsDisabled(true);
+    stopAudio();
+    const snap = lastUndo;
+    lastUndo = null;
+    try {
+      if (snap.wasGraded) {
+        await saveProgressRecord(snap.wordId, snap.prevRecord);
+      }
+      currentMode = snap.mode;
+      sessionQueue = snap.prevQueue.map((x) => ({ ...x }));
+      sessionIdx = snap.prevSessionIdx;
+      browseIdx = snap.prevBrowseIdx;
+      activeKey = `${currentMode}:${currentMode === "session" ? sessionIdx : browseIdx}:${snap.wordId}`;
+      revealed = snap.wasRevealed;
+      renderLearn();
+      renderSearch();
+    } finally {
+      actionBusy = false;
+      setStudyButtonsDisabled(false);
+    }
   }
 
   function browseList(mode) {
@@ -495,6 +550,20 @@
     const progRow = document.getElementById("sessionProgressRow");
     const progText = document.getElementById("sessionProgressText");
     const progBar = document.getElementById("sessionProgress");
+    const btnUndo = document.getElementById("btnUndo");
+    const btnUndoEmpty = document.getElementById("btnUndoEmpty");
+
+    const canUndoHere = !!(lastUndo && lastUndo.mode === currentMode);
+    if (btnUndo) {
+      setHidden(btnUndo, !canUndoHere);
+      btnUndo.disabled = actionBusy || !canUndoHere;
+      btnUndo.onclick = performUndo;
+    }
+    if (btnUndoEmpty) {
+      setHidden(btnUndoEmpty, !canUndoHere);
+      btnUndoEmpty.disabled = actionBusy || !canUndoHere;
+      btnUndoEmpty.onclick = performUndo;
+    }
 
     let item = null;
     if (currentMode === "session") {
@@ -567,9 +636,15 @@
 
     if (currentMode === "session" && sessionQueue.length > 0) {
       setHidden(progRow, false);
+      setHidden(progText, false);
+      setHidden(progBar, false);
       progText.textContent = `Šodien: ${sessionIdx + 1} no ${sessionQueue.length}`;
       progBar.max = sessionQueue.length;
       progBar.value = sessionIdx + 1;
+    } else if (canUndoHere) {
+      setHidden(progRow, false);
+      setHidden(progText, true);
+      setHidden(progBar, true);
     } else {
       setHidden(progRow, true);
     }
@@ -656,6 +731,9 @@
     };
 
     const advance = () => {
+      if (actionBusy) return;
+      stopAudio();
+      lastUndo = captureUndoSnapshot(w.id, false);
       revealed = false;
       activeKey = null;
       if (currentMode === "session") sessionIdx += 1;
@@ -667,28 +745,50 @@
     document.getElementById("btnNext").onclick = advance;
 
     document.getElementById("btnKnown").onclick = async () => {
-      const nextRec = S.rateWord(progress[w.id], "known", Date.now(), { isSessionRetry: item.isSessionRetry });
-      await saveProgressRecord(w.id, nextRec);
-      if (currentMode === "session") sessionIdx += 1;
-      revealed = false;
-      activeKey = null;
-      renderLearn();
-      renderSearch();
+      if (actionBusy) return;
+      actionBusy = true;
+      setStudyButtonsDisabled(true);
+      stopAudio();
+      const snap = captureUndoSnapshot(w.id, true);
+      try {
+        const nextRec = S.rateWord(progress[w.id], "known", Date.now(), { isSessionRetry: item.isSessionRetry });
+        await saveProgressRecord(w.id, nextRec);
+        lastUndo = snap;
+        if (currentMode === "session") sessionIdx += 1;
+        revealed = false;
+        activeKey = null;
+        renderLearn();
+        renderSearch();
+      } finally {
+        actionBusy = false;
+        setStudyButtonsDisabled(false);
+      }
     };
 
     document.getElementById("btnHard").onclick = async () => {
-      const nextRec = S.rateWord(progress[w.id], "hard", Date.now(), { isSessionRetry: item.isSessionRetry });
-      await saveProgressRecord(w.id, nextRec);
-      if (currentMode === "session") {
-        sessionQueue = S.insertSameSessionRetry(sessionQueue, sessionIdx, w.id);
-        sessionIdx += 1;
-      } else {
-        browseIdx = (browseIdx + 1) % Math.max(1, browseList(currentMode).length);
+      if (actionBusy) return;
+      actionBusy = true;
+      setStudyButtonsDisabled(true);
+      stopAudio();
+      const snap = captureUndoSnapshot(w.id, true);
+      try {
+        const nextRec = S.rateWord(progress[w.id], "hard", Date.now(), { isSessionRetry: item.isSessionRetry });
+        await saveProgressRecord(w.id, nextRec);
+        lastUndo = snap;
+        if (currentMode === "session") {
+          sessionQueue = S.insertSameSessionRetry(sessionQueue, sessionIdx, w.id);
+          sessionIdx += 1;
+        } else {
+          browseIdx = (browseIdx + 1) % Math.max(1, browseList(currentMode).length);
+        }
+        revealed = false;
+        activeKey = null;
+        renderLearn();
+        renderSearch();
+      } finally {
+        actionBusy = false;
+        setStudyButtonsDisabled(false);
       }
-      revealed = false;
-      activeKey = null;
-      renderLearn();
-      renderSearch();
     };
   }
 
@@ -879,6 +979,7 @@
 
   // ========================================================= Navigation & Offline SW
   function showScreen(name) {
+    stopAudio();
     const valid = ["learn", "search", "backup"].includes(name) ? name : "learn";
     safeSessionSet(SS_SCREEN_KEY, valid);
     ["learn", "search", "backup"].forEach((s) => {
@@ -929,9 +1030,16 @@
     window.__NORWEGIAN_APP__ = {
       version: APP_VERSION,
       isRevealed: () => revealed,
+      canUndo: () => !!lastUndo,
       getProgress: () => plainProgressCopy(progress),
       getCustomWords: () => [...customWords],
       getSession: () => [...sessionQueue],
+      getSessionIdx: () => sessionIdx,
+      getAudioState: () => ({
+        paused: !audioPlayer || audioPlayer.paused,
+        currentTime: audioPlayer ? audioPlayer.currentTime : 0,
+        src: audioPlayer ? audioPlayer.src : "",
+      }),
       restoreBackupData,
       importBackupText,
       validateBackupText,
@@ -951,6 +1059,8 @@
 
     ["session", "hard", "known"].forEach((m) => {
       document.getElementById(`mode-${m}`).onclick = () => {
+        stopAudio();
+        lastUndo = null;
         currentMode = m;
         if (m === "session") startNewSession();
         else browseIdx = 0;
