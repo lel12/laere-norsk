@@ -1,7 +1,7 @@
 /* Service Worker for LÆRE NORSK — 100% Offline Cache with Android Chrome Range-Request MP3 Support.
  * Bumping CACHE_NAME cleanly refreshes word packs & app UI without ever touching IndexedDB progress.
  */
-const CACHE_NAME = "laere-norsk-v1.2.0";
+const CACHE_NAME = "laere-norsk-v1.2.1";
 const CORE_ASSETS = [
   "./",
   "./index.html",

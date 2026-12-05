@@ -455,12 +455,11 @@
       ? pool
       : pool.filter((w) => foldText(`${w.nb} ${w.lv} ${w.example_nb || ""} ${w.example_lv || ""} ${w.category}`).includes(qFold));
 
-    // Show clean 1-tap full dictionary lookup bar whenever Leo/learner types a word!
+    // Show clean 1-tap Google Translate lookup bar whenever a word is typed in Search
     const extBox = document.getElementById("extLookupBox");
     if (qRaw.length >= 2) {
       document.getElementById("extQueryLabel").textContent = qRaw;
       const enc = encodeURIComponent(qRaw);
-      document.getElementById("linkGlosbe").href = `https://glosbe.com/nb/lv/${enc}`;
       document.getElementById("linkGTrans").href = `https://translate.google.com/?sl=no&tl=lv&text=${enc}&op=translate`;
       extBox.style.display = "block";
     } else {
@@ -645,7 +644,7 @@
     customWords = loaded.customWords;
 
     document.getElementById("packInfo").textContent =
-      `LÆRE NORSK v1.2.0 • ${pack.words.length} pārbaudīti vārdi + ${customWords.length} savi vārdi • Balss: ${pack.voice}`;
+      `LÆRE NORSK v1.2.1 • ${pack.words.length} pārbaudīti vārdi + ${customWords.length} savi vārdi • Balss: ${pack.voice}`;
 
     ["session", "hard", "known"].forEach((m) => {
       document.getElementById(`mode-${m}`).onclick = () => {
