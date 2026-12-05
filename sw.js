@@ -1,7 +1,10 @@
 /* Service Worker for LÆRE NORSK — 100% Offline Cache with Android Chrome Range-Request MP3 Support.
- * Bumping CACHE_NAME cleanly refreshes word packs & app UI without ever touching IndexedDB progress.
+ * Security hardening (v1.2.2):
+ * - Strictly same-origin GET requests only (never intercepts or caches external sites like Google Translate).
+ * - Only cleans up caches belonging to `laere-norsk-*` so other apps on the same origin are never touched.
  */
-const CACHE_NAME = "laere-norsk-v1.2.1";
+const CACHE_PREFIX = "laere-norsk-";
+const CACHE_NAME = "laere-norsk-v1.2.2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -36,7 +39,6 @@ self.addEventListener("install", (event) => {
       }
       let done = 0;
       const total = audioUrls.length;
-      // Cache resiliently in batches of 8 so one transient blip never aborts the whole pack
       for (let i = 0; i < total; i += 8) {
         const batch = audioUrls.slice(i, i + 8);
         await Promise.all(batch.map(async (u) => {
@@ -61,7 +63,11 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await Promise.all(
+      keys
+        .filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME)
+        .map((k) => caches.delete(k))
+    );
     await self.clients.claim();
   })());
 });
@@ -95,18 +101,21 @@ async function serveAudioWithRange(request, cachedResponse) {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(event.request, { ignoreSearch: true });
     if (cached) {
-      if (event.request.url.endsWith(".mp3")) {
+      if (reqUrl.pathname.endsWith(".mp3")) {
         return serveAudioWithRange(event.request, cached);
       }
       return cached;
     }
     try {
       const net = await fetch(event.request);
-      if (net && net.ok && net.status === 200) {
+      if (net && net.ok && net.status === 200 && net.type === "basic") {
         cache.put(event.request, net.clone());
       }
       return net;

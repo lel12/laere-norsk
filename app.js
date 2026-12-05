@@ -1,43 +1,62 @@
-/* LÆRE NORSK v1.2.0 — Offline-first Anki-style PWA (Bokmål -> Latviešu)
- * - Spoiler-free front of card: ONLY Norwegian word + normal/slow audio before 'Parādīt atbildi'.
- * - Gentle zero-guilt retention system (LaereScheduler): 3->7->14->30->60d ladder, capped 10-card mixed sessions,
- *   same-sitting hard retry, ZERO overdue walls or streaks.
- * - Separate IndexedDB stores for `progress` (keyed by permanent nb_/u_ IDs) and `custom_words` (u_ IDs),
- *   with safe localStorage fallback that NEVER overwrites newer IndexedDB schedules.
+/* LÆRE NORSK v1.2.2 — Offline-first Anki-style PWA (Bokmål -> Latviešu)
+ * Security & QoL guarantees:
+ * - Zero innerHTML for any word, custom word, or imported data (pure DOM + textContent).
+ * - Zero inline styles (CSP style-src 'self' clean via .hidden classes + native <progress>).
+ * - Bulletproof atomic backup validation (2 MB cap, strict ID regex, zero prototype pollution).
+ * - Direct-tap write-only clipboard copy on Google Translate + sessionStorage search persistence.
+ * - Spoiler-free front of card + gentle zero-guilt retention engine (LaereScheduler).
  */
 (() => {
   const S = window.LaereScheduler;
+  const APP_VERSION = "1.2.2";
   const DB_NAME = "NorveguMacibuDB";
   const DB_VERSION = 2;
   const STORE_PROG = "progress";
   const STORE_CUSTOM = "custom_words";
   const LS_PROG_KEY = "norvegu_vardi_progress_v1";
   const LS_CUSTOM_KEY = "laere_norsk_custom_v1";
+  const SS_SEARCH_KEY = "laere_norsk_search_q_v1";
+  const SS_SCREEN_KEY = "laere_norsk_screen_v1";
 
-  let pack = { pack_version: "1.2.0", words: [] };
-  let customWords = []; // [{ id: "u_...", category: "Mani vārdi", nb, lv, example_nb, example_lv, isCustom: true }]
-  let progress = {};    // { [id]: normalized record }
+  const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
+  const MAX_CUSTOM_WORDS = 2000;
+  const MAX_WORD_LEN = 140;
+  const MAX_EXAMPLE_LEN = 240;
+  const SAFE_ID_RE = /^(nb_\d{4}|u_[a-z0-9]{1,24})$/;
+  const SAFE_CUSTOM_ID_RE = /^u_[a-z0-9]{1,24}$/;
+  const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+  let pack = { pack_version: APP_VERSION, words: [] };
+  let customWords = [];
+  let progress = Object.create(null);
   let currentMode = "session"; // "session" | "hard" | "known"
-  let sessionQueue = [];       // [{ id, kind: "new"|"hard"|"review"|"retry", isSessionRetry }]
+  let sessionQueue = [];
   let sessionIdx = 0;
   let browseIdx = 0;
-  let activeKey = null;        // tracks current card slot so revealed resets on every card change
+  let activeKey = null;
   let revealed = false;
   let currentAudio = null;
   let expandedDictId = null;
   let filterMineOnly = false;
 
   // ========================================================= Helpers
+  function setHidden(el, isHidden) {
+    if (el) el.classList.toggle("hidden", !!isHidden);
+  }
+
+  function makeEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined && text !== null) el.textContent = String(text);
+    return el;
+  }
+
   function allWords() {
     return [...pack.words, ...customWords];
   }
 
   function wordById(id) {
     return pack.words.find((w) => w.id === id) || customWords.find((w) => w.id === id) || null;
-  }
-
-  function escapeHtml(s) {
-    return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
   function foldText(s) {
@@ -61,6 +80,67 @@
     a.play().catch(() => {});
   }
 
+  function safeSessionGet(key) {
+    try { return sessionStorage.getItem(key) || ""; } catch { return ""; }
+  }
+
+  function safeSessionSet(key, val) {
+    try {
+      if (val) sessionStorage.setItem(key, val);
+      else sessionStorage.removeItem(key);
+    } catch {}
+  }
+
+  // Write-only clipboard helper — MUST be called synchronously inside a user tap!
+  function showCopyFeedback(ok, text) {
+    const el = document.getElementById("extCopyMsg");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "copy-msg " + (ok ? "ok" : "err");
+    setHidden(el, false);
+  }
+
+  function copyTextDirect(rawText) {
+    const value = String(rawText || "").trim();
+    if (!value) return;
+
+    // 1. Primary: Modern write-only Clipboard API called synchronously on tap
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        navigator.clipboard.writeText(value).then(
+          () => showCopyFeedback(true, `✓ Nokopēts: “${value}” — ja tulkotājs atveras tukšs, nospied “Ielīmēt”.`),
+          () => fallbackExecCopy(value)
+        );
+        return;
+      } catch {
+        // Fall through to execCommand fallback
+      }
+    }
+    fallbackExecCopy(value);
+  }
+
+  function fallbackExecCopy(value) {
+    let copied = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.className = "sr-copy-helper";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      copied = document.execCommand("copy");
+      ta.remove();
+    } catch {
+      copied = false;
+    }
+    if (copied) {
+      showCopyFeedback(true, `✓ Nokopēts: “${value}” — ja tulkotājs atveras tukšs, nospied “Ielīmēt”.`);
+    } else {
+      showCopyFeedback(false, `Neizdevās automātiski nokopēt — vari pieskarties vārdam “${value}” augstāk un nokopēt manuāli.`);
+    }
+  }
+
   // ========================================================= IndexedDB (Authoritative) + Fallback
   function openDB() {
     return new Promise((resolve, reject) => {
@@ -77,6 +157,14 @@
     });
   }
 
+  function plainProgressCopy(mapObj) {
+    const out = {};
+    for (const id of Object.keys(mapObj)) {
+      if (SAFE_ID_RE.test(id)) out[id] = mapObj[id];
+    }
+    return out;
+  }
+
   async function loadAllData() {
     const now = Date.now();
     let loadedProg = null;
@@ -87,9 +175,9 @@
         const tx = db.transaction(STORE_PROG, "readonly");
         const req = tx.objectStore(STORE_PROG).getAll();
         req.onsuccess = () => {
-          const map = {};
+          const map = Object.create(null);
           for (const row of req.result || []) {
-            if (row && row.id) {
+            if (row && typeof row.id === "string" && SAFE_ID_RE.test(row.id)) {
               const norm = S.normalizeRecord(row, now);
               if (norm) map[row.id] = norm;
             }
@@ -101,30 +189,74 @@
       loadedCustom = await new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_CUSTOM, "readonly");
         const req = tx.objectStore(STORE_CUSTOM).getAll();
-        req.onsuccess = () => resolve((req.result || []).filter((w) => w && w.id && w.nb && w.lv));
+        req.onsuccess = () => {
+          const out = [];
+          for (const w of req.result || []) {
+            if (w && typeof w.id === "string" && SAFE_CUSTOM_ID_RE.test(w.id) && typeof w.nb === "string" && typeof w.lv === "string") {
+              const nb = w.nb.trim().slice(0, MAX_WORD_LEN);
+              const lv = w.lv.trim().slice(0, MAX_WORD_LEN);
+              if (nb && lv) {
+                out.push({
+                  id: w.id,
+                  category: "Mani vārdi",
+                  nb,
+                  lv,
+                  example_nb: typeof w.example_nb === "string" ? w.example_nb.trim().slice(0, MAX_EXAMPLE_LEN) : "",
+                  example_lv: typeof w.example_lv === "string" ? w.example_lv.trim().slice(0, MAX_EXAMPLE_LEN) : "",
+                  isCustom: true,
+                });
+              }
+            }
+          }
+          resolve(out.slice(0, MAX_CUSTOM_WORDS));
+        };
         req.onerror = () => reject(req.error);
       });
     } catch {
-      // Fallback only when IndexedDB is unavailable
+      loadedProg = Object.create(null);
       try {
         const rawP = JSON.parse(localStorage.getItem(LS_PROG_KEY) || "{}") || {};
-        loadedProg = {};
-        for (const [id, v] of Object.entries(rawP)) {
-          const norm = S.normalizeRecord(v, now);
-          if (norm) loadedProg[id] = norm;
+        if (rawP && typeof rawP === "object" && !Array.isArray(rawP)) {
+          for (const id of Object.keys(rawP)) {
+            if (SAFE_ID_RE.test(id)) {
+              const norm = S.normalizeRecord(rawP[id], now);
+              if (norm) loadedProg[id] = norm;
+            }
+          }
         }
-      } catch { loadedProg = {}; }
+      } catch {}
+      loadedCustom = [];
       try {
-        loadedCustom = JSON.parse(localStorage.getItem(LS_CUSTOM_KEY) || "[]") || [];
-      } catch { loadedCustom = []; }
+        const rawC = JSON.parse(localStorage.getItem(LS_CUSTOM_KEY) || "[]") || [];
+        if (Array.isArray(rawC)) {
+          for (const w of rawC.slice(0, MAX_CUSTOM_WORDS)) {
+            if (w && typeof w.id === "string" && SAFE_CUSTOM_ID_RE.test(w.id) && typeof w.nb === "string" && typeof w.lv === "string") {
+              const nb = w.nb.trim().slice(0, MAX_WORD_LEN);
+              const lv = w.lv.trim().slice(0, MAX_WORD_LEN);
+              if (nb && lv) {
+                loadedCustom.push({
+                  id: w.id,
+                  category: "Mani vārdi",
+                  nb,
+                  lv,
+                  example_nb: typeof w.example_nb === "string" ? w.example_nb.trim().slice(0, MAX_EXAMPLE_LEN) : "",
+                  example_lv: typeof w.example_lv === "string" ? w.example_lv.trim().slice(0, MAX_EXAMPLE_LEN) : "",
+                  isCustom: true,
+                });
+              }
+            }
+          }
+        }
+      } catch {}
     }
-    return { progress: loadedProg || {}, customWords: loadedCustom || [] };
+    return { progress: loadedProg || Object.create(null), customWords: loadedCustom || [] };
   }
 
   async function saveProgressRecord(id, rec) {
+    if (!SAFE_ID_RE.test(id)) return;
     if (!rec) delete progress[id];
     else progress[id] = rec;
-    try { localStorage.setItem(LS_PROG_KEY, JSON.stringify(progress)); } catch {}
+    try { localStorage.setItem(LS_PROG_KEY, JSON.stringify(plainProgressCopy(progress))); } catch {}
     try {
       const db = await openDB();
       await new Promise((resolve, reject) => {
@@ -139,6 +271,7 @@
   }
 
   async function saveCustomWord(wordObj) {
+    if (!wordObj || !SAFE_CUSTOM_ID_RE.test(wordObj.id)) return;
     const idx = customWords.findIndex((w) => w.id === wordObj.id);
     if (idx >= 0) customWords[idx] = wordObj;
     else customWords.push(wordObj);
@@ -155,11 +288,12 @@
   }
 
   async function deleteCustomWord(id) {
+    if (!SAFE_CUSTOM_ID_RE.test(id)) return;
     customWords = customWords.filter((w) => w.id !== id);
     delete progress[id];
     try {
       localStorage.setItem(LS_CUSTOM_KEY, JSON.stringify(customWords));
-      localStorage.setItem(LS_PROG_KEY, JSON.stringify(progress));
+      localStorage.setItem(LS_PROG_KEY, JSON.stringify(plainProgressCopy(progress)));
     } catch {}
     try {
       const db = await openDB();
@@ -173,31 +307,96 @@
     } catch {}
   }
 
-  async function restoreBackupData(rawProg, rawCustom) {
-    const now = Date.now();
-    const cleanP = {};
-    for (const [id, v] of Object.entries(rawProg || {})) {
-      const norm = S.normalizeRecord(v, now);
-      if (norm) cleanP[id] = norm;
-    }
-    const cleanC = Array.isArray(rawCustom)
-      ? rawCustom.filter((w) => w && w.id && String(w.id).startsWith("u_") && w.nb && w.lv).map((w) => ({
-          id: String(w.id),
-          category: "Mani vārdi",
-          nb: String(w.nb).trim(),
-          lv: String(w.lv).trim(),
-          example_nb: String(w.example_nb || "").trim(),
-          example_lv: String(w.example_lv || "").trim(),
-          isCustom: true,
-        }))
-      : null;
+  // ========================================================= Strict Atomic Backup Validation
+  function hasForbiddenJsonKeys(rawText) {
+    return /"(__proto__|constructor|prototype)"\s*:/.test(rawText);
+  }
 
-    progress = cleanP;
-    if (cleanC !== null) customWords = cleanC;
+  function validateBackupText(rawText) {
+    if (typeof rawText !== "string" || rawText.length === 0) {
+      return { ok: false, error: "Kopijas fails ir tukšs." };
+    }
+    if (rawText.length > MAX_BACKUP_BYTES) {
+      return { ok: false, error: "Kopijas fails ir pārāk liels (maksimums 2 MB)." };
+    }
+    if (hasForbiddenJsonKeys(rawText)) {
+      return { ok: false, error: "Kopijas fails satur neatļautus laukus un netika ielādēts." };
+    }
+
+    let data;
     try {
-      localStorage.setItem(LS_PROG_KEY, JSON.stringify(progress));
-      if (cleanC !== null) localStorage.setItem(LS_CUSTOM_KEY, JSON.stringify(customWords));
-    } catch {}
+      data = JSON.parse(rawText);
+    } catch {
+      return { ok: false, error: "Neizdevās nolasīt kopijas failu (nav derīgs JSON)." };
+    }
+
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return { ok: false, error: "Šis fails nav derīga progresa kopija." };
+    }
+    if (!data.progress || typeof data.progress !== "object" || Array.isArray(data.progress)) {
+      return { ok: false, error: "Kopijas failā trūkst derīgu progresa datu." };
+    }
+
+    const now = Date.now();
+    const cleanP = Object.create(null);
+    const progKeys = Object.keys(data.progress);
+    if (progKeys.length > 10000) {
+      return { ok: false, error: "Kopijas failā ir pārāk daudz ierakstu." };
+    }
+    for (const id of progKeys) {
+      if (FORBIDDEN_KEYS.has(id) || !SAFE_ID_RE.test(id)) {
+        return { ok: false, error: "Kopijas fails satur nederīgu vārda identifikatoru." };
+      }
+      const norm = S.normalizeRecord(data.progress[id], now);
+      if (!norm) {
+        return { ok: false, error: "Kopijas fails satur bojātu progresa ierakstu." };
+      }
+      cleanP[id] = norm;
+    }
+
+    let cleanC = null;
+    if (data.custom_words !== undefined) {
+      if (!Array.isArray(data.custom_words)) {
+        return { ok: false, error: "Kopijas faila paša vārdu saraksts ir bojāts." };
+      }
+      if (data.custom_words.length > MAX_CUSTOM_WORDS) {
+        return { ok: false, error: "Kopijas failā ir pārāk daudz paša pievienoto vārdu." };
+      }
+      cleanC = [];
+      for (const w of data.custom_words) {
+        if (!w || typeof w !== "object" || Array.isArray(w)) {
+          return { ok: false, error: "Kopijas failā atrasts nederīgs vārda ieraksts." };
+        }
+        if (typeof w.id !== "string" || !SAFE_CUSTOM_ID_RE.test(w.id)) {
+          return { ok: false, error: "Kopijas failā atrasts nederīgs paša vārda ID." };
+        }
+        if (typeof w.nb !== "string" || typeof w.lv !== "string") {
+          return { ok: false, error: "Kopijas failā vārdam trūkst teksta." };
+        }
+        const nb = w.nb.trim();
+        const lv = w.lv.trim();
+        const exNb = typeof w.example_nb === "string" ? w.example_nb.trim() : "";
+        const exLv = typeof w.example_lv === "string" ? w.example_lv.trim() : "";
+        if (!nb || !lv || nb.length > MAX_WORD_LEN || lv.length > MAX_WORD_LEN || exNb.length > MAX_EXAMPLE_LEN || exLv.length > MAX_EXAMPLE_LEN) {
+          return { ok: false, error: "Kopijas failā ir pārāk garš vai tukšs vārds." };
+        }
+        cleanC.push({
+          id: w.id,
+          category: "Mani vārdi",
+          nb,
+          lv,
+          example_nb: exNb,
+          example_lv: exLv,
+          isCustom: true,
+        });
+      }
+    }
+
+    return { ok: true, cleanP, cleanC };
+  }
+
+  async function commitValidatedBackup(cleanP, cleanC) {
+    // Write to IndexedDB atomically in ONE transaction before updating live state
     try {
       const db = await openDB();
       await new Promise((resolve, reject) => {
@@ -205,7 +404,7 @@
         const tx = db.transaction(stores, "readwrite");
         const sp = tx.objectStore(STORE_PROG);
         sp.clear();
-        for (const [id, rec] of Object.entries(cleanP)) sp.put({ id, ...rec });
+        for (const id of Object.keys(cleanP)) sp.put({ id, ...cleanP[id] });
         if (cleanC !== null) {
           const sc = tx.objectStore(STORE_CUSTOM);
           sc.clear();
@@ -215,12 +414,40 @@
         tx.onerror = () => reject(tx.error);
       });
     } catch {}
-    return { progCount: Object.keys(cleanP).length, customCount: cleanC !== null ? cleanC.length : 0 };
+
+    progress = cleanP;
+    if (cleanC !== null) customWords = cleanC;
+    try {
+      localStorage.setItem(LS_PROG_KEY, JSON.stringify(plainProgressCopy(progress)));
+      if (cleanC !== null) localStorage.setItem(LS_CUSTOM_KEY, JSON.stringify(customWords));
+    } catch {}
+
+    return {
+      progCount: Object.keys(cleanP).length,
+      customCount: cleanC !== null ? cleanC.length : 0,
+    };
+  }
+
+  async function restoreBackupData(rawProg, rawCustom) {
+    const payload = { progress: rawProg };
+    if (rawCustom !== undefined) payload.custom_words = rawCustom;
+    const v = validateBackupText(JSON.stringify(payload));
+    if (!v.ok) throw new Error(v.error);
+    return commitValidatedBackup(v.cleanP, v.cleanC);
+  }
+
+  async function importBackupText(rawText) {
+    const v = validateBackupText(rawText);
+    if (!v.ok) return { ok: false, error: v.error };
+    const res = await commitValidatedBackup(v.cleanP, v.cleanC);
+    startNewSession();
+    renderLearn();
+    renderSearch();
+    return { ok: true, ...res };
   }
 
   // ========================================================= Session & Browse Logic
   function startNewSession() {
-    // Include audited words (and any custom words she manually added!)
     sessionQueue = S.buildSessionQueue(allWords(), progress, Date.now(), { maxCards: 10 });
     sessionIdx = 0;
     activeKey = null;
@@ -242,12 +469,16 @@
       if (st === "hard") nHard += 1;
       else if (st === "known") nKnown += 1;
     }
-    document.getElementById("cnt-hard").textContent = nHard;
-    document.getElementById("cnt-known").textContent = nKnown;
-    document.getElementById("cnt-custom").textContent = customWords.length;
-    document.getElementById("statKnown").textContent = nKnown;
-    document.getElementById("statHard").textContent = nHard;
-    document.getElementById("statTotal").textContent = words.length;
+    document.getElementById("cnt-hard").textContent = String(nHard);
+    document.getElementById("cnt-known").textContent = String(nKnown);
+    document.getElementById("cnt-custom").textContent = String(customWords.length);
+    document.getElementById("statKnown").textContent = String(nKnown);
+    document.getElementById("statHard").textContent = String(nHard);
+    document.getElementById("statTotal").textContent = String(words.length);
+    const packInfo = document.getElementById("packInfo");
+    if (packInfo && pack.words) {
+      packInfo.textContent = `LÆRE NORSK v${APP_VERSION} • ${pack.words.length} pārbaudīti vārdi + ${customWords.length} savi vārdi • Balss: ${pack.voice || ""}`;
+    }
   }
 
   function renderLearn() {
@@ -261,14 +492,22 @@
     const postEl = document.getElementById("postRevealActions");
     const emptyEl = document.getElementById("learnEmpty");
     const mount = document.getElementById("answerMount");
+    const progRow = document.getElementById("sessionProgressRow");
+    const progText = document.getElementById("sessionProgressText");
+    const progBar = document.getElementById("sessionProgress");
 
-    let item = null; // { word, kind, isSessionRetry, posText }
+    let item = null;
     if (currentMode === "session") {
       if (sessionIdx < sessionQueue.length) {
         const entry = sessionQueue[sessionIdx];
         const w = wordById(entry.id);
         if (w) {
-          item = { word: w, kind: entry.kind, isSessionRetry: !!entry.isSessionRetry, posText: `${sessionIdx + 1} / ${sessionQueue.length}` };
+          item = {
+            word: w,
+            kind: entry.kind,
+            isSessionRetry: !!entry.isSessionRetry,
+            posText: `${sessionIdx + 1} / ${sessionQueue.length}`,
+          };
         }
       }
     } else {
@@ -283,11 +522,12 @@
     if (!item) {
       activeKey = null;
       revealed = false;
-      mount.innerHTML = "";
-      cardEl.style.display = "none";
-      preEl.style.display = "none";
-      postEl.style.display = "none";
-      emptyEl.style.display = "block";
+      mount.replaceChildren();
+      setHidden(progRow, true);
+      setHidden(cardEl, true);
+      setHidden(preEl, true);
+      setHidden(postEl, true);
+      setHidden(emptyEl, false);
 
       const btnCont = document.getElementById("btnContinueSession");
       if (currentMode === "session") {
@@ -325,8 +565,17 @@
       try { window.scrollTo({ top: 0, behavior: "instant" }); } catch {}
     }
 
-    cardEl.style.display = "block";
-    emptyEl.style.display = "none";
+    if (currentMode === "session" && sessionQueue.length > 0) {
+      setHidden(progRow, false);
+      progText.textContent = `Šodien: ${sessionIdx + 1} no ${sessionQueue.length}`;
+      progBar.max = sessionQueue.length;
+      progBar.value = sessionIdx + 1;
+    } else {
+      setHidden(progRow, true);
+    }
+
+    setHidden(cardEl, false);
+    setHidden(emptyEl, true);
 
     // Front of card: ONLY Norwegian word + normal/slow audio (ZERO spoilers!)
     document.getElementById("cardTopic").textContent = w.category;
@@ -337,67 +586,68 @@
     if (item.kind === "review") {
       kindPill.textContent = "Atkārtojums";
       kindPill.className = "kind-pill";
-      kindPill.style.display = "inline-block";
+      setHidden(kindPill, false);
     } else if (item.kind === "retry") {
       kindPill.textContent = "Atkārtosim vēlreiz";
       kindPill.className = "kind-pill hard";
-      kindPill.style.display = "inline-block";
+      setHidden(kindPill, false);
     } else if (item.kind === "hard" && currentMode === "session") {
       kindPill.textContent = "Grūtais vārds";
       kindPill.className = "kind-pill hard";
-      kindPill.style.display = "inline-block";
+      setHidden(kindPill, false);
     } else {
-      kindPill.style.display = "none";
+      setHidden(kindPill, true);
     }
 
     const audioRow = document.getElementById("wordAudioRow");
     if (w.isCustom) {
-      audioRow.style.display = "none";
+      setHidden(audioRow, true);
     } else {
-      audioRow.style.display = "flex";
+      setHidden(audioRow, false);
       document.getElementById("btnPlayWord").onclick = () => playAudio(`./audio/${w.id}_word.mp3`, 1.0);
       document.getElementById("btnPlaySlow").onclick = () => playAudio(`./audio/${w.id}_word.mp3`, 0.75);
     }
 
-    // CRITICAL ACTIVE-RECALL GUARANTEE: Do NOT create example OR Latvian DOM nodes until revealed!
-    mount.innerHTML = "";
+    // CRITICAL ACTIVE-RECALL & SECURITY GUARANTEE:
+    // Pure DOM nodes (textContent only, ZERO innerHTML), created ONLY after revealed === true!
+    mount.replaceChildren();
     if (!revealed) {
-      preEl.style.display = "flex";
-      postEl.style.display = "none";
+      setHidden(preEl, false);
+      setHidden(postEl, true);
     } else {
       const st = progress[w.id] ? progress[w.id].status : null;
-      const badgeHtml = st === "known"
-        ? '<span class="status-badge known">✓ Atzīmēts: Zinu</span>'
-        : (st === "hard" ? '<span class="status-badge hard">☆ Atzīmēts: Vēl grūti</span>' : "");
+      const wrap = makeEl("div", "answer-reveal");
 
-      const wrap = document.createElement("div");
-      wrap.className = "answer-reveal";
+      const lvBox = makeEl("div", "lv-box");
+      lvBox.appendChild(makeEl("div", "lv-label", "Atbilde latviski"));
+      lvBox.appendChild(makeEl("div", "lv-word", w.lv));
+      if (st === "known") {
+        lvBox.appendChild(makeEl("span", "status-badge known", "✓ Atzīmēts: Zinu"));
+      } else if (st === "hard") {
+        lvBox.appendChild(makeEl("span", "status-badge hard", "☆ Atzīmēts: Vēl grūti"));
+      }
+      wrap.appendChild(lvBox);
 
-      let exampleHtml = "";
       if (w.example_nb) {
-        exampleHtml = `
-          <div class="example-box">
-            <div class="lv-label">Piemērs teikumā</div>
-            <p class="example-nb">${escapeHtml(w.example_nb)}</p>
-            ${w.example_lv ? `<p class="example-lv">${escapeHtml(w.example_lv)}</p>` : ""}
-            ${!w.isCustom ? '<button id="btnPlaySent" class="btn btn-sent-audio" type="button">🔊 Klausīties teikumu</button>' : ""}
-          </div>`;
+        const exBox = makeEl("div", "example-box");
+        exBox.appendChild(makeEl("div", "lv-label", "Piemērs teikumā"));
+        exBox.appendChild(makeEl("p", "example-nb", w.example_nb));
+        if (w.example_lv) {
+          exBox.appendChild(makeEl("p", "example-lv", w.example_lv));
+        }
+        if (!w.isCustom) {
+          const sentBtn = makeEl("button", "btn btn-sent-audio", "🔊 Klausīties teikumu");
+          sentBtn.id = "btnPlaySent";
+          sentBtn.type = "button";
+          sentBtn.onclick = () => playAudio(`./audio/${w.id}_sent.mp3`, 1.0);
+          exBox.appendChild(sentBtn);
+        }
+        wrap.appendChild(exBox);
       }
 
-      wrap.innerHTML = `
-        <div class="lv-box">
-          <div class="lv-label">Atbilde latviski</div>
-          <div class="lv-word">${escapeHtml(w.lv)}</div>
-          ${badgeHtml}
-        </div>
-        ${exampleHtml}
-      `;
       mount.appendChild(wrap);
-      const sentBtn = wrap.querySelector("#btnPlaySent");
-      if (sentBtn) sentBtn.onclick = () => playAudio(`./audio/${w.id}_sent.mp3`, 1.0);
-
-      preEl.style.display = "none";
-      postEl.style.display = "flex";
+      setHidden(preEl, true);
+      setHidden(postEl, false);
     }
 
     document.getElementById("btnReveal").onclick = () => {
@@ -430,7 +680,6 @@
       const nextRec = S.rateWord(progress[w.id], "hard", Date.now(), { isSessionRetry: item.isSessionRetry });
       await saveProgressRecord(w.id, nextRec);
       if (currentMode === "session") {
-        // Gently show this hard word once more ~3-4 cards later in the same sitting!
         sessionQueue = S.insertSameSessionRetry(sessionQueue, sessionIdx, w.id);
         sessionIdx += 1;
       } else {
@@ -444,9 +693,29 @@
   }
 
   // ========================================================= Dictionary / Search + Custom Words
+  function openAddWordPanel(prefillWord) {
+    const panel = document.getElementById("addWordPanel");
+    const cMsg = document.getElementById("customMsg");
+    const nbInput = document.getElementById("customNb");
+    const lvInput = document.getElementById("customLv");
+
+    setHidden(panel, false);
+    cMsg.className = "backup-msg";
+    cMsg.textContent = "";
+
+    const wordToFill = String(prefillWord || document.getElementById("searchInput").value || "").trim();
+    if (wordToFill) {
+      nbInput.value = wordToFill.slice(0, MAX_WORD_LEN);
+      lvInput.focus();
+    } else {
+      nbInput.focus();
+    }
+  }
+
   function renderSearch() {
     updateCounts();
     const qRaw = document.getElementById("searchInput").value.trim();
+    safeSessionSet(SS_SEARCH_KEY, qRaw);
     const qFold = foldText(qRaw);
 
     document.getElementById("btnFilterMine").classList.toggle("active", filterMineOnly);
@@ -455,15 +724,24 @@
       ? pool
       : pool.filter((w) => foldText(`${w.nb} ${w.lv} ${w.example_nb || ""} ${w.example_lv || ""} ${w.category}`).includes(qFold));
 
-    // Show clean 1-tap Google Translate lookup bar whenever a word is typed in Search
+    // Google Translate QoL lookup bar (appears whenever 2+ chars typed)
     const extBox = document.getElementById("extLookupBox");
+    const copyMsg = document.getElementById("extCopyMsg");
     if (qRaw.length >= 2) {
       document.getElementById("extQueryLabel").textContent = qRaw;
       const enc = encodeURIComponent(qRaw);
-      document.getElementById("linkGTrans").href = `https://translate.google.com/?sl=no&tl=lv&text=${enc}&op=translate`;
-      extBox.style.display = "block";
+      const linkEl = document.getElementById("linkGTrans");
+      linkEl.href = `https://translate.google.com/?sl=no&tl=lv&text=${enc}&op=translate`;
+      // Synchronous write-only clipboard copy inside the direct tap gesture!
+      linkEl.onclick = () => {
+        copyTextDirect(qRaw);
+      };
+      document.getElementById("btnCopyQuery").onclick = () => copyTextDirect(qRaw);
+      document.getElementById("btnQuickAdd").onclick = () => openAddWordPanel(qRaw);
+      setHidden(extBox, false);
     } else {
-      extBox.style.display = "none";
+      setHidden(extBox, true);
+      if (copyMsg) setHidden(copyMsg, true);
     }
 
     document.getElementById("searchCount").textContent = filterMineOnly
@@ -471,18 +749,21 @@
       : `Atrasti vārdi: ${matches.length} no ${pool.length}`;
 
     const listEl = document.getElementById("dictList");
-    listEl.innerHTML = "";
+    listEl.replaceChildren();
 
     for (const w of matches) {
       const st = progress[w.id] ? progress[w.id].status : null;
-      const div = document.createElement("div");
-      div.className = "dict-item";
+      const div = makeEl("div", "dict-item");
       const tag = st === "known" ? " ✓" : st === "hard" ? " ☆" : "";
-      const mineBadge = w.isCustom ? ' <span class="kind-pill" style="font-size:0.75rem">Mans vārds</span>' : "";
 
-      const head = document.createElement("div");
-      head.className = "dict-head";
-      head.innerHTML = `<span class="dict-nb">${escapeHtml(w.nb)}${tag}${mineBadge}</span><span class="dict-lv">${escapeHtml(w.lv)}</span>`;
+      const head = makeEl("div", "dict-head");
+      const nbSpan = makeEl("span", "dict-nb", `${w.nb}${tag}`);
+      if (w.isCustom) {
+        nbSpan.appendChild(makeEl("span", "kind-pill mine-badge", "Mans vārds"));
+      }
+      const lvSpan = makeEl("span", "dict-lv", w.lv);
+      head.appendChild(nbSpan);
+      head.appendChild(lvSpan);
       head.onclick = () => {
         expandedDictId = expandedDictId === w.id ? null : w.id;
         renderSearch();
@@ -490,46 +771,56 @@
       div.appendChild(head);
 
       if (expandedDictId === w.id) {
-        const det = document.createElement("div");
-        det.className = "dict-details";
-        det.innerHTML = `
-          ${w.example_nb ? `<p class="example-nb">${escapeHtml(w.example_nb)}</p>` : ""}
-          ${w.example_lv ? `<p class="example-lv">${escapeHtml(w.example_lv)}</p>` : ""}
-          ${!w.isCustom ? `
-          <div class="audio-row">
-            <button class="btn btn-audio" type="button" data-play="word">🔊 Vārds</button>
-            <button class="btn btn-slow" type="button" data-play="sent">🔊 Teikums</button>
-          </div>` : `<p class="calm-note" style="margin:0 0 0.65rem">Paša pievienots vārds (bez audio ieraksta).</p>`}
-          <div class="action-grid">
-            <button class="btn btn-known" type="button" data-mark="known">✓ Zinu</button>
-            <button class="btn btn-hard" type="button" data-mark="hard">☆ Vēl grūti</button>
-            ${w.isCustom ? '<button class="btn btn-danger-soft" type="button" data-del="1" style="flex:1 1 100%">Dzēst šo vārdu</button>' : ""}
-          </div>
-        `;
-        const bw = det.querySelector('[data-play="word"]');
-        const bs = det.querySelector('[data-play="sent"]');
-        if (bw) bw.onclick = () => playAudio(`./audio/${w.id}_word.mp3`, 1.0);
-        if (bs) bs.onclick = () => playAudio(`./audio/${w.id}_sent.mp3`, 1.0);
-        det.querySelector('[data-mark="known"]').onclick = async () => {
+        const det = makeEl("div", "dict-details");
+        if (w.example_nb) det.appendChild(makeEl("p", "example-nb", w.example_nb));
+        if (w.example_lv) det.appendChild(makeEl("p", "example-lv", w.example_lv));
+
+        if (!w.isCustom) {
+          const aRow = makeEl("div", "audio-row");
+          const bw = makeEl("button", "btn btn-audio", "🔊 Vārds");
+          bw.type = "button";
+          bw.onclick = () => playAudio(`./audio/${w.id}_word.mp3`, 1.0);
+          const bs = makeEl("button", "btn btn-slow", "🔊 Teikums");
+          bs.type = "button";
+          bs.onclick = () => playAudio(`./audio/${w.id}_sent.mp3`, 1.0);
+          aRow.appendChild(bw);
+          aRow.appendChild(bs);
+          det.appendChild(aRow);
+        } else {
+          det.appendChild(makeEl("p", "calm-note custom-no-audio-note", "Paša pievienots vārds (bez audio ieraksta)."));
+        }
+
+        const actGrid = makeEl("div", "action-grid");
+        const bKnown = makeEl("button", "btn btn-known", "✓ Zinu");
+        bKnown.type = "button";
+        bKnown.onclick = async () => {
           await saveProgressRecord(w.id, S.rateWord(progress[w.id], "known", Date.now()));
           renderLearn();
           renderSearch();
         };
-        det.querySelector('[data-mark="hard"]').onclick = async () => {
+        const bHard = makeEl("button", "btn btn-hard", "☆ Vēl grūti");
+        bHard.type = "button";
+        bHard.onclick = async () => {
           await saveProgressRecord(w.id, S.rateWord(progress[w.id], "hard", Date.now()));
           renderLearn();
           renderSearch();
         };
-        const bd = det.querySelector('[data-del="1"]');
-        if (bd) {
-          bd.onclick = async () => {
+        actGrid.appendChild(bKnown);
+        actGrid.appendChild(bHard);
+
+        if (w.isCustom) {
+          const bDel = makeEl("button", "btn btn-danger-soft btn-full", "Dzēst šo vārdu");
+          bDel.type = "button";
+          bDel.onclick = async () => {
             await deleteCustomWord(w.id);
             expandedDictId = null;
             startNewSession();
             renderLearn();
             renderSearch();
           };
+          actGrid.appendChild(bDel);
         }
+        det.appendChild(actGrid);
         div.appendChild(det);
       }
       listEl.appendChild(div);
@@ -547,9 +838,9 @@
     const payload = {
       app: "laere-norsk-lv",
       schema_version: 2,
-      pack_version: pack.pack_version,
+      pack_version: pack.pack_version || APP_VERSION,
       exported_at: new Date().toISOString(),
-      progress,
+      progress: plainProgressCopy(progress),
       custom_words: customWords,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -565,30 +856,37 @@
   }
 
   async function importBackupFile(file) {
+    if (!file) return;
+    if (file.size > MAX_BACKUP_BYTES) {
+      showBackupMsg("Kopijas fails ir pārāk liels (maksimums 2 MB). Esošais progress netika mainīts.", false);
+      return;
+    }
     try {
-      const data = JSON.parse(await file.text());
-      if (!data || typeof data.progress !== "object" || data.progress === null) {
-        showBackupMsg("Šis fails nav derīga progresa kopija.", false);
+      const rawText = await file.text();
+      const res = await importBackupText(rawText);
+      if (!res.ok) {
+        showBackupMsg(`${res.error} Esošais progress netika mainīts.`, false);
         return;
       }
-      const res = await restoreBackupData(data.progress, data.custom_words);
-      startNewSession();
-      renderLearn();
-      renderSearch();
-      showBackupMsg(`Kopija atjaunota! (${res.progCount} vārdu progress${res.customCount ? `, ${res.customCount} savi vārdi` : ""})`, true);
+      showBackupMsg(
+        `Kopija atjaunota! (${res.progCount} vārdu progress${res.customCount ? `, ${res.customCount} savi vārdi` : ""})`,
+        true
+      );
     } catch {
-      showBackupMsg("Neizdevās nolasīt kopijas failu.", false);
+      showBackupMsg("Neizdevās nolasīt kopijas failu. Esošais progress netika mainīts.", false);
     }
   }
 
   // ========================================================= Navigation & Offline SW
   function showScreen(name) {
+    const valid = ["learn", "search", "backup"].includes(name) ? name : "learn";
+    safeSessionSet(SS_SCREEN_KEY, valid);
     ["learn", "search", "backup"].forEach((s) => {
-      document.getElementById(`screen-${s}`).classList.toggle("active", s === name);
-      document.getElementById(`nav-${s}`).classList.toggle("active", s === name);
+      document.getElementById(`screen-${s}`).classList.toggle("active", s === valid);
+      document.getElementById(`nav-${s}`).classList.toggle("active", s === valid);
     });
-    if (name === "search") renderSearch();
-    if (name === "backup") updateCounts();
+    if (valid === "search") renderSearch();
+    if (valid === "backup") updateCounts();
   }
 
   async function verifyOfflineCacheReady() {
@@ -596,9 +894,9 @@
     if (!("caches" in window)) return;
     try {
       const keys = await caches.keys();
-      const activeKey = keys.find((k) => k.startsWith("laere-norsk-"));
-      if (!activeKey) return;
-      const cache = await caches.open(activeKey);
+      const activeCache = keys.find((k) => k.startsWith("laere-norsk-"));
+      if (!activeCache) return;
+      const cache = await caches.open(activeCache);
       const cachedReqs = await cache.keys();
       const mp3Count = cachedReqs.filter((r) => r.url.endsWith(".mp3")).length;
       const totalNeeded = pack.words.length * 2;
@@ -629,22 +927,27 @@
 
   async function init() {
     window.__NORWEGIAN_APP__ = {
+      version: APP_VERSION,
       isRevealed: () => revealed,
-      getProgress: () => ({ ...progress }),
+      getProgress: () => plainProgressCopy(progress),
       getCustomWords: () => [...customWords],
       getSession: () => [...sessionQueue],
       restoreBackupData,
+      importBackupText,
+      validateBackupText,
       foldText,
     };
+
+    // Ask Android Chrome to keep local learning progress persistent when storage is tight
+    if (navigator.storage && typeof navigator.storage.persist === "function") {
+      navigator.storage.persist().catch(() => {});
+    }
 
     const res = await fetch("./words.json");
     pack = await res.json();
     const loaded = await loadAllData();
     progress = loaded.progress;
     customWords = loaded.customWords;
-
-    document.getElementById("packInfo").textContent =
-      `LÆRE NORSK v1.2.1 • ${pack.words.length} pārbaudīti vārdi + ${customWords.length} savi vārdi • Balss: ${pack.voice}`;
 
     ["session", "hard", "known"].forEach((m) => {
       document.getElementById(`mode-${m}`).onclick = () => {
@@ -661,9 +964,15 @@
     document.getElementById("nav-search").onclick = () => showScreen("search");
     document.getElementById("nav-backup").onclick = () => showScreen("backup");
 
-    document.getElementById("searchInput").addEventListener("input", renderSearch);
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", () => {
+      setHidden(document.getElementById("extCopyMsg"), true);
+      renderSearch();
+    });
     document.getElementById("btnClearSearch").onclick = () => {
-      document.getElementById("searchInput").value = "";
+      searchInput.value = "";
+      safeSessionSet(SS_SEARCH_KEY, "");
+      setHidden(document.getElementById("extCopyMsg"), true);
       renderSearch();
     };
 
@@ -671,26 +980,23 @@
     const panel = document.getElementById("addWordPanel");
     const cMsg = document.getElementById("customMsg");
     document.getElementById("btnOpenAdd").onclick = () => {
-      const opening = panel.style.display === "none";
-      panel.style.display = opening ? "block" : "none";
-      cMsg.className = "backup-msg";
-      if (opening) {
-        const curQ = document.getElementById("searchInput").value.trim();
-        if (curQ && !document.getElementById("customNb").value.trim()) {
-          document.getElementById("customNb").value = curQ;
-        }
-        document.getElementById("customNb").focus();
-      }
+      if (panel.classList.contains("hidden")) openAddWordPanel();
+      else setHidden(panel, true);
     };
     document.getElementById("btnCancelCustom").onclick = () => {
-      panel.style.display = "none";
+      setHidden(panel, true);
     };
     document.getElementById("btnSaveCustom").onclick = async () => {
-      const nb = document.getElementById("customNb").value.trim();
-      const lv = document.getElementById("customLv").value.trim();
-      const ex = document.getElementById("customEx").value.trim();
+      const nb = document.getElementById("customNb").value.trim().slice(0, MAX_WORD_LEN);
+      const lv = document.getElementById("customLv").value.trim().slice(0, MAX_WORD_LEN);
+      const ex = document.getElementById("customEx").value.trim().slice(0, MAX_EXAMPLE_LEN);
       if (!nb || !lv) {
         cMsg.textContent = "Lūdzu ieraksti gan norvēģu vārdu, gan nozīmi latviski.";
+        cMsg.className = "backup-msg err";
+        return;
+      }
+      if (customWords.length >= MAX_CUSTOM_WORDS) {
+        cMsg.textContent = "Sasniegts maksimālais paša pievienoto vārdu skaits.";
         cMsg.className = "backup-msg err";
         return;
       }
@@ -707,7 +1013,7 @@
       document.getElementById("customNb").value = "";
       document.getElementById("customLv").value = "";
       document.getElementById("customEx").value = "";
-      panel.style.display = "none";
+      setHidden(panel, true);
       startNewSession();
       renderLearn();
       renderSearch();
@@ -727,9 +1033,19 @@
       }
     });
 
+    // Restore search query & screen if learner came Back from Google Translate
+    const savedQuery = safeSessionGet(SS_SEARCH_KEY);
+    if (savedQuery) searchInput.value = savedQuery;
+
     startNewSession();
     renderLearn();
     renderSearch();
+
+    const savedScreen = safeSessionGet(SS_SCREEN_KEY);
+    if (savedScreen === "search" || savedScreen === "backup") {
+      showScreen(savedScreen);
+    }
+
     registerOfflineSW();
   }
 

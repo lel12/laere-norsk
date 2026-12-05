@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#15614B">
   <title>LÆRE NORSK</title>
   <link rel="manifest" href="./manifest.json">
@@ -11,7 +12,16 @@
 </head>
 <body>
   <header class="app-header">
-    <h1>🇳🇴 LÆRE NORSK</h1>
+    <div class="brand-wrap">
+      <svg class="flag-badge" viewBox="0 0 22 16" width="30" height="22" aria-hidden="true" focusable="false">
+        <rect width="22" height="16" rx="2" fill="#BA0C2F"/>
+        <rect x="6" width="4" height="16" fill="#FFFFFF"/>
+        <rect y="6" width="22" height="4" fill="#FFFFFF"/>
+        <rect x="7" width="2" height="16" fill="#00205B"/>
+        <rect y="7" width="22" height="2" fill="#00205B"/>
+      </svg>
+      <h1>LÆRE NORSK</h1>
+    </div>
     <span id="offlineStatus" class="offline-pill">Sagatavo bezsaisti...</span>
   </header>
 
@@ -24,11 +34,18 @@
         <button id="mode-known" class="mode-btn" type="button">Zināmie (<span id="cnt-known">0</span>)</button>
       </div>
 
-      <div id="learnCard" class="card">
+      <div id="sessionProgressRow" class="session-progress-row">
+        <div class="session-progress-head">
+          <span id="sessionProgressText" class="session-progress-text">Šodien: 1 no 10</span>
+        </div>
+        <progress id="sessionProgress" class="session-progress" value="1" max="10" aria-label="Sesijas progress"></progress>
+      </div>
+
+      <div id="learnCard" class="card learn-card">
         <div class="meta-row">
-          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+          <div class="pill-group">
             <span id="cardTopic" class="topic-pill">...</span>
-            <span id="cardKindPill" class="kind-pill" style="display:none"></span>
+            <span id="cardKindPill" class="kind-pill hidden"></span>
           </div>
           <span id="cardPos" class="counter">0 / 0</span>
         </div>
@@ -52,17 +69,17 @@
       </div>
 
       <!-- ACTION ZONE 2: AFTER REVEAL -->
-      <div id="postRevealActions" class="action-grid" style="display:none">
+      <div id="postRevealActions" class="action-grid hidden">
         <button id="btnKnown" class="btn btn-known" type="button">✓ Zinu</button>
         <button id="btnHard" class="btn btn-hard" type="button">☆ Vēl grūti</button>
         <button id="btnNext" class="btn btn-skip" type="button">Nākamais vārds →</button>
       </div>
 
-      <div id="learnEmpty" class="card empty-box" style="display:none">
+      <div id="learnEmpty" class="card empty-box hidden">
         <h2 id="emptyTitle">Lieliski! Šī daļa pabeigta.</h2>
         <p id="emptyDesc" class="calm-note">Mācies savā tempā — bez steigas.</p>
-        <div style="margin-top:1rem">
-          <button id="btnContinueSession" class="btn btn-known" type="button" style="width:100%">Turpināt mācīties</button>
+        <div class="empty-actions">
+          <button id="btnContinueSession" class="btn btn-known btn-full" type="button">Turpināt mācīties</button>
         </div>
       </div>
     </section>
@@ -75,56 +92,61 @@
       </div>
 
       <div class="dict-toolbar">
-        <button id="btnOpenAdd" class="btn btn-known" type="button" style="flex:1 1 11rem">＋ Pievienot savu vārdu</button>
-        <button id="btnFilterMine" class="btn btn-slow" type="button" style="flex:1 1 8rem">Mani vārdi (<span id="cnt-custom">0</span>)</button>
+        <button id="btnOpenAdd" class="btn btn-outline-emerald btn-flex-wide" type="button">＋ Pievienot savu vārdu</button>
+        <button id="btnFilterMine" class="btn btn-slow btn-flex-mid" type="button">Mani vārdi (<span id="cnt-custom">0</span>)</button>
       </div>
 
-      <!-- External full dictionary lookup bar (Google Translate — appears whenever a word is typed in Search!) -->
-      <div id="extLookupBox" class="card ext-lookup" style="display:none">
-        <p class="calm-note" style="margin:0 0 0.6rem">Meklēt "<b id="extQueryLabel"></b>" pilnajā tulkotājā (nepieciešams internets):</p>
-        <div class="audio-row" style="margin-bottom:0">
-          <a id="linkGTrans" class="btn btn-audio" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; width:100%">🌐 Tulkot ar Google</a>
+      <!-- External full dictionary lookup bar (Google Translate — auto-copies word on tap!) -->
+      <div id="extLookupBox" class="card ext-lookup hidden">
+        <p class="ext-title">Meklēt vārdu Google tulkotājā:</p>
+        <div id="extQueryLabel" class="ext-query-word"></div>
+        <a id="linkGTrans" class="btn btn-known btn-full btn-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">🌐 Tulkot ar Google</a>
+        <div class="ext-secondary-row">
+          <button id="btnCopyQuery" class="btn btn-slow btn-flex-mid" type="button">📋 Kopēt vārdu</button>
+          <button id="btnQuickAdd" class="btn btn-outline-emerald btn-flex-mid" type="button">＋ Pievienot vārdu</button>
         </div>
+        <div id="extCopyMsg" class="copy-msg hidden" role="status"></div>
+        <p class="calm-note ext-hint">Tulkotājam var būt nepieciešams internets. Nospiežot “Tulkot ar Google”, vārds tiek arī nokopēts — ja lietotne atveras tukša, vienkārši nospied “Ielīmēt”.</p>
       </div>
 
-      <!-- Simple 2-box Add Custom Word Panel -->
-      <div id="addWordPanel" class="card" style="display:none">
-        <h2 style="margin:0 0 0.7rem; font-size:1.25rem">Pievienot savu vārdu</h2>
+      <!-- Simple Add Custom Word Panel -->
+      <div id="addWordPanel" class="card hidden">
+        <h2 class="section-title">Pievienot savu vārdu</h2>
         <label class="field-label" for="customNb">Norvēģu vārds</label>
-        <input id="customNb" class="text-field" type="text" placeholder="piem., kake" autocomplete="off">
+        <input id="customNb" class="text-field" type="text" maxlength="140" placeholder="piem., kake" autocomplete="off">
 
         <label class="field-label" for="customLv">Nozīme latviski</label>
-        <input id="customLv" class="text-field" type="text" placeholder="piem., kūka" autocomplete="off">
+        <input id="customLv" class="text-field" type="text" maxlength="140" placeholder="piem., kūka" autocomplete="off">
 
         <label class="field-label" for="customEx">Piemērs (nav obligāti)</label>
-        <input id="customEx" class="text-field" type="text" placeholder="piem., God kake!" autocomplete="off">
+        <input id="customEx" class="text-field" type="text" maxlength="240" placeholder="piem., God kake!" autocomplete="off">
 
-        <div class="action-grid" style="margin-top:0.85rem">
+        <div class="action-grid form-actions">
           <button id="btnSaveCustom" class="btn btn-known" type="button">✓ Saglabāt vārdu</button>
-          <button id="btnCancelCustom" class="btn btn-skip" type="button" style="flex:1 1 7rem">Atcelt</button>
+          <button id="btnCancelCustom" class="btn btn-skip btn-flex-mid" type="button">Atcelt</button>
         </div>
         <div id="customMsg" class="backup-msg" role="status"></div>
       </div>
 
-      <p id="searchCount" class="calm-note" style="margin-bottom:0.7rem"></p>
+      <p id="searchCount" class="calm-note search-count"></p>
       <div id="dictList"></div>
     </section>
 
     <!-- SCREEN 3: BACKUP & PROGRESS -->
     <section id="screen-backup" class="screen" aria-label="Kopija">
       <div class="card">
-        <h2 style="margin:0 0 0.75rem; font-size:1.3rem">Mans progress</h2>
+        <h2 class="section-title">Mans progress</h2>
         <div class="stat-grid">
           <div class="stat-box">
             <div id="statKnown" class="stat-num">0</div>
             <div class="stat-label">Zināmie vārdi</div>
           </div>
           <div class="stat-box">
-            <div id="statHard" class="stat-num" style="color:var(--amber)">0</div>
+            <div id="statHard" class="stat-num stat-num-hard">0</div>
             <div class="stat-label">Grūtie vārdi</div>
           </div>
           <div class="stat-box">
-            <div id="statTotal" class="stat-num" style="color:var(--blue)">0</div>
+            <div id="statTotal" class="stat-num stat-num-total">0</div>
             <div class="stat-label">Kopā vārdu</div>
           </div>
         </div>
@@ -132,20 +154,20 @@
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 0.5rem; font-size:1.3rem">Drošības kopija</h2>
-        <p class="calm-note" style="margin-bottom:0.9rem">
-          Saglabā gan savu progresu, gan paša pievienotos vārdus vienā failā.
+        <h2 class="section-title">Drošības kopija</h2>
+        <p class="calm-note backup-desc">
+          Saglabā gan savu progresu, gan paša pievienotos vārdus vienā failā. Ik pa laikam saglabā kopiju, jo pārlūka datu dzēšana var izdzēst vietējo progresu.
         </p>
         <div class="backup-actions">
           <button id="btnExport" class="btn btn-known" type="button">💾 Saglabāt kopiju</button>
-          <button id="btnImportTrigger" class="btn btn-audio" type="button">📂 Atjaunot kopiju</button>
-          <input id="importFile" type="file" accept=".json,application/json" style="display:none">
+          <button id="btnImportTrigger" class="btn btn-outline-emerald" type="button">📂 Atjaunot kopiju</button>
+          <input id="importFile" class="hidden" type="file" accept=".json,application/json">
         </div>
         <div id="backupMsg" class="backup-msg" role="status"></div>
       </div>
 
       <div class="card">
-        <p id="packInfo" class="calm-note" style="margin:0"></p>
+        <p id="packInfo" class="calm-note pack-info"></p>
       </div>
     </section>
   </main>
