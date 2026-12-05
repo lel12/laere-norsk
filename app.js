@@ -8,7 +8,7 @@
  */
 (() => {
   const S = window.LaereScheduler;
-  const APP_VERSION = "1.2.4";
+  const APP_VERSION = "1.2.5";
   const DB_NAME = "NorveguMacibuDB";
   const DB_VERSION = 2;
   const STORE_PROG = "progress";
@@ -836,6 +836,13 @@
       linkEl.onclick = () => {
         copyTextDirect(qRaw);
       };
+      const linkLvNo = document.getElementById("linkGTransLvNo");
+      if (linkLvNo) {
+        linkLvNo.href = `https://translate.google.com/?sl=lv&tl=no&text=${enc}&op=translate`;
+        linkLvNo.onclick = () => {
+          copyTextDirect(qRaw);
+        };
+      }
       document.getElementById("btnCopyQuery").onclick = () => copyTextDirect(qRaw);
       document.getElementById("btnQuickAdd").onclick = () => openAddWordPanel(qRaw);
       setHidden(extBox, false);

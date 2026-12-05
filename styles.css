@@ -523,6 +523,12 @@ main {
   -webkit-user-select: all;
 }
 
+.ext-primary-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
 .ext-secondary-row {
   display: flex;
   gap: 0.6rem;

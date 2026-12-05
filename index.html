@@ -98,17 +98,20 @@
         <button id="btnFilterMine" class="btn btn-slow btn-flex-mid" type="button">Mani vārdi (<span id="cnt-custom">0</span>)</button>
       </div>
 
-      <!-- External full dictionary lookup bar (Google Translate — auto-copies word on tap!) -->
+      <!-- External full dictionary lookup bar (2-way Google Translate — auto-copies word on tap!) -->
       <div id="extLookupBox" class="card ext-lookup hidden">
         <p class="ext-title">Meklēt vārdu Google tulkotājā:</p>
         <div id="extQueryLabel" class="ext-query-word"></div>
-        <a id="linkGTrans" class="btn btn-known btn-full btn-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">🌐 Tulkot ar Google</a>
+        <div class="ext-primary-row">
+          <a id="linkGTrans" class="btn btn-known btn-flex-mid btn-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">🇳🇴 → 🇱🇻 Google</a>
+          <a id="linkGTransLvNo" class="btn btn-audio btn-flex-mid btn-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">🇱🇻 → 🇳🇴 Google</a>
+        </div>
         <div class="ext-secondary-row">
           <button id="btnCopyQuery" class="btn btn-slow btn-flex-mid" type="button">📋 Kopēt vārdu</button>
           <button id="btnQuickAdd" class="btn btn-outline-emerald btn-flex-mid" type="button">＋ Pievienot vārdu</button>
         </div>
         <div id="extCopyMsg" class="copy-msg hidden" role="status"></div>
-        <p class="calm-note ext-hint">Tulkotājam var būt nepieciešams internets. Nospiežot “Tulkot ar Google”, vārds tiek arī nokopēts — ja lietotne atveras tukša, vienkārši nospied “Ielīmēt”.</p>
+        <p class="calm-note ext-hint">Tulkotājam var būt nepieciešams internets. Nospiežot Google pogu, vārds tiek arī nokopēts — ja lietotne atveras tukša, vienkārši nospied “Ielīmēt”.</p>
       </div>
 
       <!-- Simple Add Custom Word Panel -->
