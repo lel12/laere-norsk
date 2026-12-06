@@ -8,7 +8,7 @@
  */
 (() => {
   const S = window.LaereScheduler;
-  const APP_VERSION = "1.3.1";
+  const APP_VERSION = "1.3.2";
   const AUDIO_CACHE_NAME = "laere-norsk-audio-v1";
   const SS_SW_RELOAD_KEY = "laere_norsk_sw_reload_ts_v1";
   const SS_SITTING_KEY = "laere_norsk_sitting_v1";
@@ -56,6 +56,35 @@
     if (className) el.className = className;
     if (text !== undefined && text !== null) el.textContent = String(text);
     return el;
+  }
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const ICON_PATHS = {
+    arrow: ["M4 12h16", "M13 5l7 7-7 7"],
+    check: ["M4 12.5l5.5 5.5L20 6.5"],
+    retry: ["M21 12a9 9 0 1 1-3-6.7L21 8", "M21 3v5h-5"],
+    undo: ["M9 14L4 9l5-5", "M4 9h10.5a5.5 5.5 0 0 1 0 11H11"],
+  };
+
+  function createIcon(kind) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", `btn-icon icon-${kind}`);
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    for (const d of ICON_PATHS[kind] || []) {
+      const p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", d);
+      svg.appendChild(p);
+    }
+    return svg;
+  }
+
+  function setBtnLabel(btn, text) {
+    if (!btn) return;
+    const lbl = btn.querySelector(".btn-label");
+    if (lbl) lbl.textContent = String(text);
+    else btn.textContent = String(text);
   }
 
   function allWords() {
@@ -641,23 +670,23 @@
         if (nextCheck.length > 0) {
           document.getElementById("emptyTitle").textContent = "Lieliski! Šī nelielā daļa pabeigta.";
           document.getElementById("emptyDesc").textContent = "Mācies savā tempā — kad vēlies, vari turpināt ar nākamajiem vārdiem.";
-          btnCont.textContent = `Turpināt (nākamie ${nextCheck.length} vārdi) →`;
+          setBtnLabel(btnCont, `Turpināt (nākamie ${nextCheck.length} vārdi)`);
           btnCont.onclick = () => { startNewSession(); renderLearn(); };
         } else {
           document.getElementById("emptyTitle").textContent = "Šodien viss mierīgi apskatīts!";
           document.getElementById("emptyDesc").textContent = "Visi vārdi atgriezīsies īstajā laikā. Vari arī apskatīt zināmos vārdus vai vārdnīcu.";
-          btnCont.textContent = "Apskatīt zināmos vārdus →";
+          setBtnLabel(btnCont, "Apskatīt zināmos vārdus");
           btnCont.onclick = () => { currentMode = "known"; browseIdx = 0; renderLearn(); };
         }
       } else if (currentMode === "hard") {
         document.getElementById("emptyTitle").textContent = "Šobrīd nav neviena grūta vārda!";
         document.getElementById("emptyDesc").textContent = "Mācies savā tempā — bez steigas.";
-        btnCont.textContent = "Atpakaļ uz mācīšanos →";
+        setBtnLabel(btnCont, "Atpakaļ uz mācīšanos");
         btnCont.onclick = () => { currentMode = "session"; startNewSession(); renderLearn(); };
       } else {
         document.getElementById("emptyTitle").textContent = "Vēl nav atzīmētu zināmo vārdu.";
-        document.getElementById("emptyDesc").textContent = "Atzīmē pirmo vārdu ar ✓ Zinu →, un tas parādīsies šeit.";
-        btnCont.textContent = "Sākt mācīties →";
+        document.getElementById("emptyDesc").textContent = "Atzīmē pirmo vārdu ar Zinu, un tas parādīsies šeit.";
+        setBtnLabel(btnCont, "Sākt mācīties");
         btnCont.onclick = () => { currentMode = "session"; startNewSession(); renderLearn(); };
       }
       return;
@@ -947,15 +976,19 @@
         }
 
         const actGrid = makeEl("div", "action-grid");
-        const bKnown = makeEl("button", "btn btn-known", "✓ Zinu");
+        const bKnown = makeEl("button", "btn btn-known");
         bKnown.type = "button";
+        bKnown.appendChild(createIcon("check"));
+        bKnown.appendChild(makeEl("span", "btn-label", "Zinu"));
         bKnown.onclick = async () => {
           await saveProgressRecord(w.id, S.rateWord(progress[w.id], "known", Date.now()));
           renderLearn();
           renderSearch();
         };
-        const bHard = makeEl("button", "btn btn-hard", "☆ Vēl grūti");
+        const bHard = makeEl("button", "btn btn-hard");
         bHard.type = "button";
+        bHard.appendChild(createIcon("retry"));
+        bHard.appendChild(makeEl("span", "btn-label", "Vēl grūti"));
         bHard.onclick = async () => {
           await saveProgressRecord(w.id, S.rateWord(progress[w.id], "hard", Date.now()));
           renderLearn();

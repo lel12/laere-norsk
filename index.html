@@ -37,7 +37,10 @@
       <div id="sessionProgressRow" class="session-progress-row">
         <div class="session-progress-head">
           <span id="sessionProgressText" class="session-progress-text">Šodien: 1 no 10</span>
-          <button id="btnUndo" class="btn-undo hidden" type="button">↶ Atpakaļ</button>
+          <button id="btnUndo" class="btn-undo hidden" type="button">
+            <svg class="btn-icon icon-undo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            <span class="btn-label">Atpakaļ</span>
+          </button>
         </div>
         <progress id="sessionProgress" class="session-progress" value="1" max="10" aria-label="Sesijas progress"></progress>
       </div>
@@ -69,10 +72,18 @@
         <button id="btnSkipPre" class="btn-quiet-link" type="button">Izlaist bez atbildes</button>
       </div>
 
-      <!-- ACTION ZONE 2: AFTER REVEAL (Both grading buttons show forward arrow →; quiet skip link has no arrow) -->
+      <!-- ACTION ZONE 2: AFTER REVEAL (Both grading buttons have bold SVG icons; quiet skip link has no arrow) -->
       <div id="postRevealActions" class="action-grid hidden">
-        <button id="btnKnown" class="btn btn-known" type="button">✓ Zinu →</button>
-        <button id="btnHard" class="btn btn-hard" type="button">↻ Vēl grūti →</button>
+        <button id="btnKnown" class="btn btn-known" type="button">
+          <svg class="btn-icon icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
+          <span class="btn-label">Zinu</span>
+          <svg class="btn-icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="M13 5l7 7-7 7"/></svg>
+        </button>
+        <button id="btnHard" class="btn btn-hard" type="button">
+          <svg class="btn-icon icon-retry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span class="btn-label">Vēl grūti</span>
+          <svg class="btn-icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="M13 5l7 7-7 7"/></svg>
+        </button>
         <button id="btnNext" class="btn-quiet-link" type="button">Izlaist bez vērtējuma</button>
       </div>
 
@@ -80,8 +91,14 @@
         <h2 id="emptyTitle">Lieliski! Šī daļa pabeigta.</h2>
         <p id="emptyDesc" class="calm-note">Mācies savā tempā — bez steigas.</p>
         <div class="empty-actions">
-          <button id="btnContinueSession" class="btn btn-known btn-continue-primary btn-full" type="button">Turpināt mācīties →</button>
-          <button id="btnUndoEmpty" class="btn-quiet-link btn-undo-quiet hidden" type="button">↶ Labot pēdējo vārdu</button>
+          <button id="btnContinueSession" class="btn btn-known btn-continue-primary btn-full" type="button">
+            <span class="btn-label">Turpināt mācīties</span>
+            <svg class="btn-icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="M13 5l7 7-7 7"/></svg>
+          </button>
+          <button id="btnUndoEmpty" class="btn-quiet-link btn-undo-quiet hidden" type="button">
+            <svg class="btn-icon icon-undo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            <span class="btn-label">Labot pēdējo vārdu</span>
+          </button>
         </div>
       </div>
     </section>
@@ -103,8 +120,16 @@
         <p class="ext-title">Meklēt vārdu Google tulkotājā:</p>
         <div id="extQueryLabel" class="ext-query-word"></div>
         <div class="ext-primary-row">
-          <a id="linkGTrans" class="btn btn-known btn-flex-mid btn-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">🇳🇴 → 🇱🇻 Google</a>
-          <a id="linkGTransLvNo" class="btn btn-audio btn-flex-mid btn-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">🇱🇻 → 🇳🇴 Google</a>
+          <a id="linkGTrans" class="btn btn-known btn-flex-mid btn-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+            <span class="btn-label">🇳🇴</span>
+            <svg class="btn-icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="M13 5l7 7-7 7"/></svg>
+            <span class="btn-label">🇱🇻 Google</span>
+          </a>
+          <a id="linkGTransLvNo" class="btn btn-audio btn-flex-mid btn-link" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+            <span class="btn-label">🇱🇻</span>
+            <svg class="btn-icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="M13 5l7 7-7 7"/></svg>
+            <span class="btn-label">🇳🇴 Google</span>
+          </a>
         </div>
         <div class="ext-secondary-row">
           <button id="btnCopyQuery" class="btn btn-slow btn-flex-mid" type="button">📋 Kopēt vārdu</button>
