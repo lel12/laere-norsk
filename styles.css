@@ -22,6 +22,8 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+button, a { touch-action: manipulation; }
+
 .hidden { display: none !important; }
 
 .sr-copy-helper {
@@ -416,6 +418,7 @@ main {
 .action-grid {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.65rem;
 }
 
@@ -425,7 +428,7 @@ main {
 
 .btn-reveal {
   flex: 1 1 100%;
-  min-height: 4rem;
+  min-height: 4.1rem;
   background: var(--emerald);
   color: #FFFFFF;
   font-size: 1.25rem;
@@ -433,15 +436,26 @@ main {
 
 .btn-known {
   flex: 1 1 8.5rem;
+  min-height: 3.95rem;
   background: var(--emerald);
   color: #FFFFFF;
+  font-size: 1.15rem;
 }
 
 .btn-hard {
   flex: 1 1 8.5rem;
+  min-height: 3.95rem;
   background: var(--amber-bg);
   color: var(--amber);
   border-color: var(--amber-border);
+  font-size: 1.15rem;
+}
+
+.btn-continue-primary {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 4.15rem;
+  font-size: 1.22rem;
 }
 
 .btn-skip {
@@ -449,6 +463,40 @@ main {
   background: var(--card);
   color: var(--ink);
   border-color: var(--border);
+}
+
+/* Quiet secondary text-link (zero box, zero forward arrow -> never steals thumb focus from primary actions!) */
+.btn-quiet-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 2.75rem;
+  margin-top: 0.55rem;
+  padding: 0.45rem 1.05rem;
+  border: none;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.btn-quiet-link:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-undo-quiet {
+  margin-top: 1.55rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
 }
 
 .status-badge {
@@ -709,10 +757,11 @@ main {
 }
 
 .empty-actions {
-  margin-top: 1.15rem;
+  margin-top: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 /* Bottom Navigation */

@@ -8,7 +8,7 @@
  */
 (() => {
   const S = window.LaereScheduler;
-  const APP_VERSION = "1.3.0";
+  const APP_VERSION = "1.3.1";
   const AUDIO_CACHE_NAME = "laere-norsk-audio-v1";
   const SS_SW_RELOAD_KEY = "laere_norsk_sw_reload_ts_v1";
   const SS_SITTING_KEY = "laere_norsk_sitting_v1";
@@ -38,6 +38,7 @@
   let browseIdx = 0;
   let activeKey = null;
   let revealed = false;
+  let revealGuardUntil = 0;
   let lastUndo = null;
   let actionBusy = false;
   let pendingSwReload = false;
@@ -640,23 +641,23 @@
         if (nextCheck.length > 0) {
           document.getElementById("emptyTitle").textContent = "Lieliski! Šī nelielā daļa pabeigta.";
           document.getElementById("emptyDesc").textContent = "Mācies savā tempā — kad vēlies, vari turpināt ar nākamajiem vārdiem.";
-          btnCont.textContent = "Turpināt mācīties";
+          btnCont.textContent = `Turpināt (nākamie ${nextCheck.length} vārdi) →`;
           btnCont.onclick = () => { startNewSession(); renderLearn(); };
         } else {
           document.getElementById("emptyTitle").textContent = "Šodien viss mierīgi apskatīts!";
           document.getElementById("emptyDesc").textContent = "Visi vārdi atgriezīsies īstajā laikā. Vari arī apskatīt zināmos vārdus vai vārdnīcu.";
-          btnCont.textContent = "Apskatīt zināmos vārdus";
+          btnCont.textContent = "Apskatīt zināmos vārdus →";
           btnCont.onclick = () => { currentMode = "known"; browseIdx = 0; renderLearn(); };
         }
       } else if (currentMode === "hard") {
         document.getElementById("emptyTitle").textContent = "Šobrīd nav neviena grūta vārda!";
         document.getElementById("emptyDesc").textContent = "Mācies savā tempā — bez steigas.";
-        btnCont.textContent = "Atpakaļ uz mācīšanos";
+        btnCont.textContent = "Atpakaļ uz mācīšanos →";
         btnCont.onclick = () => { currentMode = "session"; startNewSession(); renderLearn(); };
       } else {
         document.getElementById("emptyTitle").textContent = "Vēl nav atzīmētu zināmo vārdu.";
-        document.getElementById("emptyDesc").textContent = "Atzīmē pirmo vārdu ar ✓ Zinu, un tas parādīsies šeit.";
-        btnCont.textContent = "Sākt mācīties";
+        document.getElementById("emptyDesc").textContent = "Atzīmē pirmo vārdu ar ✓ Zinu →, un tas parādīsies šeit.";
+        btnCont.textContent = "Sākt mācīties →";
         btnCont.onclick = () => { currentMode = "session"; startNewSession(); renderLearn(); };
       }
       return;
@@ -763,6 +764,7 @@
 
     document.getElementById("btnReveal").onclick = () => {
       revealed = true;
+      revealGuardUntil = Date.now() + 380; // Prevent accidental mobile double-tap from immediately grading the revealed card
       renderLearn();
     };
 
@@ -785,8 +787,8 @@
     document.getElementById("btnSkipPre").onclick = advance;
     document.getElementById("btnNext").onclick = advance;
 
-    document.getElementById("btnKnown").onclick = async () => {
-      if (actionBusy) return;
+    document.getElementById("btnKnown").onclick = async (e) => {
+      if (actionBusy || (e && e.isTrusted && Date.now() < revealGuardUntil)) return;
       actionBusy = true;
       setStudyButtonsDisabled(true);
       stopAudio();
@@ -810,8 +812,8 @@
       }
     };
 
-    document.getElementById("btnHard").onclick = async () => {
-      if (actionBusy) return;
+    document.getElementById("btnHard").onclick = async (e) => {
+      if (actionBusy || (e && e.isTrusted && Date.now() < revealGuardUntil)) return;
       actionBusy = true;
       setStudyButtonsDisabled(true);
       stopAudio();

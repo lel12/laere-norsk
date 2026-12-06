@@ -63,25 +63,25 @@
         <div id="answerMount"></div>
       </div>
 
-      <!-- ACTION ZONE 1: BEFORE REVEAL -->
+      <!-- ACTION ZONE 1: BEFORE REVEAL (Only ONE big green thumb button; quiet text link below — no arrow!) -->
       <div id="preRevealActions" class="action-grid">
         <button id="btnReveal" class="btn btn-reveal" type="button">👁️ Parādīt atbildi</button>
-        <button id="btnSkipPre" class="btn btn-skip" type="button">Nākamais vārds →</button>
+        <button id="btnSkipPre" class="btn-quiet-link" type="button">Izlaist bez atbildes</button>
       </div>
 
-      <!-- ACTION ZONE 2: AFTER REVEAL -->
+      <!-- ACTION ZONE 2: AFTER REVEAL (Both grading buttons show forward arrow →; quiet skip link has no arrow) -->
       <div id="postRevealActions" class="action-grid hidden">
-        <button id="btnKnown" class="btn btn-known" type="button">✓ Zinu</button>
-        <button id="btnHard" class="btn btn-hard" type="button">☆ Vēl grūti</button>
-        <button id="btnNext" class="btn btn-skip" type="button">Nākamais vārds →</button>
+        <button id="btnKnown" class="btn btn-known" type="button">✓ Zinu →</button>
+        <button id="btnHard" class="btn btn-hard" type="button">↻ Vēl grūti →</button>
+        <button id="btnNext" class="btn-quiet-link" type="button">Izlaist bez vērtējuma</button>
       </div>
 
       <div id="learnEmpty" class="card empty-box hidden">
         <h2 id="emptyTitle">Lieliski! Šī daļa pabeigta.</h2>
         <p id="emptyDesc" class="calm-note">Mācies savā tempā — bez steigas.</p>
         <div class="empty-actions">
-          <button id="btnContinueSession" class="btn btn-known btn-full" type="button">Turpināt mācīties</button>
-          <button id="btnUndoEmpty" class="btn btn-skip btn-full hidden" type="button">↶ Atpakaļ uz iepriekšējo vārdu</button>
+          <button id="btnContinueSession" class="btn btn-known btn-continue-primary btn-full" type="button">Turpināt mācīties →</button>
+          <button id="btnUndoEmpty" class="btn-quiet-link btn-undo-quiet hidden" type="button">↶ Labot pēdējo vārdu</button>
         </div>
       </div>
     </section>
