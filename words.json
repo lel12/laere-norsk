@@ -1,310 +1,3760 @@
 {
-  "pack_version": "1.3.0",
+  "pack_version": "1.4.0",
   "language_from": "nb-NO",
   "language_to": "lv",
   "voice": "no_NO-talesyntese-medium (Piper Bokmål)",
   "source": "Original 300-word everyday Bokmål–Latvian learner pack (Pack 1 + Pack 2) audited against Ordbøkene.no, Tēzaurs.lv, Claude, ChatGPT 6.1, and Grok 4.7.",
   "license": "Original private work (all rights retained by Leo; no scraped third-party dictionary).",
   "words": [
-    {"id":"nb_0001","category":"Sasveicināšanās","nb":"hei","lv":"sveiki / čau","example_nb":"Hei, hvordan har du det?","example_lv":"Sveiki, kā jums klājas?"},
-    {"id":"nb_0002","category":"Sasveicināšanās","nb":"god morgen","lv":"labrīt","example_nb":"God morgen! Sov du godt?","example_lv":"Labrīt! Vai labi gulējāt?"},
-    {"id":"nb_0003","category":"Sasveicināšanās","nb":"ha det bra","lv":"uz redzēšanos / visu labu","example_nb":"Ha det bra, vi sees i morgen.","example_lv":"Visu labu, tiksimies rīt."},
-    {"id":"nb_0004","category":"Pieklājība","nb":"takk","lv":"paldies","example_nb":"Tusen takk for hjelpen!","example_lv":"Liels paldies par palīdzību!"},
-    {"id":"nb_0005","category":"Pieklājība","nb":"vær så snill","lv":"lūdzu (lūdzot)","example_nb":"Kan du gjenta det, vær så snill?","example_lv":"Vai jūs varētu to atkārtot, lūdzu?"},
-    {"id":"nb_0006","category":"Pieklājība","nb":"unnskyld","lv":"atvainojiet","example_nb":"Unnskyld, hvor er utgangen?","example_lv":"Atvainojiet, kur ir izeja?"},
-    {"id":"nb_0007","category":"Pieklājība","nb":"ja","lv":"jā","example_nb":"Ja, det passer veldig bra.","example_lv":"Jā, tas ļoti labi der."},
-    {"id":"nb_0008","category":"Pieklājība","nb":"nei","lv":"nē","example_nb":"Nei takk, jeg trenger ikke pose.","example_lv":"Nē, paldies, man nevajag maisiņu."},
-    {"id":"nb_0009","category":"Pieklājība","nb":"jeg forstår ikke","lv":"es nesaprotu","example_nb":"Unnskyld, jeg forstår ikke helt.","example_lv":"Atvainojiet, es īsti nesaprotu."},
-    {"id":"nb_0010","category":"Pieklājība","nb":"kan du snakke saktere?","lv":"vai varat runāt lēnāk?","example_nb":"Kan du snakke litt saktere, vær så snill?","example_lv":"Vai varat runāt mazliet lēnāk, lūdzu?"},
-    {"id":"nb_0011","category":"Ģimene un mājas","nb":"familie","lv":"ģimene","example_nb":"Jeg bor i nærheten av familien min.","example_lv":"Es dzīvoju netālu no savas ģimenes."},
-    {"id":"nb_0012","category":"Ģimene un mājas","nb":"hjemme","lv":"mājās","example_nb":"I dag skal jeg være hjemme.","example_lv":"Šodien es būšu mājās."},
-    {"id":"nb_0013","category":"Ģimene un mājas","nb":"venn","lv":"draugs / draudzene","example_nb":"Hun er en god venn av meg.","example_lv":"Viņa ir mana laba draudzene."},
-    {"id":"nb_0014","category":"Ģimene un mājas","nb":"nabo","lv":"kaimiņš / kaimiņiene","example_nb":"Naboen vår er alltid hyggelig.","example_lv":"Mūsu kaimiņš vienmēr ir laipns."},
-    {"id":"nb_0015","category":"Ģimene un mājas","nb":"nøkkel","lv":"atslēga","example_nb":"Hvor la jeg nøkkelen min?","example_lv":"Kur es noliku savu atslēgu?"},
-    {"id":"nb_0016","category":"Ģimene un mājas","nb":"telefon","lv":"tālrunis / telefons","example_nb":"Vi snakkes på telefonen senere.","example_lv":"Vēlāk parunāsim pa telefonu."},
-    {"id":"nb_0017","category":"Veikals un ēdiens","nb":"butikk","lv":"veikals","example_nb":"Jeg går til butikken for å kjøpe brød.","example_lv":"Es eju uz veikalu nopirkt maizi."},
-    {"id":"nb_0018","category":"Veikals un ēdiens","nb":"hvor mye koster det?","lv":"cik tas maksā?","example_nb":"Unnskyld, hvor mye koster disse eplene?","example_lv":"Atvainojiet, cik maksā šie āboli?"},
-    {"id":"nb_0019","category":"Veikals un ēdiens","nb":"vann","lv":"ūdens","example_nb":"Kan jeg få et glass vann?","example_lv":"Vai es varu dabūt glāzi ūdens?"},
-    {"id":"nb_0020","category":"Veikals un ēdiens","nb":"brød","lv":"maize","example_nb":"Vi kjøper ferskt brød om morgenen.","example_lv":"Mēs no rīta pērkam svaigu maizi."},
-    {"id":"nb_0021","category":"Veikals un ēdiens","nb":"melk","lv":"piens","example_nb":"Har vi mer melk i kjøleskapet?","example_lv":"Vai mums ledusskapī vēl ir piens?"},
-    {"id":"nb_0022","category":"Veikals un ēdiens","nb":"kaffe","lv":"kafija","example_nb":"Vil du ha en kopp kaffe?","example_lv":"Vai vēlies tasi kafijas?"},
-    {"id":"nb_0023","category":"Veikals un ēdiens","nb":"te","lv":"tēja","example_nb":"Jeg drikker ofte varm te om kvelden.","example_lv":"Vakaros es bieži dzeru siltu tēju."},
-    {"id":"nb_0024","category":"Veikals un ēdiens","nb":"kvittering","lv":"čeks / kvīts","example_nb":"Ja takk, jeg vil gjerne ha kvittering.","example_lv":"Jā, paldies, es labprāt paņemtu čeku."},
-    {"id":"nb_0025","category":"Veikals un ēdiens","nb":"kort","lv":"bankas karte / īss","example_nb":"Jeg betaler med kort.","example_lv":"Es maksāju ar karti."},
-    {"id":"nb_0026","category":"Veselība un ārsts","nb":"lege","lv":"ārsts","example_nb":"Jeg har time hos legen klokka ti.","example_lv":"Man ir pieraksts pie ārsta pulksten desmit."},
-    {"id":"nb_0027","category":"Veselība un ārsts","nb":"apotek","lv":"aptieka","example_nb":"Jeg må hente medisin på apoteket.","example_lv":"Man jāizņem zāles aptiekā."},
-    {"id":"nb_0028","category":"Veselība un ārsts","nb":"vondt","lv":"sāp / sāpes","example_nb":"Jeg har litt vondt i ryggen i dag.","example_lv":"Man šodien mazliet sāp mugura."},
-    {"id":"nb_0029","category":"Veselība un ārsts","nb":"hjelp","lv":"palīdzība","example_nb":"Jeg trenger litt hjelp.","example_lv":"Man vajag nedaudz palīdzības."},
-    {"id":"nb_0030","category":"Veselība un ārsts","nb":"sliten","lv":"noguris / nogurusi","example_nb":"Jeg er litt sliten etter turen.","example_lv":"Pēc pastaigas esmu mazliet nogurusi."},
-    {"id":"nb_0031","category":"Laiks un dienas","nb":"i dag","lv":"šodien","example_nb":"Det er fint vær i dag.","example_lv":"Šodien ir jauks laiks."},
-    {"id":"nb_0032","category":"Laiks un dienas","nb":"i morgen","lv":"rīt","example_nb":"Vi drar til byen i morgen.","example_lv":"Rīt mēs braucam uz pilsētu."},
-    {"id":"nb_0033","category":"Laiks un dienas","nb":"i går","lv":"vakar","example_nb":"I går regnet det hele dagen.","example_lv":"Vakar lija visu dienu."},
-    {"id":"nb_0034","category":"Laiks un dienas","nb":"nå","lv":"tagad","example_nb":"Vi er klare nå.","example_lv":"Mēs tagad esam gatavi."},
-    {"id":"nb_0035","category":"Laiks un dienas","nb":"senere","lv":"vēlāk","example_nb":"Vi kan snakkes senere i kveld.","example_lv":"Mēs varam parunāt vēlāk šovakar."},
-    {"id":"nb_0036","category":"Laiks un dienas","nb":"klokka","lv":"pulkstenis","example_nb":"Hva er klokka nå?","example_lv":"Cik tagad ir pulkstenis?"},
-    {"id":"nb_0037","category":"Laikapstākļi un daba","nb":"vær","lv":"laikapstākļi / laiks","example_nb":"Hvordan er været ute?","example_lv":"Kāds ārā ir laiks?"},
-    {"id":"nb_0038","category":"Laikapstākļi un daba","nb":"regn","lv":"lietus","example_nb":"Husk paraply, det kommer regn.","example_lv":"Neaizmirsti lietussargu, būs lietus."},
-    {"id":"nb_0039","category":"Laikapstākļi un daba","nb":"sol","lv":"saule","example_nb":"Det er deilig med litt sol.","example_lv":"Ir patīkami, kad mazliet spīd saule."},
-    {"id":"nb_0040","category":"Laikapstākļi un daba","nb":"kaldt","lv":"auksts / auksti","example_nb":"Det er kaldt ute, ta på deg en jakke.","example_lv":"Ārā ir auksti, uzvelc jaku."},
-    {"id":"nb_0041","category":"Laikapstākļi un daba","nb":"varmt","lv":"silts / silti","example_nb":"Det er godt og varmt inne.","example_lv":"Iekšā ir patīkami silti."},
-    {"id":"nb_0042","category":"Ceļš un ikdiena","nb":"buss","lv":"autobuss","example_nb":"Når går neste buss til sentrum?","example_lv":"Kad atiet nākamais autobuss uz centru?"},
-    {"id":"nb_0043","category":"Ceļš un ikdiena","nb":"høyre","lv":"pa labi","example_nb":"Ta til høyre etter krysset.","example_lv":"Pēc krustojuma pagriezieties pa labi."},
-    {"id":"nb_0044","category":"Ceļš un ikdiena","nb":"venstre","lv":"kreisais / pa kreisi","example_nb":"Butikken ligger på venstre side.","example_lv":"Veikals atrodas kreisajā pusē."},
-    {"id":"nb_0045","category":"Ceļš un ikdiena","nb":"rett fram","lv":"taisni uz priekšu","example_nb":"Gå bare rett fram i to minutter.","example_lv":"Ejiet taisni uz priekšu divas minūtes."},
-    {"id":"nb_0046","category":"Ceļš un ikdiena","nb":"åpen","lv":"atvērts / vaļā","example_nb":"Er butikken åpen på søndag?","example_lv":"Vai veikals svētdien ir atvērts?"},
-    {"id":"nb_0047","category":"Ceļš un ikdiena","nb":"stengt","lv":"slēgts / ciet","example_nb":"Apoteket er stengt etter klokka seks.","example_lv":"Aptieka pēc pulksten sešiem ir slēgta."},
-    {"id":"nb_0048","category":"Ceļš un ikdiena","nb":"bra","lv":"labi / labs","example_nb":"Alt går veldig bra her.","example_lv":"Šeit viss notiek ļoti labi."},
-    {"id":"nb_0049","category":"Ceļš un ikdiena","nb":"ny","lv":"jauns / jauna","example_nb":"Jeg har lært et nytt ord i dag.","example_lv":"Šodien es iemācījos jaunu vārdu."},
-    {"id":"nb_0050","category":"Ceļš un ikdiena","nb":"gå en tur","lv":"iet pastaigā","example_nb":"Skal vi gå en liten tur i parken?","example_lv":"Vai iesim nelielā pastaigā pa parku?"},
-    {"id":"nb_0051","category":"Ēdiens un virtuve","nb":"frokost","lv":"brokastis","example_nb":"Jeg spiser frokost klokka åtte.","example_lv":"Es ēdu brokastis pulksten astoņos."},
-    {"id":"nb_0052","category":"Ēdiens un virtuve","nb":"lunsj","lv":"pusdienas (vieglas)","example_nb":"Vi spiser lunsj sammen på kjøkkenet.","example_lv":"Mēs kopā ēdam pusdienas virtuvē."},
-    {"id":"nb_0053","category":"Ēdiens un virtuve","nb":"middag","lv":"vakariņas / siltas pusdienas","example_nb":"Hva skal vi ha til middag i dag?","example_lv":"Kas mums šodien būs vakariņās?"},
-    {"id":"nb_0054","category":"Ēdiens un virtuve","nb":"ost","lv":"siers","example_nb":"Jeg liker ost på brødet.","example_lv":"Man garšo siers uz maizes."},
-    {"id":"nb_0055","category":"Ēdiens un virtuve","nb":"smør","lv":"sviests","example_nb":"Kan du sende meg smøret?","example_lv":"Vai vari man padot sviestu?"},
-    {"id":"nb_0056","category":"Ēdiens un virtuve","nb":"egg","lv":"ola","example_nb":"Jeg koker to egg til frokost.","example_lv":"Es vāru divas olas brokastīm."},
-    {"id":"nb_0057","category":"Ēdiens un virtuve","nb":"fisk","lv":"zivs","example_nb":"Vi kjøpte fersk fisk på torget.","example_lv":"Mēs tirgū nopirkām svaigu zivi."},
-    {"id":"nb_0058","category":"Ēdiens un virtuve","nb":"kjøtt","lv":"gaļa","example_nb":"Dette kjøttet må koke lenge.","example_lv":"Šai gaļai ilgi jāvārās."},
-    {"id":"nb_0059","category":"Ēdiens un virtuve","nb":"suppe","lv":"zupa","example_nb":"Varm suppe er godt når det er kaldt.","example_lv":"Silta zupa ir garda, kad ir auksti."},
-    {"id":"nb_0060","category":"Ēdiens un virtuve","nb":"potet","lv":"kartupelis","example_nb":"Jeg skreller poteter til middag.","example_lv":"Es mizoju kartupeļus vakariņām."},
-    {"id":"nb_0061","category":"Ēdiens un virtuve","nb":"eple","lv":"ābols","example_nb":"Disse røde eplene er veldig søte.","example_lv":"Šie sarkanie āboli ir ļoti saldi."},
-    {"id":"nb_0062","category":"Ēdiens un virtuve","nb":"grønnsaker","lv":"dārzeņi","example_nb":"Jeg kjøper friske grønnsaker hver uke.","example_lv":"Katru nedēļu es pērku svaigus dārzeņus."},
-    {"id":"nb_0063","category":"Ēdiens un virtuve","nb":"salt","lv":"sāls","example_nb":"Suppen trenger litt mer salt.","example_lv":"Zupai vajag mazliet vairāk sāls."},
-    {"id":"nb_0064","category":"Ēdiens un virtuve","nb":"sukker","lv":"cukurs","example_nb":"Jeg tar te uten sukker.","example_lv":"Es dzeru tēju bez cukura."},
-    {"id":"nb_0065","category":"Ēdiens un virtuve","nb":"kopp","lv":"tase / krūze","example_nb":"Sett koppen på bordet.","example_lv":"Noliec tasi uz galda."},
-    {"id":"nb_0066","category":"Ēdiens un virtuve","nb":"tallerken","lv":"šķīvis","example_nb":"Det står rene tallerkener i skapet.","example_lv":"Skapī stāv tīri šķīvji."},
-    {"id":"nb_0067","category":"Ēdiens un virtuve","nb":"skje","lv":"karote / notikt","example_nb":"Jeg trenger en skje til suppen.","example_lv":"Man vajag karoti zupai."},
-    {"id":"nb_0068","category":"Ēdiens un virtuve","nb":"kniv","lv":"nazis","example_nb":"Pass på, denne kniven er skarp.","example_lv":"Uzmanies, šis nazis ir ass."},
-    {"id":"nb_0069","category":"Mājas un istabas","nb":"hus","lv":"māja","example_nb":"De bor i et hvitt hus ved vannet.","example_lv":"Viņi dzīvo baltā mājā pie ūdens."},
-    {"id":"nb_0070","category":"Mājas un istabas","nb":"leilighet","lv":"dzīvoklis","example_nb":"Leiligheten er lys og koselig.","example_lv":"Dzīvoklis ir gaišs un mājīgs."},
-    {"id":"nb_0071","category":"Mājas un istabas","nb":"kjøkken","lv":"virtuve","example_nb":"Det lukter godt fra kjøkkenet.","example_lv":"No virtuves nāk laba smarža."},
-    {"id":"nb_0072","category":"Mājas un istabas","nb":"bad","lv":"vannas istaba","example_nb":"Badet er første dør til høyre.","example_lv":"Vannas istaba ir pirmās durvis pa labi."},
-    {"id":"nb_0073","category":"Mājas un istabas","nb":"soverom","lv":"guļamistaba","example_nb":"Jeg åpner vinduet på soverommet.","example_lv":"Es atveru logu guļamistabā."},
-    {"id":"nb_0074","category":"Mājas un istabas","nb":"bord","lv":"galds","example_nb":"Vi sitter rundt bordet og prater.","example_lv":"Mēs sēžam apkārt galdam un sarunājamies."},
-    {"id":"nb_0075","category":"Mājas un istabas","nb":"stol","lv":"krēsls","example_nb":"Vær så god, sett deg på denne stolen.","example_lv":"Lūdzu, apsēdies uz šī krēsla."},
-    {"id":"nb_0076","category":"Mājas un istabas","nb":"seng","lv":"gulta","example_nb":"Det er godt å legge seg i sengen.","example_lv":"Ir patīkami apgulties gultā."},
-    {"id":"nb_0077","category":"Mājas un istabas","nb":"vindu","lv":"logs","example_nb":"Jeg ser fjellene fra vinduet.","example_lv":"Pa logu es redzu kalnus."},
-    {"id":"nb_0078","category":"Mājas un istabas","nb":"dør","lv":"durvis","example_nb":"Husk å låse døren når du går ut.","example_lv":"Atceries aizslēgt durvis, kad ej ārā."},
-    {"id":"nb_0079","category":"Mājas un istabas","nb":"lys","lv":"gaisma / svece","example_nb":"Kan du slå på lyset i gangen?","example_lv":"Vai vari ieslēgt gaismu priekšnamā?"},
-    {"id":"nb_0080","category":"Ģimene un cilvēki","nb":"mor","lv":"māte / mamma","example_nb":"Jeg snakker ofte med mor på telefonen.","example_lv":"Es bieži runāju ar mammu pa telefonu."},
-    {"id":"nb_0081","category":"Ģimene un cilvēki","nb":"far","lv":"tēvs / tētis","example_nb":"Far liker å lese avisen om morgenen.","example_lv":"Tētim patīk no rīta lasīt avīzi."},
-    {"id":"nb_0082","category":"Ģimene un cilvēki","nb":"sønn","lv":"dēls","example_nb":"Sønnen min bor i Bergen.","example_lv":"Mans dēls dzīvo Bergenā."},
-    {"id":"nb_0083","category":"Ģimene un cilvēki","nb":"datter","lv":"meita","example_nb":"Datteren hennes kommer på besøk i helgen.","example_lv":"Viņas meita nedēļas nogalē nāks ciemos."},
-    {"id":"nb_0084","category":"Ģimene un cilvēki","nb":"barnebarn","lv":"mazbērns","example_nb":"Hun er veldig stolt av barnebarna sine.","example_lv":"Viņa ļoti lepojas ar saviem mazbērniem."},
-    {"id":"nb_0085","category":"Ģimene un cilvēki","nb":"barn","lv":"bērns / bērni","example_nb":"Barna leker ute i hagen.","example_lv":"Bērni spēlējas ārā dārzā."},
-    {"id":"nb_0086","category":"Ģimene un cilvēki","nb":"kvinne","lv":"sieviete","example_nb":"En hyggelig kvinne hjalp meg på bussen.","example_lv":"Laipna sieviete man palīdzēja autobusā."},
-    {"id":"nb_0087","category":"Ģimene un cilvēki","nb":"mann","lv":"vīrietis / vīrs","example_nb":"Mannen bak kassen smilte til meg.","example_lv":"Vīrietis aiz kases man uzsmaidīja."},
-    {"id":"nb_0088","category":"Ģimene un cilvēki","nb":"besøk","lv":"ciemiņi / ciemošanās","example_nb":"Vi får besøk til kaffe i ettermiddag.","example_lv":"Pēcpusdienā pie mums uz kafiju atnāks ciemiņi."},
-    {"id":"nb_0089","category":"Apģērbs un laiks","nb":"jakke","lv":"jaka","example_nb":"Ta på deg en varm jakke i dag.","example_lv":"Uzvelc šodien siltu jaku."},
-    {"id":"nb_0090","category":"Apģērbs un laiks","nb":"sko","lv":"kurpes / apavi","example_nb":"Disse skoene er veldig gode å gå i.","example_lv":"Šajās kurpēs ir ļoti ērti staigāt."},
-    {"id":"nb_0091","category":"Apģērbs un laiks","nb":"lue","lv":"cepure","example_nb":"Det blåser kaldt, så jeg tar på lue.","example_lv":"Pūš auksts vējš, tāpēc uzlieku cepuri."},
-    {"id":"nb_0092","category":"Apģērbs un laiks","nb":"hansker","lv":"cimdi","example_nb":"Jeg glemte hanskene mine hjemme.","example_lv":"Es aizmirsu savus cimdus mājās."},
-    {"id":"nb_0093","category":"Apģērbs un laiks","nb":"paraply","lv":"lietussargs","example_nb":"Jeg har alltid en liten paraply i vesken.","example_lv":"Man somā vienmēr ir mazs lietussargs."},
-    {"id":"nb_0094","category":"Apģērbs un laiks","nb":"snø","lv":"sniegs","example_nb":"I natt kom det mye snø.","example_lv":"Šonakt uzsniga daudz sniega."},
-    {"id":"nb_0095","category":"Apģērbs un laiks","nb":"vind","lv":"vējš","example_nb":"Det er sterk vind ved sjøen.","example_lv":"Pie jūras pūš stiprs vējš."},
-    {"id":"nb_0096","category":"Apģērbs un laiks","nb":"glatt","lv":"slidens / gluds","example_nb":"Gå forsiktig, det er glatt på fortauet.","example_lv":"Ej uzmanīgi, uz ietves ir slideni."},
-    {"id":"nb_0097","category":"Veselība un ķermenis","nb":"hode","lv":"galva","example_nb":"Jeg har litt vondt i hodet i dag.","example_lv":"Man šodien mazliet sāp galva."},
-    {"id":"nb_0098","category":"Veselība un ķermenis","nb":"mage","lv":"vēders","example_nb":"Magen min føles mye bedre nå.","example_lv":"Manam vēderam tagad ir daudz labāk."},
-    {"id":"nb_0099","category":"Veselība un ķermenis","nb":"hjerte","lv":"sirds","example_nb":"Legen lyttet på hjertet mitt.","example_lv":"Ārsts noklausījās manu sirdi."},
-    {"id":"nb_0100","category":"Veselība un ķermenis","nb":"hånd","lv":"roka (plauksta)","example_nb":"Jeg vasker hendene før vi spiser.","example_lv":"Pirms ēšanas es nomazgāju rokas."},
-    {"id":"nb_0101","category":"Veselība un ķermenis","nb":"fot","lv":"pēda / kāja","example_nb":"Foten min gjør vondt når jeg går langt.","example_lv":"Man sāp pēda, kad es eju tālu."},
-    {"id":"nb_0102","category":"Veselība un ķermenis","nb":"øye","lv":"acs","example_nb":"Jeg har fått noe i øyet.","example_lv":"Man kaut kas iekļuvis acī."},
-    {"id":"nb_0103","category":"Veselība un ķermenis","nb":"syk","lv":"slims / slima","example_nb":"Hun er litt syk og blir hjemme i dag.","example_lv":"Viņa ir mazliet apslimusi un šodien paliek mājās."},
-    {"id":"nb_0104","category":"Veselība un ķermenis","nb":"frisk","lv":"vesels / svaigs","example_nb":"Jeg håper du snart blir helt frisk igjen.","example_lv":"Ceru, ka tu drīz atkal būsi pilnīgi vesela."},
-    {"id":"nb_0105","category":"Veselība un ķermenis","nb":"feber","lv":"drudzis / temperatūra","example_nb":"Jeg har ikke feber, bare litt hoste.","example_lv":"Man nav temperatūras, tikai neliels klepus."},
-    {"id":"nb_0106","category":"Veselība un ķermenis","nb":"resept","lv":"recepte (zālēm)","example_nb":"Legen sendte resepten rett til apoteket.","example_lv":"Ārsts nosūtīja recepti tieši uz aptieku."},
-    {"id":"nb_0107","category":"Veselība un ķermenis","nb":"sykehus","lv":"slimnīca","example_nb":"Bussen stopper rett utenfor sykehuset.","example_lv":"Autobuss apstājas tieši pie slimnīcas."},
-    {"id":"nb_0108","category":"Veselība un ķermenis","nb":"briller","lv":"brilles","example_nb":"Har du sett brillene mine?","example_lv":"Vai esi redzējis manas brilles?"},
-    {"id":"nb_0109","category":"Nauda un veikals","nb":"penger","lv":"nauda","example_nb":"Jeg har ikke penger på meg, bare kort.","example_lv":"Man nav līdzi naudas, tikai karte."},
-    {"id":"nb_0110","category":"Nauda un veikals","nb":"pris","lv":"cena","example_nb":"Det var en veldig god pris.","example_lv":"Tā bija ļoti laba cena."},
-    {"id":"nb_0111","category":"Nauda un veikals","nb":"billig","lv":"lēts / lēti","example_nb":"Eplene er på tilbud og veldig billige.","example_lv":"Āboliem ir atlaide, un tie ir ļoti lēti."},
-    {"id":"nb_0112","category":"Nauda un veikals","nb":"dyr","lv":"dārgs / dzīvnieks","example_nb":"Mat i Norge kan være ganske dyr.","example_lv":"Pārtika Norvēģijā var būt diezgan dārga."},
-    {"id":"nb_0113","category":"Nauda un veikals","nb":"tilbud","lv":"akcija / piedāvājums","example_nb":"Kaffe er på tilbud denne uken.","example_lv":"Šonedēļ kafijai ir akcija."},
-    {"id":"nb_0114","category":"Nauda un veikals","nb":"pose","lv":"maisiņš","example_nb":"Jeg har med min egen pose.","example_lv":"Man ir līdzi savs maisiņš."},
-    {"id":"nb_0115","category":"Nauda un veikals","nb":"kasse","lv":"kase / kaste","example_nb":"Det er kort kø ved kassen nå.","example_lv":"Pie kases tagad ir īsa rinda."},
-    {"id":"nb_0116","category":"Laiks un nedēļa","nb":"uke","lv":"nedēļa","example_nb":"Jeg har bodd her i tre uker.","example_lv":"Es šeit dzīvoju jau trīs nedēļas."},
-    {"id":"nb_0117","category":"Laiks un nedēļa","nb":"måned","lv":"mēnesis","example_nb":"Neste måned blir dagene lysere.","example_lv":"Nākamajā mēnesī dienas kļūs gaišākas."},
-    {"id":"nb_0118","category":"Laiks un nedēļa","nb":"år","lv":"gads","example_nb":"Tiden går fort fra år til år.","example_lv":"Laiks no gada uz gadu skrien ātri."},
-    {"id":"nb_0119","category":"Laiks un nedēļa","nb":"morgen","lv":"rīts","example_nb":"Jeg liker rolige morgener med kaffe.","example_lv":"Man patīk mierīgi rīti ar kafiju."},
-    {"id":"nb_0120","category":"Laiks un nedēļa","nb":"kveld","lv":"vakars","example_nb":"God kveld! Hvordan har dagen vært?","example_lv":"Labvakar! Kāda bijusi diena?"},
-    {"id":"nb_0121","category":"Laiks un nedēļa","nb":"natt","lv":"nakts","example_nb":"God natt og sov godt.","example_lv":"Ar labu nakti un saldu miegu."},
-    {"id":"nb_0122","category":"Laiks un nedēļa","nb":"helg","lv":"nedēļas nogale / brīvdienas","example_nb":"God helg! Kos deg masse.","example_lv":"Jaukas brīvdienas! Labi atpūties."},
-    {"id":"nb_0123","category":"Laiks un nedēļa","nb":"snart","lv":"drīz","example_nb":"Bussen kommer om fem minutter, vi er der snart.","example_lv":"Autobuss būs pēc piecām minūtēm, drīz būsim klāt."},
-    {"id":"nb_0124","category":"Laiks un nedēļa","nb":"alltid","lv":"vienmēr","example_nb":"Du er alltid velkommen hos oss.","example_lv":"Tu pie mums vienmēr esi gaidīta."},
-    {"id":"nb_0125","category":"Ikdienas darbības","nb":"spise","lv":"ēst","example_nb":"Skal vi spise noe godt sammen?","example_lv":"Vai paēdīsim kaut ko gardu kopā?"},
-    {"id":"nb_0126","category":"Ikdienas darbības","nb":"drikke","lv":"dzert","example_nb":"Husk å drikke nok vann hver dag.","example_lv":"Atceries katru dienu dzert pietiekami daudz ūdens."},
-    {"id":"nb_0127","category":"Ikdienas darbības","nb":"sove","lv":"gulēt","example_nb":"Jeg sov veldig godt i natt.","example_lv":"Šonakt es ļoti labi gulēju."},
-    {"id":"nb_0128","category":"Ikdienas darbības","nb":"gå","lv":"iet","example_nb":"Jeg liker å gå en rolig tur hver dag.","example_lv":"Man patīk katru dienu iziet mierīgā pastaigā."},
-    {"id":"nb_0129","category":"Ikdienas darbības","nb":"komme","lv":"nākt / ierasties","example_nb":"Kan du komme innom i morgen?","example_lv":"Vai vari rīt ieskriet ciemos?"},
-    {"id":"nb_0130","category":"Ikdienas darbības","nb":"se","lv":"redzēt / skatīties","example_nb":"Det er så godt å se deg igjen!","example_lv":"Cik jauki tevi atkal redzēt!"},
-    {"id":"nb_0131","category":"Ikdienas darbības","nb":"høre","lv":"dzirdēt / klausīties","example_nb":"Jeg hører godt når du snakker rolig.","example_lv":"Es labi dzirdu, kad tu runā mierīgi."},
-    {"id":"nb_0132","category":"Ikdienas darbības","nb":"snakke","lv":"runāt","example_nb":"Jeg øver på å snakke litt norsk hver dag.","example_lv":"Es katru dienu mazliet trenējos runāt norvēģiski."},
-    {"id":"nb_0133","category":"Ikdienas darbības","nb":"lese","lv":"lasīt","example_nb":"Om kvelden liker jeg å lese en bok.","example_lv":"Vakaros man patīk lasīt grāmatu."},
-    {"id":"nb_0134","category":"Ikdienas darbības","nb":"skrive","lv":"rakstīt","example_nb":"Kan du skrive ned adressen for meg?","example_lv":"Vai vari man pierakstīt adresi?"},
-    {"id":"nb_0135","category":"Ikdienas darbības","nb":"kjøpe","lv":"pirkt","example_nb":"Jeg skal kjøpe blomster til bordet.","example_lv":"Es nopirkšu puķes galdam."},
-    {"id":"nb_0136","category":"Ikdienas darbības","nb":"betale","lv":"maksāt","example_nb":"Hvor kan jeg betale?","example_lv":"Kur es varu samaksāt?"},
-    {"id":"nb_0137","category":"Ikdienas darbības","nb":"vente","lv":"gaidīt","example_nb":"Vi kan vente her på benken.","example_lv":"Mēs varam pagaidīt šeit uz soliņa."},
-    {"id":"nb_0138","category":"Ikdienas darbības","nb":"hvile","lv":"atpūsties","example_nb":"Nå setter jeg meg ned for å hvile litt.","example_lv":"Tagad es apsēdīšos mazliet atpūsties."},
-    {"id":"nb_0139","category":"Ikdienas darbības","nb":"finne","lv":"atrast","example_nb":"Jeg finner ikke nøklene mine.","example_lv":"Es nevaru atrast savas atslēgas."},
-    {"id":"nb_0140","category":"Ikdienas darbības","nb":"huske","lv":"atcerēties","example_nb":"Jeg husker dette ordet nå!","example_lv":"Tagad es atceros šo vārdu!"},
-    {"id":"nb_0141","category":"Ikdienas darbības","nb":"glemme","lv":"aizmirst","example_nb":"Det er helt greit å glemme et ord iblant.","example_lv":"Tas nekas, ja reizēm kādu vārdu aizmirst."},
-    {"id":"nb_0142","category":"Ikdienas darbības","nb":"like","lv":"patikt / garšot","example_nb":"Jeg liker å bo her i Norge.","example_lv":"Man patīk dzīvot šeit, Norvēģijā."},
-    {"id":"nb_0143","category":"Īpašības un sajūtas","nb":"stor","lv":"liels / liela","example_nb":"Det er en stor og fin park i nærheten.","example_lv":"Netālu ir liels un skaists parks."},
-    {"id":"nb_0144","category":"Īpašības un sajūtas","nb":"liten","lv":"mazs / maza","example_nb":"Vi tok en liten pause med te.","example_lv":"Mēs ieturējām nelielu tējas pauzi."},
-    {"id":"nb_0145","category":"Īpašības un sajūtas","nb":"tung","lv":"smags / smaga","example_nb":"Denne posen er litt for tung å bære.","example_lv":"Šis maisiņš ir mazliet par smagu, lai to nestu."},
-    {"id":"nb_0146","category":"Īpašības un sajūtas","nb":"lett","lv":"viegls / viegli","example_nb":"Når man øver litt, blir det lettere.","example_lv":"Kad mazliet patrenējas, kļūst vieglāk."},
-    {"id":"nb_0147","category":"Īpašības un sajūtas","nb":"rolig","lv":"mierīgs / mierīgi","example_nb":"Dette er et veldig rolig nabolag.","example_lv":"Šī ir ļoti mierīga apkaime."},
-    {"id":"nb_0148","category":"Īpašības un sajūtas","nb":"snill","lv":"laipns / labsirdīgs","example_nb":"Så snill du er som hjelper meg!","example_lv":"Cik laipna tu esi, ka man palīdzi!"},
-    {"id":"nb_0149","category":"Īpašības un sajūtas","nb":"glad","lv":"priecīgs / priecīga","example_nb":"Jeg blir så glad når du ringer.","example_lv":"Es tik ļoti priecājos, kad tu piezvani."},
-    {"id":"nb_0150","category":"Īpašības un sajūtas","nb":"trygg","lv":"drošs / drošībā","example_nb":"Her føler jeg meg helt trygg.","example_lv":"Šeit es jūtos pilnīgi droši."},
-    {"id":"nb_0151","category":"Ikdienas darbības","nb":"være","lv":"būt","example_nb":"Det er fint å være her.","example_lv":"Ir jauki šeit būt."},
-    {"id":"nb_0152","category":"Ikdienas darbības","nb":"ha","lv":"būt (man ir)","example_nb":"Jeg har en koselig leilighet.","example_lv":"Man ir mājīgs dzīvoklis."},
-    {"id":"nb_0153","category":"Ikdienas darbības","nb":"gjøre","lv":"darīt","example_nb":"Hva skal du gjøre i helgen?","example_lv":"Ko tu darīsi brīvdienās?"},
-    {"id":"nb_0154","category":"Ikdienas darbības","nb":"si","lv":"teikt / sacīt","example_nb":"Kan du si det én gang til?","example_lv":"Vai vari to pateikt vēl vienu reizi?"},
-    {"id":"nb_0155","category":"Ikdienas darbības","nb":"ta","lv":"braukt (ar transportu) / ņemt","example_nb":"Jeg tar bussen til sentrum.","example_lv":"Es braucu ar autobusu uz centru."},
-    {"id":"nb_0156","category":"Ikdienas darbības","nb":"få","lv":"dabūt / saņemt","example_nb":"Kan jeg få litt mer vann?","example_lv":"Vai es varu dabūt vēl mazliet ūdens?"},
-    {"id":"nb_0157","category":"Ikdienas darbības","nb":"gi","lv":"dot","example_nb":"Kan du gi meg koppen?","example_lv":"Vai vari man iedot tasi?"},
-    {"id":"nb_0158","category":"Ikdienas darbības","nb":"vite","lv":"zināt","example_nb":"Jeg vet hvor apoteket ligger.","example_lv":"Es zinu, kur atrodas aptieka."},
-    {"id":"nb_0159","category":"Ikdienas darbības","nb":"tro","lv":"domāt / ticēt","example_nb":"Jeg tror det blir sol i morgen.","example_lv":"Es domāju, ka rīt spīdēs saule."},
-    {"id":"nb_0160","category":"Ikdienas darbības","nb":"tenke","lv":"domāt / apdomāt","example_nb":"Jeg må tenke litt på det.","example_lv":"Man par to mazliet jāpadomā."},
-    {"id":"nb_0161","category":"Ikdienas darbības","nb":"bo","lv":"dzīvot","example_nb":"Hvor lenge har du bodd i Norge?","example_lv":"Cik ilgi tu dzīvo Norvēģijā?"},
-    {"id":"nb_0162","category":"Ikdienas darbības","nb":"jobbe","lv":"strādāt","example_nb":"Han jobber på sykehuset.","example_lv":"Viņš strādā slimnīcā."},
-    {"id":"nb_0163","category":"Ikdienas darbības","nb":"kjøre","lv":"braukt / vadīt auto","example_nb":"Vi kjører til hytta på fredag.","example_lv":"Piektdien mēs braucam uz vasarnīcu."},
-    {"id":"nb_0164","category":"Ikdienas darbības","nb":"lage","lv":"gatavot / taisīt","example_nb":"Jeg skal lage varm suppe i kveld.","example_lv":"Šovakar es pagatavošu siltu zupu."},
-    {"id":"nb_0165","category":"Ikdienas darbības","nb":"åpne","lv":"atvērt","example_nb":"Kan du åpne vinduet litt?","example_lv":"Vai vari mazliet atvērt logu?"},
-    {"id":"nb_0166","category":"Ikdienas darbības","nb":"lukke","lv":"aizvērt","example_nb":"Husk å lukke døren etter deg.","example_lv":"Atceries aizvērt durvis aiz sevis."},
-    {"id":"nb_0167","category":"Ikdienas darbības","nb":"hjelpe","lv":"palīdzēt","example_nb":"Kan jeg hjelpe deg med posen?","example_lv":"Vai es varu tev palīdzēt ar maisiņu?"},
-    {"id":"nb_0168","category":"Ikdienas darbības","nb":"trenge","lv":"vajadzēt","example_nb":"Jeg trenger nye vintersko.","example_lv":"Man vajag jaunus ziemas apavus."},
-    {"id":"nb_0169","category":"Ikdienas darbības","nb":"prøve","lv":"mēģināt / pielaikot","example_nb":"Jeg vil prøve å snakke norsk.","example_lv":"Es gribu mēģināt runāt norvēģiski."},
-    {"id":"nb_0170","category":"Ikdienas darbības","nb":"begynne","lv":"sākties / sākt","example_nb":"Kurset begynner klokka ti.","example_lv":"Kurss sākas pulksten desmitos."},
-    {"id":"nb_0171","category":"Ikdienas darbības","nb":"slutte","lv":"beigties / beigt","example_nb":"Regnet har endelig sluttet.","example_lv":"Lietus beidzot ir beidzies."},
-    {"id":"nb_0172","category":"Ikdienas darbības","nb":"bruke","lv":"lietot / izmantot","example_nb":"Jeg bruker briller når jeg leser.","example_lv":"Lasot es lietoju brilles."},
-    {"id":"nb_0173","category":"Ikdienas darbības","nb":"stå","lv":"stāvēt","example_nb":"Bussen står klar på holdeplassen.","example_lv":"Autobuss stāv gatavs pieturā."},
-    {"id":"nb_0174","category":"Ikdienas darbības","nb":"sitte","lv":"sēdēt","example_nb":"Vi kan sitte her i solen.","example_lv":"Mēs varam pasēdēt šeit saulītē."},
-    {"id":"nb_0175","category":"Ikdienas darbības","nb":"ligge","lv":"atrasties / gulēt","example_nb":"Nøklene ligger på kjøkkenbordet.","example_lv":"Atslēgas ir uz virtuves galda."},
-    {"id":"nb_0176","category":"Skaitļi un daudzums","nb":"en","lv":"viens / viena","example_nb":"Jeg vil gjerne ha en kopp te.","example_lv":"Es labprāt paņemtu vienu tasi tējas."},
-    {"id":"nb_0177","category":"Skaitļi un daudzums","nb":"to","lv":"divi","example_nb":"Vi er to personer til middag.","example_lv":"Vakariņās mēs būsim divi."},
-    {"id":"nb_0178","category":"Skaitļi un daudzums","nb":"tre","lv":"trīs / koks","example_nb":"Det tar tre minutter å gå dit.","example_lv":"Līdz turienei jāiet trīs minūtes."},
-    {"id":"nb_0179","category":"Skaitļi un daudzums","nb":"fire","lv":"četri","example_nb":"Familien har fire stoler rundt bordet.","example_lv":"Ģimenei ap galdu ir četri krēsli."},
-    {"id":"nb_0180","category":"Skaitļi un daudzums","nb":"fem","lv":"pieci","example_nb":"Butikken stenger om fem minutter.","example_lv":"Veikals aizveras pēc piecām minūtēm."},
-    {"id":"nb_0181","category":"Skaitļi un daudzums","nb":"seks","lv":"seši","example_nb":"Jeg står opp klokka seks.","example_lv":"Es ceļos pulksten sešos."},
-    {"id":"nb_0182","category":"Skaitļi un daudzums","nb":"sju","lv":"septiņi","example_nb":"En uke har sju dager.","example_lv":"Nedēļā ir septiņas dienas."},
-    {"id":"nb_0183","category":"Skaitļi un daudzums","nb":"åtte","lv":"astoņi","example_nb":"Legen åpner klokka åtte.","example_lv":"Ārsta prakse atveras pulksten astoņos."},
-    {"id":"nb_0184","category":"Skaitļi un daudzums","nb":"ni","lv":"deviņi","example_nb":"Bussen går klokka ni.","example_lv":"Autobuss atiet pulksten deviņos."},
-    {"id":"nb_0185","category":"Skaitļi un daudzums","nb":"ti","lv":"desmit","example_nb":"Jeg har lært ti nye ord i dag.","example_lv":"Šodien es iemācījos desmit jaunus vārdus."},
-    {"id":"nb_0186","category":"Skaitļi un daudzums","nb":"hundre","lv":"simts","example_nb":"Det koster hundre kroner.","example_lv":"Tas maksā simts kronu."},
-    {"id":"nb_0187","category":"Skaitļi un daudzums","nb":"mye","lv":"daudz (neskaitāms)","example_nb":"Det er mye snø på veien i dag.","example_lv":"Šodien uz ceļa ir daudz sniega."},
-    {"id":"nb_0188","category":"Skaitļi un daudzums","nb":"lite","lv":"maz","example_nb":"Jeg drikker ganske lite kaffe.","example_lv":"Es dzeru diezgan maz kafijas."},
-    {"id":"nb_0189","category":"Skaitļi un daudzums","nb":"mange","lv":"daudz (skaitāms)","example_nb":"Det bor mange hyggelige folk her.","example_lv":"Šeit dzīvo daudz jauku cilvēku."},
-    {"id":"nb_0190","category":"Skaitļi un daudzums","nb":"noen","lv":"kāds / daži","example_nb":"Har du noen spørsmål?","example_lv":"Vai tev ir kādi jautājumi?"},
-    {"id":"nb_0191","category":"Skaitļi un daudzums","nb":"alle","lv":"visi / visas","example_nb":"Alle i familien kommer på søndag.","example_lv":"Svētdien atbrauks visi no ģimenes."},
-    {"id":"nb_0192","category":"Skaitļi un daudzums","nb":"halv","lv":"puse / pus-","example_nb":"Vi sees om en halv time.","example_lv":"Tiksimies pēc pusstundas."},
-    {"id":"nb_0193","category":"Skaitļi un daudzums","nb":"hel","lv":"vesels / viss","example_nb":"Vi gikk tur i en hel time.","example_lv":"Mēs staigājām veselu stundu."},
-    {"id":"nb_0194","category":"Skaitļi un daudzums","nb":"mer","lv":"vairāk","example_nb":"Vil du ha litt mer suppe?","example_lv":"Vai vēlies vēl mazliet zupas?"},
-    {"id":"nb_0195","category":"Skaitļi un daudzums","nb":"mindre","lv":"mazāk / mazāks","example_nb":"I dag blåser det mindre enn i går.","example_lv":"Šodien vējš pūš mazāk nekā vakar."},
-    {"id":"nb_0196","category":"Laiks un nedēļa","nb":"mandag","lv":"pirmdiena","example_nb":"På mandag har jeg time hos legen.","example_lv":"Pirmdien man ir pieraksts pie ārsta."},
-    {"id":"nb_0197","category":"Laiks un nedēļa","nb":"tirsdag","lv":"otrdiena","example_nb":"Vi handler ofte mat på tirsdag.","example_lv":"Mēs bieži iepērkam pārtiku otrdienās."},
-    {"id":"nb_0198","category":"Laiks un nedēļa","nb":"onsdag","lv":"trešdiena","example_nb":"På onsdag skal vi drikke kaffe sammen.","example_lv":"Trešdien mēs kopā dzersim kafiju."},
-    {"id":"nb_0199","category":"Laiks un nedēļa","nb":"torsdag","lv":"ceturtdiena","example_nb":"Biblioteket er åpent sent på torsdag.","example_lv":"Ceturtdien bibliotēka ir atvērta līdz vēlam vakaram."},
-    {"id":"nb_0200","category":"Laiks un nedēļa","nb":"fredag","lv":"piektdiena","example_nb":"Endelig er det fredag og helg!","example_lv":"Beidzot ir piektdiena un brīvdienas!"},
-    {"id":"nb_0201","category":"Laiks un nedēļa","nb":"lørdag","lv":"sestdiena","example_nb":"På lørdag går vi på torget.","example_lv":"Sestdien mēs ejam uz tirgu."},
-    {"id":"nb_0202","category":"Laiks un nedēļa","nb":"søndag","lv":"svētdiena","example_nb":"Søndag er en rolig dag hjemme.","example_lv":"Svētdiena ir mierīga diena mājās."},
-    {"id":"nb_0203","category":"Laiks un nedēļa","nb":"dag","lv":"diena","example_nb":"Ha en riktig fin dag!","example_lv":"Lai tev ļoti jauka diena!"},
-    {"id":"nb_0204","category":"Laiks un nedēļa","nb":"time","lv":"pieraksts / stunda","example_nb":"Jeg har bestilt time hos tannlegen.","example_lv":"Man ir pieraksts pie zobārsta."},
-    {"id":"nb_0205","category":"Laiks un nedēļa","nb":"minutt","lv":"minūte","example_nb":"Vent et lite minutt, jeg kommer nå.","example_lv":"Pagaidi minūtīti, es jau nāku."},
-    {"id":"nb_0206","category":"Laikapstākļi un daba","nb":"vår","lv":"pavasaris / mūsu","example_nb":"Om våren kommer de første blomstene.","example_lv":"Pavasarī parādās pirmie ziedi."},
-    {"id":"nb_0207","category":"Laikapstākļi un daba","nb":"sommer","lv":"vasara","example_nb":"Om sommeren er dagene lange og lyse.","example_lv":"Vasarā dienas ir garas un gaišas."},
-    {"id":"nb_0208","category":"Laikapstākļi un daba","nb":"høst","lv":"rudens","example_nb":"Om høsten blir trærne gule og røde.","example_lv":"Rudenī koki kļūst dzelteni un sarkani."},
-    {"id":"nb_0209","category":"Laikapstākļi un daba","nb":"vinter","lv":"ziema","example_nb":"Vinteren i Norge kan være kald.","example_lv":"Ziema Norvēģijā var būt auksta."},
-    {"id":"nb_0210","category":"Laiks un nedēļa","nb":"tidlig","lv":"agri / agrs","example_nb":"Jeg liker å våkne tidlig.","example_lv":"Man patīk mosties agri."},
-    {"id":"nb_0211","category":"Laiks un nedēļa","nb":"sent","lv":"vēlu","example_nb":"Det ble ganske sent i går kveld.","example_lv":"Vakar vakarā kļuva diezgan vēlu."},
-    {"id":"nb_0212","category":"Laiks un nedēļa","nb":"ofte","lv":"bieži","example_nb":"Vi går ofte tur langs fjorden.","example_lv":"Mēs bieži ejam pastaigā gar fjordu."},
-    {"id":"nb_0213","category":"Laiks un nedēļa","nb":"aldri","lv":"nekad","example_nb":"Det er aldri for sent å lære noe nytt.","example_lv":"Nekad nav par vēlu iemācīties ko jaunu."},
-    {"id":"nb_0214","category":"Svarīgi vārdi","nb":"hva","lv":"kas, ko / kā","example_nb":"Hva heter dette på norsk?","example_lv":"Kā to sauc norvēģiski?"},
-    {"id":"nb_0215","category":"Svarīgi vārdi","nb":"hvor","lv":"kur","example_nb":"Hvor ligger nærmeste butikk?","example_lv":"Kur atrodas tuvākais veikals?"},
-    {"id":"nb_0216","category":"Svarīgi vārdi","nb":"når","lv":"kad","example_nb":"Når kommer bussen?","example_lv":"Kad būs autobuss?"},
-    {"id":"nb_0217","category":"Svarīgi vārdi","nb":"hvem","lv":"kas (par cilvēku)","example_nb":"Hvem ringte på døren?","example_lv":"Kas zvanīja pie durvīm?"},
-    {"id":"nb_0218","category":"Svarīgi vārdi","nb":"hvorfor","lv":"kāpēc","example_nb":"Hvorfor er butikken stengt i dag?","example_lv":"Kāpēc veikals šodien ir slēgts?"},
-    {"id":"nb_0219","category":"Svarīgi vārdi","nb":"hvordan","lv":"kā","example_nb":"Hvordan kommer jeg til stasjonen?","example_lv":"Kā es varu nokļūt līdz stacijai?"},
-    {"id":"nb_0220","category":"Svarīgi vārdi","nb":"her","lv":"šeit","example_nb":"Jeg bor rett her i nærheten.","example_lv":"Es dzīvoju tepat netālu."},
-    {"id":"nb_0221","category":"Svarīgi vārdi","nb":"der","lv":"tur","example_nb":"Se, der borte er apoteket!","example_lv":"Skaties, tur tālāk ir aptieka!"},
-    {"id":"nb_0222","category":"Svarīgi vārdi","nb":"inne","lv":"iekšā","example_nb":"Det er godt og varmt inne.","example_lv":"Iekšā ir patīkami silti."},
-    {"id":"nb_0223","category":"Svarīgi vārdi","nb":"ute","lv":"ārā","example_nb":"Luften er frisk ute i dag.","example_lv":"Šodien ārā ir svaigs gaiss."},
-    {"id":"nb_0224","category":"Svarīgi vārdi","nb":"opp","lv":"augšup / uz augšu","example_nb":"Vi går opp trappen til andre etasje.","example_lv":"Mēs ejam augšup pa kāpnēm uz otro stāvu."},
-    {"id":"nb_0225","category":"Svarīgi vārdi","nb":"ned","lv":"lejup / uz leju","example_nb":"Sett deg ned og hvil litt.","example_lv":"Apsēdies un mazliet atpūties."},
-    {"id":"nb_0226","category":"Svarīgi vārdi","nb":"sammen","lv":"kopā","example_nb":"Det er hyggelig å spise sammen.","example_lv":"Ir jauki ēst kopā."},
-    {"id":"nb_0227","category":"Svarīgi vārdi","nb":"alene","lv":"viens pats / viena pati","example_nb":"Jeg liker å gå tur alene iblant.","example_lv":"Reizēm man patīk pastaigāties vienai."},
-    {"id":"nb_0228","category":"Svarīgi vārdi","nb":"også","lv":"arī","example_nb":"Jeg vil gjerne ha ost også.","example_lv":"Es labprāt paņemtu arī sieru."},
-    {"id":"nb_0229","category":"Svarīgi vārdi","nb":"men","lv":"bet","example_nb":"Det er kaldt, men solen skinner.","example_lv":"Ir auksti, bet spīd saule."},
-    {"id":"nb_0230","category":"Svarīgi vārdi","nb":"eller","lv":"vai","example_nb":"Vil du ha kaffe eller te?","example_lv":"Vai vēlies kafiju vai tēju?"},
-    {"id":"nb_0231","category":"Svarīgi vārdi","nb":"fordi","lv":"tāpēc ka / jo","example_nb":"Jeg tar paraply fordi det regner.","example_lv":"Es ņemu lietussargu, jo līst lietus."},
-    {"id":"nb_0232","category":"Svarīgi vārdi","nb":"hvis","lv":"ja","example_nb":"Ring meg hvis du trenger hjelp.","example_lv":"Piezvani man, ja tev vajag palīdzību."},
-    {"id":"nb_0233","category":"Svarīgi vārdi","nb":"kanskje","lv":"varbūt","example_nb":"Kanskje vi kan møtes i morgen.","example_lv":"Varbūt mēs varam satikties rīt."},
-    {"id":"nb_0234","category":"Svarīgi vārdi","nb":"veldig","lv":"ļoti","example_nb":"Tusen takk, du er veldig snill.","example_lv":"Liels paldies, tu esi ļoti laipna."},
-    {"id":"nb_0235","category":"Svarīgi vārdi","nb":"ganske","lv":"diezgan","example_nb":"Veien dit er ganske kort.","example_lv":"Ceļš līdz turienei ir diezgan īss."},
-    {"id":"nb_0236","category":"Pilsēta un ceļš","nb":"by","lv":"pilsēta","example_nb":"Dette er en rolig og fin by.","example_lv":"Šī ir mierīga un jauka pilsēta."},
-    {"id":"nb_0237","category":"Pilsēta un ceļš","nb":"gate","lv":"iela","example_nb":"Vi bor i en stille gate.","example_lv":"Mēs dzīvojam klusā ielā."},
-    {"id":"nb_0238","category":"Pilsēta un ceļš","nb":"vei","lv":"ceļš","example_nb":"Vis meg veien til parken, vær så snill.","example_lv":"Parādi man ceļu uz parku, lūdzu."},
-    {"id":"nb_0239","category":"Pilsēta un ceļš","nb":"stasjon","lv":"stacija","example_nb":"Toget går fra stasjonen klokka to.","example_lv":"Vilciens atiet no stacijas pulksten divos."},
-    {"id":"nb_0240","category":"Pilsēta un ceļš","nb":"tog","lv":"vilciens","example_nb":"Jeg liker å reise med tog.","example_lv":"Man patīk ceļot ar vilcienu."},
-    {"id":"nb_0241","category":"Pilsēta un ceļš","nb":"bil","lv":"automašīna / mašīna","example_nb":"Vi parkerte bilen bak huset.","example_lv":"Mēs novietojām mašīnu aiz mājas."},
-    {"id":"nb_0242","category":"Pilsēta un ceļš","nb":"billett","lv":"biļete","example_nb":"Hvor kan jeg kjøpe billett til bussen?","example_lv":"Kur es varu nopirkt autobusa biļeti?"},
-    {"id":"nb_0243","category":"Pilsēta un ceļš","nb":"kart","lv":"karte (ģeogrāfiska)","example_nb":"Jeg ser på kartet på telefonen.","example_lv":"Es skatos kartē telefonā."},
-    {"id":"nb_0244","category":"Pilsēta un ceļš","nb":"sentrum","lv":"centrs","example_nb":"Bussen tar ti minutter til sentrum.","example_lv":"Autobuss līdz centram brauc desmit minūtes."},
-    {"id":"nb_0245","category":"Pilsēta un ceļš","nb":"bro","lv":"tilts","example_nb":"Vi gikk over den gamle broen.","example_lv":"Mēs pārgājām pāri vecajam tiltam."},
-    {"id":"nb_0246","category":"Pilsēta un ceļš","nb":"park","lv":"parks","example_nb":"Det er mange benker i parken.","example_lv":"Parkā ir daudz soliņu."},
-    {"id":"nb_0247","category":"Pilsēta un ceļš","nb":"kirke","lv":"baznīca","example_nb":"Den hvite kirken ligger på toppen.","example_lv":"Baltā baznīca atrodas pašā augšā."},
-    {"id":"nb_0248","category":"Pilsēta un ceļš","nb":"bibliotek","lv":"bibliotēka","example_nb":"Jeg låner lette bøker på biblioteket.","example_lv":"Bibliotēkā es aizņemos vieglas grāmatas."},
-    {"id":"nb_0249","category":"Pilsēta un ceļš","nb":"post","lv":"pasts","example_nb":"Jeg må hente en pakke på posten.","example_lv":"Man pastā jāizņem paciņa."},
-    {"id":"nb_0250","category":"Pilsēta un ceļš","nb":"bank","lv":"banka","example_nb":"Jeg skal snakke med banken i morgen.","example_lv":"Rīt es parunāšu ar banku."},
-    {"id":"nb_0251","category":"Ēdiens un virtuve","nb":"mat","lv":"ēdiens / pārtika","example_nb":"Takk for god mat!","example_lv":"Paldies par garšīgo ēdienu!"},
-    {"id":"nb_0252","category":"Ēdiens un virtuve","nb":"ris","lv":"rīsi","example_nb":"Vi spiser fisk med ris og grønnsaker.","example_lv":"Mēs ēdam zivi ar rīsiem un dārzeņiem."},
-    {"id":"nb_0253","category":"Ēdiens un virtuve","nb":"pasta","lv":"makaroni / pasta","example_nb":"Barna elsker pasta med ost.","example_lv":"Bērniem ļoti garšo makaroni ar sieru."},
-    {"id":"nb_0254","category":"Ēdiens un virtuve","nb":"kylling","lv":"vista / vistas gaļa","example_nb":"I kveld lager vi kylling i ovnen.","example_lv":"Šovakar mēs cepsim vistu cepeškrāsnī."},
-    {"id":"nb_0255","category":"Ēdiens un virtuve","nb":"salat","lv":"salāti","example_nb":"Jeg lager en frisk salat til middagen.","example_lv":"Es pagatavošu svaigus salātus pie vakariņām."},
-    {"id":"nb_0256","category":"Ēdiens un virtuve","nb":"tomat","lv":"tomāts","example_nb":"Disse tomatene er modne og gode.","example_lv":"Šie tomāti ir gatavi un garšīgi."},
-    {"id":"nb_0257","category":"Ēdiens un virtuve","nb":"agurk","lv":"gurķis","example_nb":"Jeg skjærer agurk i tynne skiver.","example_lv":"Es griežu gurķi plānās šķēlēs."},
-    {"id":"nb_0258","category":"Ēdiens un virtuve","nb":"gulrot","lv":"burkāns","example_nb":"Gulrøtter er gode i suppen.","example_lv":"Burkāni ir gardi zupā."},
-    {"id":"nb_0259","category":"Ēdiens un virtuve","nb":"løk","lv":"sīpols","example_nb":"Vi trenger en løk til sausen.","example_lv":"Mums mērcei vajag vienu sīpolu."},
-    {"id":"nb_0260","category":"Ēdiens un virtuve","nb":"banan","lv":"banāns","example_nb":"Jeg spiser en banan til lunsj.","example_lv":"Pusdienās es ēdu banānu."},
-    {"id":"nb_0261","category":"Ēdiens un virtuve","nb":"appelsin","lv":"apelsīns","example_nb":"I påsken spiser mange nordmenn appelsin.","example_lv":"Lieldienās daudzi norvēģi ēd apelsīnus."},
-    {"id":"nb_0262","category":"Ēdiens un virtuve","nb":"kake","lv":"kūka","example_nb":"Vil du ha et stykke kake til kaffen?","example_lv":"Vai vēlies gabaliņu kūkas pie kafijas?"},
-    {"id":"nb_0263","category":"Ēdiens un virtuve","nb":"juice","lv":"sula","example_nb":"Et glass appelsinjuice til frokost er godt.","example_lv":"Glāze apelsīnu sulas brokastīs ir garšīga."},
-    {"id":"nb_0264","category":"Ēdiens un virtuve","nb":"glass","lv":"glāze / stikls","example_nb":"Sett et rent glass på bordet.","example_lv":"Noliec uz galda tīru glāzi."},
-    {"id":"nb_0265","category":"Ēdiens un virtuve","nb":"gaffel","lv":"dakšiņa","example_nb":"Her er kniv og gaffel til deg.","example_lv":"Lūk, nazis un dakšiņa tev."},
-    {"id":"nb_0266","category":"Mājas un istabas","nb":"stue","lv":"viesistaba","example_nb":"Vi sitter i stuen og ser på TV.","example_lv":"Mēs sēžam viesistabā un skatāmies televizoru."},
-    {"id":"nb_0267","category":"Mājas un istabas","nb":"gulv","lv":"grīda","example_nb":"Gulvet er varmt på badet.","example_lv":"Vannas istabā grīda ir silta."},
-    {"id":"nb_0268","category":"Mājas un istabas","nb":"vegg","lv":"siena","example_nb":"Det henger et fint bilde på veggen.","example_lv":"Pie sienas karājas skaista bilde."},
-    {"id":"nb_0269","category":"Mājas un istabas","nb":"tak","lv":"jumts / griesti","example_nb":"Det ligger mye snø på taket.","example_lv":"Uz jumta ir daudz sniega."},
-    {"id":"nb_0270","category":"Mājas un istabas","nb":"trapp","lv":"kāpnes","example_nb":"Gå forsiktig ned trappen.","example_lv":"Ej uzmanīgi lejā pa kāpnēm."},
-    {"id":"nb_0271","category":"Mājas un istabas","nb":"skap","lv":"skapis","example_nb":"Koppene står i det øverste skapet.","example_lv":"Tases stāv augšējā skapī."},
-    {"id":"nb_0272","category":"Mājas un istabas","nb":"speil","lv":"spogulis","example_nb":"Det er et stort speil i gangen.","example_lv":"Priekšnamā ir liels spogulis."},
-    {"id":"nb_0273","category":"Mājas un istabas","nb":"håndkle","lv":"dvielis","example_nb":"Her er et rent håndkle til deg.","example_lv":"Lūk, tev tīrs dvielis."},
-    {"id":"nb_0274","category":"Mājas un istabas","nb":"såpe","lv":"ziepes","example_nb":"Det står mild såpe ved vasken.","example_lv":"Pie izlietnes ir maigas ziepes."},
-    {"id":"nb_0275","category":"Mājas un istabas","nb":"veske","lv":"soma / rokassoma","example_nb":"Lommeboken ligger i vesken min.","example_lv":"Maciņš ir manā somā."},
-    {"id":"nb_0276","category":"Mājas un istabas","nb":"bok","lv":"grāmata","example_nb":"Jeg leser en spennende bok nå.","example_lv":"Tagad es lasu aizraujošu grāmatu."},
-    {"id":"nb_0277","category":"Mājas un istabas","nb":"avis","lv":"avīze","example_nb":"Han leser avisen hver morgen.","example_lv":"Viņš katru rītu lasa avīzi."},
-    {"id":"nb_0278","category":"Laikapstākļi un daba","nb":"fjord","lv":"fjords","example_nb":"Utsikten over fjorden er nydelig.","example_lv":"Skats uz fjordu ir brīnišķīgs."},
-    {"id":"nb_0279","category":"Laikapstākļi un daba","nb":"fjell","lv":"kalns / kalni","example_nb":"Det ligger snø på fjellene.","example_lv":"Kalnos guļ sniegs."},
-    {"id":"nb_0280","category":"Laikapstākļi un daba","nb":"sjø","lv":"jūra","example_nb":"Det lukter friskt ved sjøen.","example_lv":"Pie jūras ir svaiga smarža."},
-    {"id":"nb_0281","category":"Laikapstākļi un daba","nb":"skog","lv":"mežs","example_nb":"Vi liker å plukke bær i skogen.","example_lv":"Mums patīk mežā lasīt ogas."},
-    {"id":"nb_0282","category":"Laikapstākļi un daba","nb":"blomst","lv":"puķe / zieds","example_nb":"Tusen takk for de vakre blomstene!","example_lv":"Liels paldies par skaistajām puķēm!"},
-    {"id":"nb_0283","category":"Laikapstākļi un daba","nb":"himmel","lv":"debesis","example_nb":"Himmelen er helt blå i dag.","example_lv":"Šodien debesis ir pilnīgi zilas."},
-    {"id":"nb_0284","category":"Krāsas","nb":"hvit","lv":"balts / balta","example_nb":"De bor i et hvitt trehus.","example_lv":"Viņi dzīvo baltā koka mājā."},
-    {"id":"nb_0285","category":"Krāsas","nb":"svart","lv":"melns / melna","example_nb":"Jeg drikker kaffen min svart.","example_lv":"Es dzeru melnu kafiju."},
-    {"id":"nb_0286","category":"Krāsas","nb":"rød","lv":"sarkans / sarkana","example_nb":"Hun har på seg en rød jakke.","example_lv":"Viņai mugurā ir sarkana jaka."},
-    {"id":"nb_0287","category":"Krāsas","nb":"blå","lv":"zils / zila","example_nb":"Det norske flagget er rødt, hvitt og blått.","example_lv":"Norvēģijas karogs ir sarkans, balts un zils."},
-    {"id":"nb_0288","category":"Krāsas","nb":"grønn","lv":"zaļš / zaļa","example_nb":"Gresset blir grønt om våren.","example_lv":"Pavasarī zāle kļūst zaļa."},
-    {"id":"nb_0289","category":"Krāsas","nb":"gul","lv":"dzeltens / dzeltena","example_nb":"Bladene på treet er gule nå.","example_lv":"Koka lapas tagad ir dzeltenas."},
-    {"id":"nb_0290","category":"Krāsas","nb":"grå","lv":"pelēks / pelēka","example_nb":"Det er grått vær i dag.","example_lv":"Šodien ir pelēks laiks."},
-    {"id":"nb_0291","category":"Ģimene un cilvēki","nb":"menneske","lv":"cilvēks","example_nb":"Hun er et veldig varmt menneske.","example_lv":"Viņa ir ļoti sirsnīgs cilvēks."},
-    {"id":"nb_0292","category":"Ģimene un cilvēki","nb":"søster","lv":"māsa","example_nb":"Søsteren min bor i Latvia.","example_lv":"Mana māsa dzīvo Latvijā."},
-    {"id":"nb_0293","category":"Ģimene un cilvēki","nb":"bror","lv":"brālis","example_nb":"Broren min ringer hver søndag.","example_lv":"Mans brālis zvana katru svētdienu."},
-    {"id":"nb_0294","category":"Ikdiena un saziņa","nb":"jobb","lv":"darbs","example_nb":"Han er på jobb til klokka fire.","example_lv":"Viņš ir darbā līdz pulksten četriem."},
-    {"id":"nb_0295","category":"Ikdiena un saziņa","nb":"skole","lv":"skola","example_nb":"Barnebarnet mitt begynner på skolen i høst.","example_lv":"Mans mazbērns šoruden sāks iet skolā."},
-    {"id":"nb_0296","category":"Ikdiena un saziņa","nb":"navn","lv":"vārds (personas)","example_nb":"Unnskyld, hva var navnet ditt igjen?","example_lv":"Atvainojiet, kāds vēlreiz bija jūsu vārds?"},
-    {"id":"nb_0297","category":"Ikdiena un saziņa","nb":"adresse","lv":"adrese","example_nb":"Her står adressen min på lappen.","example_lv":"Šeit uz lapiņas ir mana adrese."},
-    {"id":"nb_0298","category":"Ikdiena un saziņa","nb":"problem","lv":"problēma","example_nb":"Ingen problem, vi fikser det!","example_lv":"Nekādu problēmu, mēs to nokārtosim!"},
-    {"id":"nb_0299","category":"Ikdiena un saziņa","nb":"svar","lv":"atbilde","example_nb":"Takk for raskt svar!","example_lv":"Paldies par ātro atbildi!"},
-    {"id":"nb_0300","category":"Ikdiena un saziņa","nb":"spørsmål","lv":"jautājums","example_nb":"Jeg har et lite spørsmål til deg.","example_lv":"Man tev ir neliels jautājums."}
+    {
+      "id": "nb_0001",
+      "category": "Sasveicināšanās",
+      "nb": "hei",
+      "lv": "sveiki / čau",
+      "example_nb": "Hei, hvordan har du det?",
+      "example_lv": "Sveiki, kā jums klājas?"
+    },
+    {
+      "id": "nb_0002",
+      "category": "Sasveicināšanās",
+      "nb": "god morgen",
+      "lv": "labrīt",
+      "example_nb": "God morgen! Sov du godt?",
+      "example_lv": "Labrīt! Vai labi gulējāt?"
+    },
+    {
+      "id": "nb_0003",
+      "category": "Sasveicināšanās",
+      "nb": "ha det bra",
+      "lv": "uz redzēšanos / visu labu",
+      "example_nb": "Ha det bra, vi sees i morgen.",
+      "example_lv": "Visu labu, tiksimies rīt."
+    },
+    {
+      "id": "nb_0004",
+      "category": "Pieklājība",
+      "nb": "takk",
+      "lv": "paldies",
+      "example_nb": "Tusen takk for hjelpen!",
+      "example_lv": "Liels paldies par palīdzību!"
+    },
+    {
+      "id": "nb_0005",
+      "category": "Pieklājība",
+      "nb": "vær så snill",
+      "lv": "lūdzu (lūdzot)",
+      "example_nb": "Kan du gjenta det, vær så snill?",
+      "example_lv": "Vai jūs varētu to atkārtot, lūdzu?"
+    },
+    {
+      "id": "nb_0006",
+      "category": "Pieklājība",
+      "nb": "unnskyld",
+      "lv": "atvainojiet",
+      "example_nb": "Unnskyld, hvor er utgangen?",
+      "example_lv": "Atvainojiet, kur ir izeja?"
+    },
+    {
+      "id": "nb_0007",
+      "category": "Pieklājība",
+      "nb": "ja",
+      "lv": "jā",
+      "example_nb": "Ja, det passer veldig bra.",
+      "example_lv": "Jā, tas ļoti labi der."
+    },
+    {
+      "id": "nb_0008",
+      "category": "Pieklājība",
+      "nb": "nei",
+      "lv": "nē",
+      "example_nb": "Nei takk, jeg trenger ikke pose.",
+      "example_lv": "Nē, paldies, man nevajag maisiņu."
+    },
+    {
+      "id": "nb_0009",
+      "category": "Pieklājība",
+      "nb": "jeg forstår ikke",
+      "lv": "es nesaprotu",
+      "example_nb": "Unnskyld, jeg forstår ikke helt.",
+      "example_lv": "Atvainojiet, es īsti nesaprotu."
+    },
+    {
+      "id": "nb_0010",
+      "category": "Pieklājība",
+      "nb": "kan du snakke saktere?",
+      "lv": "vai varat runāt lēnāk?",
+      "example_nb": "Kan du snakke litt saktere, vær så snill?",
+      "example_lv": "Vai varat runāt mazliet lēnāk, lūdzu?"
+    },
+    {
+      "id": "nb_0011",
+      "category": "Ģimene un mājas",
+      "nb": "familie",
+      "lv": "ģimene",
+      "example_nb": "Jeg bor i nærheten av familien min.",
+      "example_lv": "Es dzīvoju netālu no savas ģimenes."
+    },
+    {
+      "id": "nb_0012",
+      "category": "Ģimene un mājas",
+      "nb": "hjemme",
+      "lv": "mājās",
+      "example_nb": "I dag skal jeg være hjemme.",
+      "example_lv": "Šodien es būšu mājās."
+    },
+    {
+      "id": "nb_0013",
+      "category": "Ģimene un mājas",
+      "nb": "venn",
+      "lv": "draugs / draudzene",
+      "example_nb": "Hun er en god venn av meg.",
+      "example_lv": "Viņa ir mana laba draudzene."
+    },
+    {
+      "id": "nb_0014",
+      "category": "Ģimene un mājas",
+      "nb": "nabo",
+      "lv": "kaimiņš / kaimiņiene",
+      "example_nb": "Naboen vår er alltid hyggelig.",
+      "example_lv": "Mūsu kaimiņš vienmēr ir laipns."
+    },
+    {
+      "id": "nb_0015",
+      "category": "Ģimene un mājas",
+      "nb": "nøkkel",
+      "lv": "atslēga",
+      "example_nb": "Hvor la jeg nøkkelen min?",
+      "example_lv": "Kur es noliku savu atslēgu?"
+    },
+    {
+      "id": "nb_0016",
+      "category": "Ģimene un mājas",
+      "nb": "telefon",
+      "lv": "tālrunis / telefons",
+      "example_nb": "Vi snakkes på telefonen senere.",
+      "example_lv": "Vēlāk parunāsim pa telefonu."
+    },
+    {
+      "id": "nb_0017",
+      "category": "Veikals un ēdiens",
+      "nb": "butikk",
+      "lv": "veikals",
+      "example_nb": "Jeg går til butikken for å kjøpe brød.",
+      "example_lv": "Es eju uz veikalu nopirkt maizi."
+    },
+    {
+      "id": "nb_0018",
+      "category": "Veikals un ēdiens",
+      "nb": "hvor mye koster det?",
+      "lv": "cik tas maksā?",
+      "example_nb": "Unnskyld, hvor mye koster disse eplene?",
+      "example_lv": "Atvainojiet, cik maksā šie āboli?"
+    },
+    {
+      "id": "nb_0019",
+      "category": "Veikals un ēdiens",
+      "nb": "vann",
+      "lv": "ūdens",
+      "example_nb": "Kan jeg få et glass vann?",
+      "example_lv": "Vai es varu dabūt glāzi ūdens?"
+    },
+    {
+      "id": "nb_0020",
+      "category": "Veikals un ēdiens",
+      "nb": "brød",
+      "lv": "maize",
+      "example_nb": "Vi kjøper ferskt brød om morgenen.",
+      "example_lv": "Mēs no rīta pērkam svaigu maizi."
+    },
+    {
+      "id": "nb_0021",
+      "category": "Veikals un ēdiens",
+      "nb": "melk",
+      "lv": "piens",
+      "example_nb": "Har vi mer melk i kjøleskapet?",
+      "example_lv": "Vai mums ledusskapī vēl ir piens?"
+    },
+    {
+      "id": "nb_0022",
+      "category": "Veikals un ēdiens",
+      "nb": "kaffe",
+      "lv": "kafija",
+      "example_nb": "Vil du ha en kopp kaffe?",
+      "example_lv": "Vai vēlies tasi kafijas?"
+    },
+    {
+      "id": "nb_0023",
+      "category": "Veikals un ēdiens",
+      "nb": "te",
+      "lv": "tēja",
+      "example_nb": "Jeg drikker ofte varm te om kvelden.",
+      "example_lv": "Vakaros es bieži dzeru siltu tēju."
+    },
+    {
+      "id": "nb_0024",
+      "category": "Veikals un ēdiens",
+      "nb": "kvittering",
+      "lv": "čeks / kvīts",
+      "example_nb": "Ja takk, jeg vil gjerne ha kvittering.",
+      "example_lv": "Jā, paldies, es labprāt paņemtu čeku."
+    },
+    {
+      "id": "nb_0025",
+      "category": "Veikals un ēdiens",
+      "nb": "kort",
+      "lv": "bankas karte / īss",
+      "example_nb": "Jeg betaler med kort.",
+      "example_lv": "Es maksāju ar karti."
+    },
+    {
+      "id": "nb_0026",
+      "category": "Veselība un ārsts",
+      "nb": "lege",
+      "lv": "ārsts",
+      "example_nb": "Jeg har time hos legen klokka ti.",
+      "example_lv": "Man ir pieraksts pie ārsta pulksten desmit."
+    },
+    {
+      "id": "nb_0027",
+      "category": "Veselība un ārsts",
+      "nb": "apotek",
+      "lv": "aptieka",
+      "example_nb": "Jeg må hente medisin på apoteket.",
+      "example_lv": "Man jāizņem zāles aptiekā."
+    },
+    {
+      "id": "nb_0028",
+      "category": "Veselība un ārsts",
+      "nb": "vondt",
+      "lv": "sāp / sāpes",
+      "example_nb": "Jeg har litt vondt i ryggen i dag.",
+      "example_lv": "Man šodien mazliet sāp mugura."
+    },
+    {
+      "id": "nb_0029",
+      "category": "Veselība un ārsts",
+      "nb": "hjelp",
+      "lv": "palīdzība",
+      "example_nb": "Jeg trenger litt hjelp.",
+      "example_lv": "Man vajag nedaudz palīdzības."
+    },
+    {
+      "id": "nb_0030",
+      "category": "Veselība un ārsts",
+      "nb": "sliten",
+      "lv": "noguris / nogurusi",
+      "example_nb": "Jeg er litt sliten etter turen.",
+      "example_lv": "Pēc pastaigas esmu mazliet nogurusi."
+    },
+    {
+      "id": "nb_0031",
+      "category": "Laiks un dienas",
+      "nb": "i dag",
+      "lv": "šodien",
+      "example_nb": "Det er fint vær i dag.",
+      "example_lv": "Šodien ir jauks laiks."
+    },
+    {
+      "id": "nb_0032",
+      "category": "Laiks un dienas",
+      "nb": "i morgen",
+      "lv": "rīt",
+      "example_nb": "Vi drar til byen i morgen.",
+      "example_lv": "Rīt mēs braucam uz pilsētu."
+    },
+    {
+      "id": "nb_0033",
+      "category": "Laiks un dienas",
+      "nb": "i går",
+      "lv": "vakar",
+      "example_nb": "I går regnet det hele dagen.",
+      "example_lv": "Vakar lija visu dienu."
+    },
+    {
+      "id": "nb_0034",
+      "category": "Laiks un dienas",
+      "nb": "nå",
+      "lv": "tagad",
+      "example_nb": "Vi er klare nå.",
+      "example_lv": "Mēs tagad esam gatavi."
+    },
+    {
+      "id": "nb_0035",
+      "category": "Laiks un dienas",
+      "nb": "senere",
+      "lv": "vēlāk",
+      "example_nb": "Vi kan snakkes senere i kveld.",
+      "example_lv": "Mēs varam parunāt vēlāk šovakar."
+    },
+    {
+      "id": "nb_0036",
+      "category": "Laiks un dienas",
+      "nb": "klokka",
+      "lv": "pulkstenis",
+      "example_nb": "Hva er klokka nå?",
+      "example_lv": "Cik tagad ir pulkstenis?"
+    },
+    {
+      "id": "nb_0037",
+      "category": "Laikapstākļi un daba",
+      "nb": "vær",
+      "lv": "laikapstākļi / laiks",
+      "example_nb": "Hvordan er været ute?",
+      "example_lv": "Kāds ārā ir laiks?"
+    },
+    {
+      "id": "nb_0038",
+      "category": "Laikapstākļi un daba",
+      "nb": "regn",
+      "lv": "lietus",
+      "example_nb": "Husk paraply, det kommer regn.",
+      "example_lv": "Neaizmirsti lietussargu, būs lietus."
+    },
+    {
+      "id": "nb_0039",
+      "category": "Laikapstākļi un daba",
+      "nb": "sol",
+      "lv": "saule",
+      "example_nb": "Det er deilig med litt sol.",
+      "example_lv": "Ir patīkami, kad mazliet spīd saule."
+    },
+    {
+      "id": "nb_0040",
+      "category": "Laikapstākļi un daba",
+      "nb": "kaldt",
+      "lv": "auksts / auksti",
+      "example_nb": "Det er kaldt ute, ta på deg en jakke.",
+      "example_lv": "Ārā ir auksti, uzvelc jaku."
+    },
+    {
+      "id": "nb_0041",
+      "category": "Laikapstākļi un daba",
+      "nb": "varmt",
+      "lv": "silts / silti",
+      "example_nb": "Det er godt og varmt inne.",
+      "example_lv": "Iekšā ir patīkami silti."
+    },
+    {
+      "id": "nb_0042",
+      "category": "Ceļš un ikdiena",
+      "nb": "buss",
+      "lv": "autobuss",
+      "example_nb": "Når går neste buss til sentrum?",
+      "example_lv": "Kad atiet nākamais autobuss uz centru?"
+    },
+    {
+      "id": "nb_0043",
+      "category": "Ceļš un ikdiena",
+      "nb": "høyre",
+      "lv": "pa labi",
+      "example_nb": "Ta til høyre etter krysset.",
+      "example_lv": "Pēc krustojuma pagriezieties pa labi."
+    },
+    {
+      "id": "nb_0044",
+      "category": "Ceļš un ikdiena",
+      "nb": "venstre",
+      "lv": "kreisais / pa kreisi",
+      "example_nb": "Butikken ligger på venstre side.",
+      "example_lv": "Veikals atrodas kreisajā pusē."
+    },
+    {
+      "id": "nb_0045",
+      "category": "Ceļš un ikdiena",
+      "nb": "rett fram",
+      "lv": "taisni uz priekšu",
+      "example_nb": "Gå bare rett fram i to minutter.",
+      "example_lv": "Ejiet taisni uz priekšu divas minūtes."
+    },
+    {
+      "id": "nb_0046",
+      "category": "Ceļš un ikdiena",
+      "nb": "åpen",
+      "lv": "atvērts / vaļā",
+      "example_nb": "Er butikken åpen på søndag?",
+      "example_lv": "Vai veikals svētdien ir atvērts?"
+    },
+    {
+      "id": "nb_0047",
+      "category": "Ceļš un ikdiena",
+      "nb": "stengt",
+      "lv": "slēgts / ciet",
+      "example_nb": "Apoteket er stengt etter klokka seks.",
+      "example_lv": "Aptieka pēc pulksten sešiem ir slēgta."
+    },
+    {
+      "id": "nb_0048",
+      "category": "Ceļš un ikdiena",
+      "nb": "bra",
+      "lv": "labi / labs",
+      "example_nb": "Alt går veldig bra her.",
+      "example_lv": "Šeit viss notiek ļoti labi."
+    },
+    {
+      "id": "nb_0049",
+      "category": "Ceļš un ikdiena",
+      "nb": "ny",
+      "lv": "jauns / jauna",
+      "example_nb": "Jeg har lært et nytt ord i dag.",
+      "example_lv": "Šodien es iemācījos jaunu vārdu."
+    },
+    {
+      "id": "nb_0050",
+      "category": "Ceļš un ikdiena",
+      "nb": "gå en tur",
+      "lv": "iet pastaigā",
+      "example_nb": "Skal vi gå en liten tur i parken?",
+      "example_lv": "Vai iesim nelielā pastaigā pa parku?"
+    },
+    {
+      "id": "nb_0051",
+      "category": "Ēdiens un virtuve",
+      "nb": "frokost",
+      "lv": "brokastis",
+      "example_nb": "Jeg spiser frokost klokka åtte.",
+      "example_lv": "Es ēdu brokastis pulksten astoņos."
+    },
+    {
+      "id": "nb_0052",
+      "category": "Ēdiens un virtuve",
+      "nb": "lunsj",
+      "lv": "pusdienas (vieglas)",
+      "example_nb": "Vi spiser lunsj sammen på kjøkkenet.",
+      "example_lv": "Mēs kopā ēdam pusdienas virtuvē."
+    },
+    {
+      "id": "nb_0053",
+      "category": "Ēdiens un virtuve",
+      "nb": "middag",
+      "lv": "vakariņas / siltas pusdienas",
+      "example_nb": "Hva skal vi ha til middag i dag?",
+      "example_lv": "Kas mums šodien būs vakariņās?"
+    },
+    {
+      "id": "nb_0054",
+      "category": "Ēdiens un virtuve",
+      "nb": "ost",
+      "lv": "siers",
+      "example_nb": "Jeg liker ost på brødet.",
+      "example_lv": "Man garšo siers uz maizes."
+    },
+    {
+      "id": "nb_0055",
+      "category": "Ēdiens un virtuve",
+      "nb": "smør",
+      "lv": "sviests",
+      "example_nb": "Kan du sende meg smøret?",
+      "example_lv": "Vai vari man padot sviestu?"
+    },
+    {
+      "id": "nb_0056",
+      "category": "Ēdiens un virtuve",
+      "nb": "egg",
+      "lv": "ola",
+      "example_nb": "Jeg koker to egg til frokost.",
+      "example_lv": "Es vāru divas olas brokastīm."
+    },
+    {
+      "id": "nb_0057",
+      "category": "Ēdiens un virtuve",
+      "nb": "fisk",
+      "lv": "zivs",
+      "example_nb": "Vi kjøpte fersk fisk på torget.",
+      "example_lv": "Mēs tirgū nopirkām svaigu zivi."
+    },
+    {
+      "id": "nb_0058",
+      "category": "Ēdiens un virtuve",
+      "nb": "kjøtt",
+      "lv": "gaļa",
+      "example_nb": "Dette kjøttet må koke lenge.",
+      "example_lv": "Šai gaļai ilgi jāvārās."
+    },
+    {
+      "id": "nb_0059",
+      "category": "Ēdiens un virtuve",
+      "nb": "suppe",
+      "lv": "zupa",
+      "example_nb": "Varm suppe er godt når det er kaldt.",
+      "example_lv": "Silta zupa ir garda, kad ir auksti."
+    },
+    {
+      "id": "nb_0060",
+      "category": "Ēdiens un virtuve",
+      "nb": "potet",
+      "lv": "kartupelis",
+      "example_nb": "Jeg skreller poteter til middag.",
+      "example_lv": "Es mizoju kartupeļus vakariņām."
+    },
+    {
+      "id": "nb_0061",
+      "category": "Ēdiens un virtuve",
+      "nb": "eple",
+      "lv": "ābols",
+      "example_nb": "Disse røde eplene er veldig søte.",
+      "example_lv": "Šie sarkanie āboli ir ļoti saldi."
+    },
+    {
+      "id": "nb_0062",
+      "category": "Ēdiens un virtuve",
+      "nb": "grønnsaker",
+      "lv": "dārzeņi",
+      "example_nb": "Jeg kjøper friske grønnsaker hver uke.",
+      "example_lv": "Katru nedēļu es pērku svaigus dārzeņus."
+    },
+    {
+      "id": "nb_0063",
+      "category": "Ēdiens un virtuve",
+      "nb": "salt",
+      "lv": "sāls",
+      "example_nb": "Suppen trenger litt mer salt.",
+      "example_lv": "Zupai vajag mazliet vairāk sāls."
+    },
+    {
+      "id": "nb_0064",
+      "category": "Ēdiens un virtuve",
+      "nb": "sukker",
+      "lv": "cukurs",
+      "example_nb": "Jeg tar te uten sukker.",
+      "example_lv": "Es dzeru tēju bez cukura."
+    },
+    {
+      "id": "nb_0065",
+      "category": "Ēdiens un virtuve",
+      "nb": "kopp",
+      "lv": "tase / krūze",
+      "example_nb": "Sett koppen på bordet.",
+      "example_lv": "Noliec tasi uz galda."
+    },
+    {
+      "id": "nb_0066",
+      "category": "Ēdiens un virtuve",
+      "nb": "tallerken",
+      "lv": "šķīvis",
+      "example_nb": "Det står rene tallerkener i skapet.",
+      "example_lv": "Skapī stāv tīri šķīvji."
+    },
+    {
+      "id": "nb_0067",
+      "category": "Ēdiens un virtuve",
+      "nb": "skje",
+      "lv": "karote / notikt",
+      "example_nb": "Jeg trenger en skje til suppen.",
+      "example_lv": "Man vajag karoti zupai."
+    },
+    {
+      "id": "nb_0068",
+      "category": "Ēdiens un virtuve",
+      "nb": "kniv",
+      "lv": "nazis",
+      "example_nb": "Pass på, denne kniven er skarp.",
+      "example_lv": "Uzmanies, šis nazis ir ass."
+    },
+    {
+      "id": "nb_0069",
+      "category": "Mājas un istabas",
+      "nb": "hus",
+      "lv": "māja",
+      "example_nb": "De bor i et hvitt hus ved vannet.",
+      "example_lv": "Viņi dzīvo baltā mājā pie ūdens."
+    },
+    {
+      "id": "nb_0070",
+      "category": "Mājas un istabas",
+      "nb": "leilighet",
+      "lv": "dzīvoklis",
+      "example_nb": "Leiligheten er lys og koselig.",
+      "example_lv": "Dzīvoklis ir gaišs un mājīgs."
+    },
+    {
+      "id": "nb_0071",
+      "category": "Mājas un istabas",
+      "nb": "kjøkken",
+      "lv": "virtuve",
+      "example_nb": "Det lukter godt fra kjøkkenet.",
+      "example_lv": "No virtuves nāk laba smarža."
+    },
+    {
+      "id": "nb_0072",
+      "category": "Mājas un istabas",
+      "nb": "bad",
+      "lv": "vannas istaba",
+      "example_nb": "Badet er første dør til høyre.",
+      "example_lv": "Vannas istaba ir pirmās durvis pa labi."
+    },
+    {
+      "id": "nb_0073",
+      "category": "Mājas un istabas",
+      "nb": "soverom",
+      "lv": "guļamistaba",
+      "example_nb": "Jeg åpner vinduet på soverommet.",
+      "example_lv": "Es atveru logu guļamistabā."
+    },
+    {
+      "id": "nb_0074",
+      "category": "Mājas un istabas",
+      "nb": "bord",
+      "lv": "galds",
+      "example_nb": "Vi sitter rundt bordet og prater.",
+      "example_lv": "Mēs sēžam apkārt galdam un sarunājamies."
+    },
+    {
+      "id": "nb_0075",
+      "category": "Mājas un istabas",
+      "nb": "stol",
+      "lv": "krēsls",
+      "example_nb": "Vær så god, sett deg på denne stolen.",
+      "example_lv": "Lūdzu, apsēdies uz šī krēsla."
+    },
+    {
+      "id": "nb_0076",
+      "category": "Mājas un istabas",
+      "nb": "seng",
+      "lv": "gulta",
+      "example_nb": "Det er godt å legge seg i sengen.",
+      "example_lv": "Ir patīkami apgulties gultā."
+    },
+    {
+      "id": "nb_0077",
+      "category": "Mājas un istabas",
+      "nb": "vindu",
+      "lv": "logs",
+      "example_nb": "Jeg ser fjellene fra vinduet.",
+      "example_lv": "Pa logu es redzu kalnus."
+    },
+    {
+      "id": "nb_0078",
+      "category": "Mājas un istabas",
+      "nb": "dør",
+      "lv": "durvis",
+      "example_nb": "Husk å låse døren når du går ut.",
+      "example_lv": "Atceries aizslēgt durvis, kad ej ārā."
+    },
+    {
+      "id": "nb_0079",
+      "category": "Mājas un istabas",
+      "nb": "lys",
+      "lv": "gaisma / svece",
+      "example_nb": "Kan du slå på lyset i gangen?",
+      "example_lv": "Vai vari ieslēgt gaismu priekšnamā?"
+    },
+    {
+      "id": "nb_0080",
+      "category": "Ģimene un cilvēki",
+      "nb": "mor",
+      "lv": "māte / mamma",
+      "example_nb": "Jeg snakker ofte med mor på telefonen.",
+      "example_lv": "Es bieži runāju ar mammu pa telefonu."
+    },
+    {
+      "id": "nb_0081",
+      "category": "Ģimene un cilvēki",
+      "nb": "far",
+      "lv": "tēvs / tētis",
+      "example_nb": "Far liker å lese avisen om morgenen.",
+      "example_lv": "Tētim patīk no rīta lasīt avīzi."
+    },
+    {
+      "id": "nb_0082",
+      "category": "Ģimene un cilvēki",
+      "nb": "sønn",
+      "lv": "dēls",
+      "example_nb": "Sønnen min bor i Bergen.",
+      "example_lv": "Mans dēls dzīvo Bergenā."
+    },
+    {
+      "id": "nb_0083",
+      "category": "Ģimene un cilvēki",
+      "nb": "datter",
+      "lv": "meita",
+      "example_nb": "Datteren hennes kommer på besøk i helgen.",
+      "example_lv": "Viņas meita nedēļas nogalē nāks ciemos."
+    },
+    {
+      "id": "nb_0084",
+      "category": "Ģimene un cilvēki",
+      "nb": "barnebarn",
+      "lv": "mazbērns",
+      "example_nb": "Hun er veldig stolt av barnebarna sine.",
+      "example_lv": "Viņa ļoti lepojas ar saviem mazbērniem."
+    },
+    {
+      "id": "nb_0085",
+      "category": "Ģimene un cilvēki",
+      "nb": "barn",
+      "lv": "bērns / bērni",
+      "example_nb": "Barna leker ute i hagen.",
+      "example_lv": "Bērni spēlējas ārā dārzā."
+    },
+    {
+      "id": "nb_0086",
+      "category": "Ģimene un cilvēki",
+      "nb": "kvinne",
+      "lv": "sieviete",
+      "example_nb": "En hyggelig kvinne hjalp meg på bussen.",
+      "example_lv": "Laipna sieviete man palīdzēja autobusā."
+    },
+    {
+      "id": "nb_0087",
+      "category": "Ģimene un cilvēki",
+      "nb": "mann",
+      "lv": "vīrietis / vīrs",
+      "example_nb": "Mannen bak kassen smilte til meg.",
+      "example_lv": "Vīrietis aiz kases man uzsmaidīja."
+    },
+    {
+      "id": "nb_0088",
+      "category": "Ģimene un cilvēki",
+      "nb": "besøk",
+      "lv": "ciemiņi / ciemošanās",
+      "example_nb": "Vi får besøk til kaffe i ettermiddag.",
+      "example_lv": "Pēcpusdienā pie mums uz kafiju atnāks ciemiņi."
+    },
+    {
+      "id": "nb_0089",
+      "category": "Apģērbs un laiks",
+      "nb": "jakke",
+      "lv": "jaka",
+      "example_nb": "Ta på deg en varm jakke i dag.",
+      "example_lv": "Uzvelc šodien siltu jaku."
+    },
+    {
+      "id": "nb_0090",
+      "category": "Apģērbs un laiks",
+      "nb": "sko",
+      "lv": "kurpes / apavi",
+      "example_nb": "Disse skoene er veldig gode å gå i.",
+      "example_lv": "Šajās kurpēs ir ļoti ērti staigāt."
+    },
+    {
+      "id": "nb_0091",
+      "category": "Apģērbs un laiks",
+      "nb": "lue",
+      "lv": "cepure",
+      "example_nb": "Det blåser kaldt, så jeg tar på lue.",
+      "example_lv": "Pūš auksts vējš, tāpēc uzlieku cepuri."
+    },
+    {
+      "id": "nb_0092",
+      "category": "Apģērbs un laiks",
+      "nb": "hansker",
+      "lv": "cimdi",
+      "example_nb": "Jeg glemte hanskene mine hjemme.",
+      "example_lv": "Es aizmirsu savus cimdus mājās."
+    },
+    {
+      "id": "nb_0093",
+      "category": "Apģērbs un laiks",
+      "nb": "paraply",
+      "lv": "lietussargs",
+      "example_nb": "Jeg har alltid en liten paraply i vesken.",
+      "example_lv": "Man somā vienmēr ir mazs lietussargs."
+    },
+    {
+      "id": "nb_0094",
+      "category": "Apģērbs un laiks",
+      "nb": "snø",
+      "lv": "sniegs",
+      "example_nb": "I natt kom det mye snø.",
+      "example_lv": "Šonakt uzsniga daudz sniega."
+    },
+    {
+      "id": "nb_0095",
+      "category": "Apģērbs un laiks",
+      "nb": "vind",
+      "lv": "vējš",
+      "example_nb": "Det er sterk vind ved sjøen.",
+      "example_lv": "Pie jūras pūš stiprs vējš."
+    },
+    {
+      "id": "nb_0096",
+      "category": "Apģērbs un laiks",
+      "nb": "glatt",
+      "lv": "slidens / gluds",
+      "example_nb": "Gå forsiktig, det er glatt på fortauet.",
+      "example_lv": "Ej uzmanīgi, uz ietves ir slideni."
+    },
+    {
+      "id": "nb_0097",
+      "category": "Veselība un ķermenis",
+      "nb": "hode",
+      "lv": "galva",
+      "example_nb": "Jeg har litt vondt i hodet i dag.",
+      "example_lv": "Man šodien mazliet sāp galva."
+    },
+    {
+      "id": "nb_0098",
+      "category": "Veselība un ķermenis",
+      "nb": "mage",
+      "lv": "vēders",
+      "example_nb": "Magen min føles mye bedre nå.",
+      "example_lv": "Manam vēderam tagad ir daudz labāk."
+    },
+    {
+      "id": "nb_0099",
+      "category": "Veselība un ķermenis",
+      "nb": "hjerte",
+      "lv": "sirds",
+      "example_nb": "Legen lyttet på hjertet mitt.",
+      "example_lv": "Ārsts noklausījās manu sirdi."
+    },
+    {
+      "id": "nb_0100",
+      "category": "Veselība un ķermenis",
+      "nb": "hånd",
+      "lv": "roka (plauksta)",
+      "example_nb": "Jeg vasker hendene før vi spiser.",
+      "example_lv": "Pirms ēšanas es nomazgāju rokas."
+    },
+    {
+      "id": "nb_0101",
+      "category": "Veselība un ķermenis",
+      "nb": "fot",
+      "lv": "pēda / kāja",
+      "example_nb": "Foten min gjør vondt når jeg går langt.",
+      "example_lv": "Man sāp pēda, kad es eju tālu."
+    },
+    {
+      "id": "nb_0102",
+      "category": "Veselība un ķermenis",
+      "nb": "øye",
+      "lv": "acs",
+      "example_nb": "Jeg har fått noe i øyet.",
+      "example_lv": "Man kaut kas iekļuvis acī."
+    },
+    {
+      "id": "nb_0103",
+      "category": "Veselība un ķermenis",
+      "nb": "syk",
+      "lv": "slims / slima",
+      "example_nb": "Hun er litt syk og blir hjemme i dag.",
+      "example_lv": "Viņa ir mazliet apslimusi un šodien paliek mājās."
+    },
+    {
+      "id": "nb_0104",
+      "category": "Veselība un ķermenis",
+      "nb": "frisk",
+      "lv": "vesels / svaigs",
+      "example_nb": "Jeg håper du snart blir helt frisk igjen.",
+      "example_lv": "Ceru, ka tu drīz atkal būsi pilnīgi vesela."
+    },
+    {
+      "id": "nb_0105",
+      "category": "Veselība un ķermenis",
+      "nb": "feber",
+      "lv": "drudzis / temperatūra",
+      "example_nb": "Jeg har ikke feber, bare litt hoste.",
+      "example_lv": "Man nav temperatūras, tikai neliels klepus."
+    },
+    {
+      "id": "nb_0106",
+      "category": "Veselība un ķermenis",
+      "nb": "resept",
+      "lv": "recepte (zālēm)",
+      "example_nb": "Legen sendte resepten rett til apoteket.",
+      "example_lv": "Ārsts nosūtīja recepti tieši uz aptieku."
+    },
+    {
+      "id": "nb_0107",
+      "category": "Veselība un ķermenis",
+      "nb": "sykehus",
+      "lv": "slimnīca",
+      "example_nb": "Bussen stopper rett utenfor sykehuset.",
+      "example_lv": "Autobuss apstājas tieši pie slimnīcas."
+    },
+    {
+      "id": "nb_0108",
+      "category": "Veselība un ķermenis",
+      "nb": "briller",
+      "lv": "brilles",
+      "example_nb": "Har du sett brillene mine?",
+      "example_lv": "Vai esi redzējis manas brilles?"
+    },
+    {
+      "id": "nb_0109",
+      "category": "Nauda un veikals",
+      "nb": "penger",
+      "lv": "nauda",
+      "example_nb": "Jeg har ikke penger på meg, bare kort.",
+      "example_lv": "Man nav līdzi naudas, tikai karte."
+    },
+    {
+      "id": "nb_0110",
+      "category": "Nauda un veikals",
+      "nb": "pris",
+      "lv": "cena",
+      "example_nb": "Det var en veldig god pris.",
+      "example_lv": "Tā bija ļoti laba cena."
+    },
+    {
+      "id": "nb_0111",
+      "category": "Nauda un veikals",
+      "nb": "billig",
+      "lv": "lēts / lēti",
+      "example_nb": "Eplene er på tilbud og veldig billige.",
+      "example_lv": "Āboliem ir atlaide, un tie ir ļoti lēti."
+    },
+    {
+      "id": "nb_0112",
+      "category": "Nauda un veikals",
+      "nb": "dyr",
+      "lv": "dārgs / dzīvnieks",
+      "example_nb": "Mat i Norge kan være ganske dyr.",
+      "example_lv": "Pārtika Norvēģijā var būt diezgan dārga."
+    },
+    {
+      "id": "nb_0113",
+      "category": "Nauda un veikals",
+      "nb": "tilbud",
+      "lv": "akcija / piedāvājums",
+      "example_nb": "Kaffe er på tilbud denne uken.",
+      "example_lv": "Šonedēļ kafijai ir akcija."
+    },
+    {
+      "id": "nb_0114",
+      "category": "Nauda un veikals",
+      "nb": "pose",
+      "lv": "maisiņš",
+      "example_nb": "Jeg har med min egen pose.",
+      "example_lv": "Man ir līdzi savs maisiņš."
+    },
+    {
+      "id": "nb_0115",
+      "category": "Nauda un veikals",
+      "nb": "kasse",
+      "lv": "kase / kaste",
+      "example_nb": "Det er kort kø ved kassen nå.",
+      "example_lv": "Pie kases tagad ir īsa rinda."
+    },
+    {
+      "id": "nb_0116",
+      "category": "Laiks un nedēļa",
+      "nb": "uke",
+      "lv": "nedēļa",
+      "example_nb": "Jeg har bodd her i tre uker.",
+      "example_lv": "Es šeit dzīvoju jau trīs nedēļas."
+    },
+    {
+      "id": "nb_0117",
+      "category": "Laiks un nedēļa",
+      "nb": "måned",
+      "lv": "mēnesis",
+      "example_nb": "Neste måned blir dagene lysere.",
+      "example_lv": "Nākamajā mēnesī dienas kļūs gaišākas."
+    },
+    {
+      "id": "nb_0118",
+      "category": "Laiks un nedēļa",
+      "nb": "år",
+      "lv": "gads",
+      "example_nb": "Tiden går fort fra år til år.",
+      "example_lv": "Laiks no gada uz gadu skrien ātri."
+    },
+    {
+      "id": "nb_0119",
+      "category": "Laiks un nedēļa",
+      "nb": "morgen",
+      "lv": "rīts",
+      "example_nb": "Jeg liker rolige morgener med kaffe.",
+      "example_lv": "Man patīk mierīgi rīti ar kafiju."
+    },
+    {
+      "id": "nb_0120",
+      "category": "Laiks un nedēļa",
+      "nb": "kveld",
+      "lv": "vakars",
+      "example_nb": "God kveld! Hvordan har dagen vært?",
+      "example_lv": "Labvakar! Kāda bijusi diena?"
+    },
+    {
+      "id": "nb_0121",
+      "category": "Laiks un nedēļa",
+      "nb": "natt",
+      "lv": "nakts",
+      "example_nb": "God natt og sov godt.",
+      "example_lv": "Ar labu nakti un saldu miegu."
+    },
+    {
+      "id": "nb_0122",
+      "category": "Laiks un nedēļa",
+      "nb": "helg",
+      "lv": "nedēļas nogale / brīvdienas",
+      "example_nb": "God helg! Kos deg masse.",
+      "example_lv": "Jaukas brīvdienas! Labi atpūties."
+    },
+    {
+      "id": "nb_0123",
+      "category": "Laiks un nedēļa",
+      "nb": "snart",
+      "lv": "drīz",
+      "example_nb": "Bussen kommer om fem minutter, vi er der snart.",
+      "example_lv": "Autobuss būs pēc piecām minūtēm, drīz būsim klāt."
+    },
+    {
+      "id": "nb_0124",
+      "category": "Laiks un nedēļa",
+      "nb": "alltid",
+      "lv": "vienmēr",
+      "example_nb": "Du er alltid velkommen hos oss.",
+      "example_lv": "Tu pie mums vienmēr esi gaidīta."
+    },
+    {
+      "id": "nb_0125",
+      "category": "Ikdienas darbības",
+      "nb": "spise",
+      "lv": "ēst",
+      "example_nb": "Skal vi spise noe godt sammen?",
+      "example_lv": "Vai paēdīsim kaut ko gardu kopā?"
+    },
+    {
+      "id": "nb_0126",
+      "category": "Ikdienas darbības",
+      "nb": "drikke",
+      "lv": "dzert",
+      "example_nb": "Husk å drikke nok vann hver dag.",
+      "example_lv": "Atceries katru dienu dzert pietiekami daudz ūdens."
+    },
+    {
+      "id": "nb_0127",
+      "category": "Ikdienas darbības",
+      "nb": "sove",
+      "lv": "gulēt",
+      "example_nb": "Jeg sov veldig godt i natt.",
+      "example_lv": "Šonakt es ļoti labi gulēju."
+    },
+    {
+      "id": "nb_0128",
+      "category": "Ikdienas darbības",
+      "nb": "gå",
+      "lv": "iet",
+      "example_nb": "Jeg liker å gå en rolig tur hver dag.",
+      "example_lv": "Man patīk katru dienu iziet mierīgā pastaigā."
+    },
+    {
+      "id": "nb_0129",
+      "category": "Ikdienas darbības",
+      "nb": "komme",
+      "lv": "nākt / ierasties",
+      "example_nb": "Kan du komme innom i morgen?",
+      "example_lv": "Vai vari rīt ieskriet ciemos?"
+    },
+    {
+      "id": "nb_0130",
+      "category": "Ikdienas darbības",
+      "nb": "se",
+      "lv": "redzēt / skatīties",
+      "example_nb": "Det er så godt å se deg igjen!",
+      "example_lv": "Cik jauki tevi atkal redzēt!"
+    },
+    {
+      "id": "nb_0131",
+      "category": "Ikdienas darbības",
+      "nb": "høre",
+      "lv": "dzirdēt / klausīties",
+      "example_nb": "Jeg hører godt når du snakker rolig.",
+      "example_lv": "Es labi dzirdu, kad tu runā mierīgi."
+    },
+    {
+      "id": "nb_0132",
+      "category": "Ikdienas darbības",
+      "nb": "snakke",
+      "lv": "runāt",
+      "example_nb": "Jeg øver på å snakke litt norsk hver dag.",
+      "example_lv": "Es katru dienu mazliet trenējos runāt norvēģiski."
+    },
+    {
+      "id": "nb_0133",
+      "category": "Ikdienas darbības",
+      "nb": "lese",
+      "lv": "lasīt",
+      "example_nb": "Om kvelden liker jeg å lese en bok.",
+      "example_lv": "Vakaros man patīk lasīt grāmatu."
+    },
+    {
+      "id": "nb_0134",
+      "category": "Ikdienas darbības",
+      "nb": "skrive",
+      "lv": "rakstīt",
+      "example_nb": "Kan du skrive ned adressen for meg?",
+      "example_lv": "Vai vari man pierakstīt adresi?"
+    },
+    {
+      "id": "nb_0135",
+      "category": "Ikdienas darbības",
+      "nb": "kjøpe",
+      "lv": "pirkt",
+      "example_nb": "Jeg skal kjøpe blomster til bordet.",
+      "example_lv": "Es nopirkšu puķes galdam."
+    },
+    {
+      "id": "nb_0136",
+      "category": "Ikdienas darbības",
+      "nb": "betale",
+      "lv": "maksāt",
+      "example_nb": "Hvor kan jeg betale?",
+      "example_lv": "Kur es varu samaksāt?"
+    },
+    {
+      "id": "nb_0137",
+      "category": "Ikdienas darbības",
+      "nb": "vente",
+      "lv": "gaidīt",
+      "example_nb": "Vi kan vente her på benken.",
+      "example_lv": "Mēs varam pagaidīt šeit uz soliņa."
+    },
+    {
+      "id": "nb_0138",
+      "category": "Ikdienas darbības",
+      "nb": "hvile",
+      "lv": "atpūsties",
+      "example_nb": "Nå setter jeg meg ned for å hvile litt.",
+      "example_lv": "Tagad es apsēdīšos mazliet atpūsties."
+    },
+    {
+      "id": "nb_0139",
+      "category": "Ikdienas darbības",
+      "nb": "finne",
+      "lv": "atrast",
+      "example_nb": "Jeg finner ikke nøklene mine.",
+      "example_lv": "Es nevaru atrast savas atslēgas."
+    },
+    {
+      "id": "nb_0140",
+      "category": "Ikdienas darbības",
+      "nb": "huske",
+      "lv": "atcerēties",
+      "example_nb": "Jeg husker dette ordet nå!",
+      "example_lv": "Tagad es atceros šo vārdu!"
+    },
+    {
+      "id": "nb_0141",
+      "category": "Ikdienas darbības",
+      "nb": "glemme",
+      "lv": "aizmirst",
+      "example_nb": "Det er helt greit å glemme et ord iblant.",
+      "example_lv": "Tas nekas, ja reizēm kādu vārdu aizmirst."
+    },
+    {
+      "id": "nb_0142",
+      "category": "Ikdienas darbības",
+      "nb": "like",
+      "lv": "patikt / garšot",
+      "example_nb": "Jeg liker å bo her i Norge.",
+      "example_lv": "Man patīk dzīvot šeit, Norvēģijā."
+    },
+    {
+      "id": "nb_0143",
+      "category": "Īpašības un sajūtas",
+      "nb": "stor",
+      "lv": "liels / liela",
+      "example_nb": "Det er en stor og fin park i nærheten.",
+      "example_lv": "Netālu ir liels un skaists parks."
+    },
+    {
+      "id": "nb_0144",
+      "category": "Īpašības un sajūtas",
+      "nb": "liten",
+      "lv": "mazs / maza",
+      "example_nb": "Vi tok en liten pause med te.",
+      "example_lv": "Mēs ieturējām nelielu tējas pauzi."
+    },
+    {
+      "id": "nb_0145",
+      "category": "Īpašības un sajūtas",
+      "nb": "tung",
+      "lv": "smags / smaga",
+      "example_nb": "Denne posen er litt for tung å bære.",
+      "example_lv": "Šis maisiņš ir mazliet par smagu, lai to nestu."
+    },
+    {
+      "id": "nb_0146",
+      "category": "Īpašības un sajūtas",
+      "nb": "lett",
+      "lv": "viegls / viegli",
+      "example_nb": "Når man øver litt, blir det lettere.",
+      "example_lv": "Kad mazliet patrenējas, kļūst vieglāk."
+    },
+    {
+      "id": "nb_0147",
+      "category": "Īpašības un sajūtas",
+      "nb": "rolig",
+      "lv": "mierīgs / mierīgi",
+      "example_nb": "Dette er et veldig rolig nabolag.",
+      "example_lv": "Šī ir ļoti mierīga apkaime."
+    },
+    {
+      "id": "nb_0148",
+      "category": "Īpašības un sajūtas",
+      "nb": "snill",
+      "lv": "laipns / labsirdīgs",
+      "example_nb": "Så snill du er som hjelper meg!",
+      "example_lv": "Cik laipna tu esi, ka man palīdzi!"
+    },
+    {
+      "id": "nb_0149",
+      "category": "Īpašības un sajūtas",
+      "nb": "glad",
+      "lv": "priecīgs / priecīga",
+      "example_nb": "Jeg blir så glad når du ringer.",
+      "example_lv": "Es tik ļoti priecājos, kad tu piezvani."
+    },
+    {
+      "id": "nb_0150",
+      "category": "Īpašības un sajūtas",
+      "nb": "trygg",
+      "lv": "drošs / drošībā",
+      "example_nb": "Her føler jeg meg helt trygg.",
+      "example_lv": "Šeit es jūtos pilnīgi droši."
+    },
+    {
+      "id": "nb_0151",
+      "category": "Ikdienas darbības",
+      "nb": "være",
+      "lv": "būt",
+      "example_nb": "Det er fint å være her.",
+      "example_lv": "Ir jauki šeit būt."
+    },
+    {
+      "id": "nb_0152",
+      "category": "Ikdienas darbības",
+      "nb": "ha",
+      "lv": "būt (man ir)",
+      "example_nb": "Jeg har en koselig leilighet.",
+      "example_lv": "Man ir mājīgs dzīvoklis."
+    },
+    {
+      "id": "nb_0153",
+      "category": "Ikdienas darbības",
+      "nb": "gjøre",
+      "lv": "darīt",
+      "example_nb": "Hva skal du gjøre i helgen?",
+      "example_lv": "Ko tu darīsi brīvdienās?"
+    },
+    {
+      "id": "nb_0154",
+      "category": "Ikdienas darbības",
+      "nb": "si",
+      "lv": "teikt / sacīt",
+      "example_nb": "Kan du si det én gang til?",
+      "example_lv": "Vai vari to pateikt vēl vienu reizi?"
+    },
+    {
+      "id": "nb_0155",
+      "category": "Ikdienas darbības",
+      "nb": "ta",
+      "lv": "braukt (ar transportu) / ņemt",
+      "example_nb": "Jeg tar bussen til sentrum.",
+      "example_lv": "Es braucu ar autobusu uz centru."
+    },
+    {
+      "id": "nb_0156",
+      "category": "Ikdienas darbības",
+      "nb": "få",
+      "lv": "dabūt / saņemt",
+      "example_nb": "Kan jeg få litt mer vann?",
+      "example_lv": "Vai es varu dabūt vēl mazliet ūdens?"
+    },
+    {
+      "id": "nb_0157",
+      "category": "Ikdienas darbības",
+      "nb": "gi",
+      "lv": "dot",
+      "example_nb": "Kan du gi meg koppen?",
+      "example_lv": "Vai vari man iedot tasi?"
+    },
+    {
+      "id": "nb_0158",
+      "category": "Ikdienas darbības",
+      "nb": "vite",
+      "lv": "zināt",
+      "example_nb": "Jeg vet hvor apoteket ligger.",
+      "example_lv": "Es zinu, kur atrodas aptieka."
+    },
+    {
+      "id": "nb_0159",
+      "category": "Ikdienas darbības",
+      "nb": "tro",
+      "lv": "domāt / ticēt",
+      "example_nb": "Jeg tror det blir sol i morgen.",
+      "example_lv": "Es domāju, ka rīt spīdēs saule."
+    },
+    {
+      "id": "nb_0160",
+      "category": "Ikdienas darbības",
+      "nb": "tenke",
+      "lv": "domāt / apdomāt",
+      "example_nb": "Jeg må tenke litt på det.",
+      "example_lv": "Man par to mazliet jāpadomā."
+    },
+    {
+      "id": "nb_0161",
+      "category": "Ikdienas darbības",
+      "nb": "bo",
+      "lv": "dzīvot",
+      "example_nb": "Hvor lenge har du bodd i Norge?",
+      "example_lv": "Cik ilgi tu dzīvo Norvēģijā?"
+    },
+    {
+      "id": "nb_0162",
+      "category": "Ikdienas darbības",
+      "nb": "jobbe",
+      "lv": "strādāt",
+      "example_nb": "Han jobber på sykehuset.",
+      "example_lv": "Viņš strādā slimnīcā."
+    },
+    {
+      "id": "nb_0163",
+      "category": "Ikdienas darbības",
+      "nb": "kjøre",
+      "lv": "braukt / vadīt auto",
+      "example_nb": "Vi kjører til hytta på fredag.",
+      "example_lv": "Piektdien mēs braucam uz vasarnīcu."
+    },
+    {
+      "id": "nb_0164",
+      "category": "Ikdienas darbības",
+      "nb": "lage",
+      "lv": "gatavot / taisīt",
+      "example_nb": "Jeg skal lage varm suppe i kveld.",
+      "example_lv": "Šovakar es pagatavošu siltu zupu."
+    },
+    {
+      "id": "nb_0165",
+      "category": "Ikdienas darbības",
+      "nb": "åpne",
+      "lv": "atvērt",
+      "example_nb": "Kan du åpne vinduet litt?",
+      "example_lv": "Vai vari mazliet atvērt logu?"
+    },
+    {
+      "id": "nb_0166",
+      "category": "Ikdienas darbības",
+      "nb": "lukke",
+      "lv": "aizvērt",
+      "example_nb": "Husk å lukke døren etter deg.",
+      "example_lv": "Atceries aizvērt durvis aiz sevis."
+    },
+    {
+      "id": "nb_0167",
+      "category": "Ikdienas darbības",
+      "nb": "hjelpe",
+      "lv": "palīdzēt",
+      "example_nb": "Kan jeg hjelpe deg med posen?",
+      "example_lv": "Vai es varu tev palīdzēt ar maisiņu?"
+    },
+    {
+      "id": "nb_0168",
+      "category": "Ikdienas darbības",
+      "nb": "trenge",
+      "lv": "vajadzēt",
+      "example_nb": "Jeg trenger nye vintersko.",
+      "example_lv": "Man vajag jaunus ziemas apavus."
+    },
+    {
+      "id": "nb_0169",
+      "category": "Ikdienas darbības",
+      "nb": "prøve",
+      "lv": "mēģināt / pielaikot",
+      "example_nb": "Jeg vil prøve å snakke norsk.",
+      "example_lv": "Es gribu mēģināt runāt norvēģiski."
+    },
+    {
+      "id": "nb_0170",
+      "category": "Ikdienas darbības",
+      "nb": "begynne",
+      "lv": "sākties / sākt",
+      "example_nb": "Kurset begynner klokka ti.",
+      "example_lv": "Kurss sākas pulksten desmitos."
+    },
+    {
+      "id": "nb_0171",
+      "category": "Ikdienas darbības",
+      "nb": "slutte",
+      "lv": "beigties / beigt",
+      "example_nb": "Regnet har endelig sluttet.",
+      "example_lv": "Lietus beidzot ir beidzies."
+    },
+    {
+      "id": "nb_0172",
+      "category": "Ikdienas darbības",
+      "nb": "bruke",
+      "lv": "lietot / izmantot",
+      "example_nb": "Jeg bruker briller når jeg leser.",
+      "example_lv": "Lasot es lietoju brilles."
+    },
+    {
+      "id": "nb_0173",
+      "category": "Ikdienas darbības",
+      "nb": "stå",
+      "lv": "stāvēt",
+      "example_nb": "Bussen står klar på holdeplassen.",
+      "example_lv": "Autobuss stāv gatavs pieturā."
+    },
+    {
+      "id": "nb_0174",
+      "category": "Ikdienas darbības",
+      "nb": "sitte",
+      "lv": "sēdēt",
+      "example_nb": "Vi kan sitte her i solen.",
+      "example_lv": "Mēs varam pasēdēt šeit saulītē."
+    },
+    {
+      "id": "nb_0175",
+      "category": "Ikdienas darbības",
+      "nb": "ligge",
+      "lv": "atrasties / gulēt",
+      "example_nb": "Nøklene ligger på kjøkkenbordet.",
+      "example_lv": "Atslēgas ir uz virtuves galda."
+    },
+    {
+      "id": "nb_0176",
+      "category": "Skaitļi un daudzums",
+      "nb": "en",
+      "lv": "viens / viena",
+      "example_nb": "Jeg vil gjerne ha en kopp te.",
+      "example_lv": "Es labprāt paņemtu vienu tasi tējas."
+    },
+    {
+      "id": "nb_0177",
+      "category": "Skaitļi un daudzums",
+      "nb": "to",
+      "lv": "divi",
+      "example_nb": "Vi er to personer til middag.",
+      "example_lv": "Vakariņās mēs būsim divi."
+    },
+    {
+      "id": "nb_0178",
+      "category": "Skaitļi un daudzums",
+      "nb": "tre",
+      "lv": "trīs / koks",
+      "example_nb": "Det tar tre minutter å gå dit.",
+      "example_lv": "Līdz turienei jāiet trīs minūtes."
+    },
+    {
+      "id": "nb_0179",
+      "category": "Skaitļi un daudzums",
+      "nb": "fire",
+      "lv": "četri",
+      "example_nb": "Familien har fire stoler rundt bordet.",
+      "example_lv": "Ģimenei ap galdu ir četri krēsli."
+    },
+    {
+      "id": "nb_0180",
+      "category": "Skaitļi un daudzums",
+      "nb": "fem",
+      "lv": "pieci",
+      "example_nb": "Butikken stenger om fem minutter.",
+      "example_lv": "Veikals aizveras pēc piecām minūtēm."
+    },
+    {
+      "id": "nb_0181",
+      "category": "Skaitļi un daudzums",
+      "nb": "seks",
+      "lv": "seši",
+      "example_nb": "Jeg står opp klokka seks.",
+      "example_lv": "Es ceļos pulksten sešos."
+    },
+    {
+      "id": "nb_0182",
+      "category": "Skaitļi un daudzums",
+      "nb": "sju",
+      "lv": "septiņi",
+      "example_nb": "En uke har sju dager.",
+      "example_lv": "Nedēļā ir septiņas dienas."
+    },
+    {
+      "id": "nb_0183",
+      "category": "Skaitļi un daudzums",
+      "nb": "åtte",
+      "lv": "astoņi",
+      "example_nb": "Legen åpner klokka åtte.",
+      "example_lv": "Ārsta prakse atveras pulksten astoņos."
+    },
+    {
+      "id": "nb_0184",
+      "category": "Skaitļi un daudzums",
+      "nb": "ni",
+      "lv": "deviņi",
+      "example_nb": "Bussen går klokka ni.",
+      "example_lv": "Autobuss atiet pulksten deviņos."
+    },
+    {
+      "id": "nb_0185",
+      "category": "Skaitļi un daudzums",
+      "nb": "ti",
+      "lv": "desmit",
+      "example_nb": "Jeg har lært ti nye ord i dag.",
+      "example_lv": "Šodien es iemācījos desmit jaunus vārdus."
+    },
+    {
+      "id": "nb_0186",
+      "category": "Skaitļi un daudzums",
+      "nb": "hundre",
+      "lv": "simts",
+      "example_nb": "Det koster hundre kroner.",
+      "example_lv": "Tas maksā simts kronu."
+    },
+    {
+      "id": "nb_0187",
+      "category": "Skaitļi un daudzums",
+      "nb": "mye",
+      "lv": "daudz (neskaitāms)",
+      "example_nb": "Det er mye snø på veien i dag.",
+      "example_lv": "Šodien uz ceļa ir daudz sniega."
+    },
+    {
+      "id": "nb_0188",
+      "category": "Skaitļi un daudzums",
+      "nb": "lite",
+      "lv": "maz",
+      "example_nb": "Jeg drikker ganske lite kaffe.",
+      "example_lv": "Es dzeru diezgan maz kafijas."
+    },
+    {
+      "id": "nb_0189",
+      "category": "Skaitļi un daudzums",
+      "nb": "mange",
+      "lv": "daudz (skaitāms)",
+      "example_nb": "Det bor mange hyggelige folk her.",
+      "example_lv": "Šeit dzīvo daudz jauku cilvēku."
+    },
+    {
+      "id": "nb_0190",
+      "category": "Skaitļi un daudzums",
+      "nb": "noen",
+      "lv": "kāds / daži",
+      "example_nb": "Har du noen spørsmål?",
+      "example_lv": "Vai tev ir kādi jautājumi?"
+    },
+    {
+      "id": "nb_0191",
+      "category": "Skaitļi un daudzums",
+      "nb": "alle",
+      "lv": "visi / visas",
+      "example_nb": "Alle i familien kommer på søndag.",
+      "example_lv": "Svētdien atbrauks visi no ģimenes."
+    },
+    {
+      "id": "nb_0192",
+      "category": "Skaitļi un daudzums",
+      "nb": "halv",
+      "lv": "puse / pus-",
+      "example_nb": "Vi sees om en halv time.",
+      "example_lv": "Tiksimies pēc pusstundas."
+    },
+    {
+      "id": "nb_0193",
+      "category": "Skaitļi un daudzums",
+      "nb": "hel",
+      "lv": "vesels / viss",
+      "example_nb": "Vi gikk tur i en hel time.",
+      "example_lv": "Mēs staigājām veselu stundu."
+    },
+    {
+      "id": "nb_0194",
+      "category": "Skaitļi un daudzums",
+      "nb": "mer",
+      "lv": "vairāk",
+      "example_nb": "Vil du ha litt mer suppe?",
+      "example_lv": "Vai vēlies vēl mazliet zupas?"
+    },
+    {
+      "id": "nb_0195",
+      "category": "Skaitļi un daudzums",
+      "nb": "mindre",
+      "lv": "mazāk / mazāks",
+      "example_nb": "I dag blåser det mindre enn i går.",
+      "example_lv": "Šodien vējš pūš mazāk nekā vakar."
+    },
+    {
+      "id": "nb_0196",
+      "category": "Laiks un nedēļa",
+      "nb": "mandag",
+      "lv": "pirmdiena",
+      "example_nb": "På mandag har jeg time hos legen.",
+      "example_lv": "Pirmdien man ir pieraksts pie ārsta."
+    },
+    {
+      "id": "nb_0197",
+      "category": "Laiks un nedēļa",
+      "nb": "tirsdag",
+      "lv": "otrdiena",
+      "example_nb": "Vi handler ofte mat på tirsdag.",
+      "example_lv": "Mēs bieži iepērkam pārtiku otrdienās."
+    },
+    {
+      "id": "nb_0198",
+      "category": "Laiks un nedēļa",
+      "nb": "onsdag",
+      "lv": "trešdiena",
+      "example_nb": "På onsdag skal vi drikke kaffe sammen.",
+      "example_lv": "Trešdien mēs kopā dzersim kafiju."
+    },
+    {
+      "id": "nb_0199",
+      "category": "Laiks un nedēļa",
+      "nb": "torsdag",
+      "lv": "ceturtdiena",
+      "example_nb": "Biblioteket er åpent sent på torsdag.",
+      "example_lv": "Ceturtdien bibliotēka ir atvērta līdz vēlam vakaram."
+    },
+    {
+      "id": "nb_0200",
+      "category": "Laiks un nedēļa",
+      "nb": "fredag",
+      "lv": "piektdiena",
+      "example_nb": "Endelig er det fredag og helg!",
+      "example_lv": "Beidzot ir piektdiena un brīvdienas!"
+    },
+    {
+      "id": "nb_0201",
+      "category": "Laiks un nedēļa",
+      "nb": "lørdag",
+      "lv": "sestdiena",
+      "example_nb": "På lørdag går vi på torget.",
+      "example_lv": "Sestdien mēs ejam uz tirgu."
+    },
+    {
+      "id": "nb_0202",
+      "category": "Laiks un nedēļa",
+      "nb": "søndag",
+      "lv": "svētdiena",
+      "example_nb": "Søndag er en rolig dag hjemme.",
+      "example_lv": "Svētdiena ir mierīga diena mājās."
+    },
+    {
+      "id": "nb_0203",
+      "category": "Laiks un nedēļa",
+      "nb": "dag",
+      "lv": "diena",
+      "example_nb": "Ha en riktig fin dag!",
+      "example_lv": "Lai tev ļoti jauka diena!"
+    },
+    {
+      "id": "nb_0204",
+      "category": "Laiks un nedēļa",
+      "nb": "time",
+      "lv": "pieraksts / stunda",
+      "example_nb": "Jeg har bestilt time hos tannlegen.",
+      "example_lv": "Man ir pieraksts pie zobārsta."
+    },
+    {
+      "id": "nb_0205",
+      "category": "Laiks un nedēļa",
+      "nb": "minutt",
+      "lv": "minūte",
+      "example_nb": "Vent et lite minutt, jeg kommer nå.",
+      "example_lv": "Pagaidi minūtīti, es jau nāku."
+    },
+    {
+      "id": "nb_0206",
+      "category": "Laikapstākļi un daba",
+      "nb": "vår",
+      "lv": "pavasaris / mūsu",
+      "example_nb": "Om våren kommer de første blomstene.",
+      "example_lv": "Pavasarī parādās pirmie ziedi."
+    },
+    {
+      "id": "nb_0207",
+      "category": "Laikapstākļi un daba",
+      "nb": "sommer",
+      "lv": "vasara",
+      "example_nb": "Om sommeren er dagene lange og lyse.",
+      "example_lv": "Vasarā dienas ir garas un gaišas."
+    },
+    {
+      "id": "nb_0208",
+      "category": "Laikapstākļi un daba",
+      "nb": "høst",
+      "lv": "rudens",
+      "example_nb": "Om høsten blir trærne gule og røde.",
+      "example_lv": "Rudenī koki kļūst dzelteni un sarkani."
+    },
+    {
+      "id": "nb_0209",
+      "category": "Laikapstākļi un daba",
+      "nb": "vinter",
+      "lv": "ziema",
+      "example_nb": "Vinteren i Norge kan være kald.",
+      "example_lv": "Ziema Norvēģijā var būt auksta."
+    },
+    {
+      "id": "nb_0210",
+      "category": "Laiks un nedēļa",
+      "nb": "tidlig",
+      "lv": "agri / agrs",
+      "example_nb": "Jeg liker å våkne tidlig.",
+      "example_lv": "Man patīk mosties agri."
+    },
+    {
+      "id": "nb_0211",
+      "category": "Laiks un nedēļa",
+      "nb": "sent",
+      "lv": "vēlu",
+      "example_nb": "Det ble ganske sent i går kveld.",
+      "example_lv": "Vakar vakarā kļuva diezgan vēlu."
+    },
+    {
+      "id": "nb_0212",
+      "category": "Laiks un nedēļa",
+      "nb": "ofte",
+      "lv": "bieži",
+      "example_nb": "Vi går ofte tur langs fjorden.",
+      "example_lv": "Mēs bieži ejam pastaigā gar fjordu."
+    },
+    {
+      "id": "nb_0213",
+      "category": "Laiks un nedēļa",
+      "nb": "aldri",
+      "lv": "nekad",
+      "example_nb": "Det er aldri for sent å lære noe nytt.",
+      "example_lv": "Nekad nav par vēlu iemācīties ko jaunu."
+    },
+    {
+      "id": "nb_0214",
+      "category": "Svarīgi vārdi",
+      "nb": "hva",
+      "lv": "kas, ko / kā",
+      "example_nb": "Hva heter dette på norsk?",
+      "example_lv": "Kā to sauc norvēģiski?"
+    },
+    {
+      "id": "nb_0215",
+      "category": "Svarīgi vārdi",
+      "nb": "hvor",
+      "lv": "kur",
+      "example_nb": "Hvor ligger nærmeste butikk?",
+      "example_lv": "Kur atrodas tuvākais veikals?"
+    },
+    {
+      "id": "nb_0216",
+      "category": "Svarīgi vārdi",
+      "nb": "når",
+      "lv": "kad",
+      "example_nb": "Når kommer bussen?",
+      "example_lv": "Kad būs autobuss?"
+    },
+    {
+      "id": "nb_0217",
+      "category": "Svarīgi vārdi",
+      "nb": "hvem",
+      "lv": "kas (par cilvēku)",
+      "example_nb": "Hvem ringte på døren?",
+      "example_lv": "Kas zvanīja pie durvīm?"
+    },
+    {
+      "id": "nb_0218",
+      "category": "Svarīgi vārdi",
+      "nb": "hvorfor",
+      "lv": "kāpēc",
+      "example_nb": "Hvorfor er butikken stengt i dag?",
+      "example_lv": "Kāpēc veikals šodien ir slēgts?"
+    },
+    {
+      "id": "nb_0219",
+      "category": "Svarīgi vārdi",
+      "nb": "hvordan",
+      "lv": "kā",
+      "example_nb": "Hvordan kommer jeg til stasjonen?",
+      "example_lv": "Kā es varu nokļūt līdz stacijai?"
+    },
+    {
+      "id": "nb_0220",
+      "category": "Svarīgi vārdi",
+      "nb": "her",
+      "lv": "šeit",
+      "example_nb": "Jeg bor rett her i nærheten.",
+      "example_lv": "Es dzīvoju tepat netālu."
+    },
+    {
+      "id": "nb_0221",
+      "category": "Svarīgi vārdi",
+      "nb": "der",
+      "lv": "tur",
+      "example_nb": "Se, der borte er apoteket!",
+      "example_lv": "Skaties, tur tālāk ir aptieka!"
+    },
+    {
+      "id": "nb_0222",
+      "category": "Svarīgi vārdi",
+      "nb": "inne",
+      "lv": "iekšā",
+      "example_nb": "Det er godt og varmt inne.",
+      "example_lv": "Iekšā ir patīkami silti."
+    },
+    {
+      "id": "nb_0223",
+      "category": "Svarīgi vārdi",
+      "nb": "ute",
+      "lv": "ārā",
+      "example_nb": "Luften er frisk ute i dag.",
+      "example_lv": "Šodien ārā ir svaigs gaiss."
+    },
+    {
+      "id": "nb_0224",
+      "category": "Svarīgi vārdi",
+      "nb": "opp",
+      "lv": "augšup / uz augšu",
+      "example_nb": "Vi går opp trappen til andre etasje.",
+      "example_lv": "Mēs ejam augšup pa kāpnēm uz otro stāvu."
+    },
+    {
+      "id": "nb_0225",
+      "category": "Svarīgi vārdi",
+      "nb": "ned",
+      "lv": "lejup / uz leju",
+      "example_nb": "Sett deg ned og hvil litt.",
+      "example_lv": "Apsēdies un mazliet atpūties."
+    },
+    {
+      "id": "nb_0226",
+      "category": "Svarīgi vārdi",
+      "nb": "sammen",
+      "lv": "kopā",
+      "example_nb": "Det er hyggelig å spise sammen.",
+      "example_lv": "Ir jauki ēst kopā."
+    },
+    {
+      "id": "nb_0227",
+      "category": "Svarīgi vārdi",
+      "nb": "alene",
+      "lv": "viens pats / viena pati",
+      "example_nb": "Jeg liker å gå tur alene iblant.",
+      "example_lv": "Reizēm man patīk pastaigāties vienai."
+    },
+    {
+      "id": "nb_0228",
+      "category": "Svarīgi vārdi",
+      "nb": "også",
+      "lv": "arī",
+      "example_nb": "Jeg vil gjerne ha ost også.",
+      "example_lv": "Es labprāt paņemtu arī sieru."
+    },
+    {
+      "id": "nb_0229",
+      "category": "Svarīgi vārdi",
+      "nb": "men",
+      "lv": "bet",
+      "example_nb": "Det er kaldt, men solen skinner.",
+      "example_lv": "Ir auksti, bet spīd saule."
+    },
+    {
+      "id": "nb_0230",
+      "category": "Svarīgi vārdi",
+      "nb": "eller",
+      "lv": "vai",
+      "example_nb": "Vil du ha kaffe eller te?",
+      "example_lv": "Vai vēlies kafiju vai tēju?"
+    },
+    {
+      "id": "nb_0231",
+      "category": "Svarīgi vārdi",
+      "nb": "fordi",
+      "lv": "tāpēc ka / jo",
+      "example_nb": "Jeg tar paraply fordi det regner.",
+      "example_lv": "Es ņemu lietussargu, jo līst lietus."
+    },
+    {
+      "id": "nb_0232",
+      "category": "Svarīgi vārdi",
+      "nb": "hvis",
+      "lv": "ja",
+      "example_nb": "Ring meg hvis du trenger hjelp.",
+      "example_lv": "Piezvani man, ja tev vajag palīdzību."
+    },
+    {
+      "id": "nb_0233",
+      "category": "Svarīgi vārdi",
+      "nb": "kanskje",
+      "lv": "varbūt",
+      "example_nb": "Kanskje vi kan møtes i morgen.",
+      "example_lv": "Varbūt mēs varam satikties rīt."
+    },
+    {
+      "id": "nb_0234",
+      "category": "Svarīgi vārdi",
+      "nb": "veldig",
+      "lv": "ļoti",
+      "example_nb": "Tusen takk, du er veldig snill.",
+      "example_lv": "Liels paldies, tu esi ļoti laipna."
+    },
+    {
+      "id": "nb_0235",
+      "category": "Svarīgi vārdi",
+      "nb": "ganske",
+      "lv": "diezgan",
+      "example_nb": "Veien dit er ganske kort.",
+      "example_lv": "Ceļš līdz turienei ir diezgan īss."
+    },
+    {
+      "id": "nb_0236",
+      "category": "Pilsēta un ceļš",
+      "nb": "by",
+      "lv": "pilsēta",
+      "example_nb": "Dette er en rolig og fin by.",
+      "example_lv": "Šī ir mierīga un jauka pilsēta."
+    },
+    {
+      "id": "nb_0237",
+      "category": "Pilsēta un ceļš",
+      "nb": "gate",
+      "lv": "iela",
+      "example_nb": "Vi bor i en stille gate.",
+      "example_lv": "Mēs dzīvojam klusā ielā."
+    },
+    {
+      "id": "nb_0238",
+      "category": "Pilsēta un ceļš",
+      "nb": "vei",
+      "lv": "ceļš",
+      "example_nb": "Vis meg veien til parken, vær så snill.",
+      "example_lv": "Parādi man ceļu uz parku, lūdzu."
+    },
+    {
+      "id": "nb_0239",
+      "category": "Pilsēta un ceļš",
+      "nb": "stasjon",
+      "lv": "stacija",
+      "example_nb": "Toget går fra stasjonen klokka to.",
+      "example_lv": "Vilciens atiet no stacijas pulksten divos."
+    },
+    {
+      "id": "nb_0240",
+      "category": "Pilsēta un ceļš",
+      "nb": "tog",
+      "lv": "vilciens",
+      "example_nb": "Jeg liker å reise med tog.",
+      "example_lv": "Man patīk ceļot ar vilcienu."
+    },
+    {
+      "id": "nb_0241",
+      "category": "Pilsēta un ceļš",
+      "nb": "bil",
+      "lv": "automašīna / mašīna",
+      "example_nb": "Vi parkerte bilen bak huset.",
+      "example_lv": "Mēs novietojām mašīnu aiz mājas."
+    },
+    {
+      "id": "nb_0242",
+      "category": "Pilsēta un ceļš",
+      "nb": "billett",
+      "lv": "biļete",
+      "example_nb": "Hvor kan jeg kjøpe billett til bussen?",
+      "example_lv": "Kur es varu nopirkt autobusa biļeti?"
+    },
+    {
+      "id": "nb_0243",
+      "category": "Pilsēta un ceļš",
+      "nb": "kart",
+      "lv": "karte (ģeogrāfiska)",
+      "example_nb": "Jeg ser på kartet på telefonen.",
+      "example_lv": "Es skatos kartē telefonā."
+    },
+    {
+      "id": "nb_0244",
+      "category": "Pilsēta un ceļš",
+      "nb": "sentrum",
+      "lv": "centrs",
+      "example_nb": "Bussen tar ti minutter til sentrum.",
+      "example_lv": "Autobuss līdz centram brauc desmit minūtes."
+    },
+    {
+      "id": "nb_0245",
+      "category": "Pilsēta un ceļš",
+      "nb": "bro",
+      "lv": "tilts",
+      "example_nb": "Vi gikk over den gamle broen.",
+      "example_lv": "Mēs pārgājām pāri vecajam tiltam."
+    },
+    {
+      "id": "nb_0246",
+      "category": "Pilsēta un ceļš",
+      "nb": "park",
+      "lv": "parks",
+      "example_nb": "Det er mange benker i parken.",
+      "example_lv": "Parkā ir daudz soliņu."
+    },
+    {
+      "id": "nb_0247",
+      "category": "Pilsēta un ceļš",
+      "nb": "kirke",
+      "lv": "baznīca",
+      "example_nb": "Den hvite kirken ligger på toppen.",
+      "example_lv": "Baltā baznīca atrodas pašā augšā."
+    },
+    {
+      "id": "nb_0248",
+      "category": "Pilsēta un ceļš",
+      "nb": "bibliotek",
+      "lv": "bibliotēka",
+      "example_nb": "Jeg låner lette bøker på biblioteket.",
+      "example_lv": "Bibliotēkā es aizņemos vieglas grāmatas."
+    },
+    {
+      "id": "nb_0249",
+      "category": "Pilsēta un ceļš",
+      "nb": "post",
+      "lv": "pasts",
+      "example_nb": "Jeg må hente en pakke på posten.",
+      "example_lv": "Man pastā jāizņem paciņa."
+    },
+    {
+      "id": "nb_0250",
+      "category": "Pilsēta un ceļš",
+      "nb": "bank",
+      "lv": "banka",
+      "example_nb": "Jeg skal snakke med banken i morgen.",
+      "example_lv": "Rīt es parunāšu ar banku."
+    },
+    {
+      "id": "nb_0251",
+      "category": "Ēdiens un virtuve",
+      "nb": "mat",
+      "lv": "ēdiens / pārtika",
+      "example_nb": "Takk for god mat!",
+      "example_lv": "Paldies par garšīgo ēdienu!"
+    },
+    {
+      "id": "nb_0252",
+      "category": "Ēdiens un virtuve",
+      "nb": "ris",
+      "lv": "rīsi",
+      "example_nb": "Vi spiser fisk med ris og grønnsaker.",
+      "example_lv": "Mēs ēdam zivi ar rīsiem un dārzeņiem."
+    },
+    {
+      "id": "nb_0253",
+      "category": "Ēdiens un virtuve",
+      "nb": "pasta",
+      "lv": "makaroni / pasta",
+      "example_nb": "Barna elsker pasta med ost.",
+      "example_lv": "Bērniem ļoti garšo makaroni ar sieru."
+    },
+    {
+      "id": "nb_0254",
+      "category": "Ēdiens un virtuve",
+      "nb": "kylling",
+      "lv": "vista / vistas gaļa",
+      "example_nb": "I kveld lager vi kylling i ovnen.",
+      "example_lv": "Šovakar mēs cepsim vistu cepeškrāsnī."
+    },
+    {
+      "id": "nb_0255",
+      "category": "Ēdiens un virtuve",
+      "nb": "salat",
+      "lv": "salāti",
+      "example_nb": "Jeg lager en frisk salat til middagen.",
+      "example_lv": "Es pagatavošu svaigus salātus pie vakariņām."
+    },
+    {
+      "id": "nb_0256",
+      "category": "Ēdiens un virtuve",
+      "nb": "tomat",
+      "lv": "tomāts",
+      "example_nb": "Disse tomatene er modne og gode.",
+      "example_lv": "Šie tomāti ir gatavi un garšīgi."
+    },
+    {
+      "id": "nb_0257",
+      "category": "Ēdiens un virtuve",
+      "nb": "agurk",
+      "lv": "gurķis",
+      "example_nb": "Jeg skjærer agurk i tynne skiver.",
+      "example_lv": "Es griežu gurķi plānās šķēlēs."
+    },
+    {
+      "id": "nb_0258",
+      "category": "Ēdiens un virtuve",
+      "nb": "gulrot",
+      "lv": "burkāns",
+      "example_nb": "Gulrøtter er gode i suppen.",
+      "example_lv": "Burkāni ir gardi zupā."
+    },
+    {
+      "id": "nb_0259",
+      "category": "Ēdiens un virtuve",
+      "nb": "løk",
+      "lv": "sīpols",
+      "example_nb": "Vi trenger en løk til sausen.",
+      "example_lv": "Mums mērcei vajag vienu sīpolu."
+    },
+    {
+      "id": "nb_0260",
+      "category": "Ēdiens un virtuve",
+      "nb": "banan",
+      "lv": "banāns",
+      "example_nb": "Jeg spiser en banan til lunsj.",
+      "example_lv": "Pusdienās es ēdu banānu."
+    },
+    {
+      "id": "nb_0261",
+      "category": "Ēdiens un virtuve",
+      "nb": "appelsin",
+      "lv": "apelsīns",
+      "example_nb": "I påsken spiser mange nordmenn appelsin.",
+      "example_lv": "Lieldienās daudzi norvēģi ēd apelsīnus."
+    },
+    {
+      "id": "nb_0262",
+      "category": "Ēdiens un virtuve",
+      "nb": "kake",
+      "lv": "kūka",
+      "example_nb": "Vil du ha et stykke kake til kaffen?",
+      "example_lv": "Vai vēlies gabaliņu kūkas pie kafijas?"
+    },
+    {
+      "id": "nb_0263",
+      "category": "Ēdiens un virtuve",
+      "nb": "juice",
+      "lv": "sula",
+      "example_nb": "Et glass appelsinjuice til frokost er godt.",
+      "example_lv": "Glāze apelsīnu sulas brokastīs ir garšīga."
+    },
+    {
+      "id": "nb_0264",
+      "category": "Ēdiens un virtuve",
+      "nb": "glass",
+      "lv": "glāze / stikls",
+      "example_nb": "Sett et rent glass på bordet.",
+      "example_lv": "Noliec uz galda tīru glāzi."
+    },
+    {
+      "id": "nb_0265",
+      "category": "Ēdiens un virtuve",
+      "nb": "gaffel",
+      "lv": "dakšiņa",
+      "example_nb": "Her er kniv og gaffel til deg.",
+      "example_lv": "Lūk, nazis un dakšiņa tev."
+    },
+    {
+      "id": "nb_0266",
+      "category": "Mājas un istabas",
+      "nb": "stue",
+      "lv": "viesistaba",
+      "example_nb": "Vi sitter i stuen og ser på TV.",
+      "example_lv": "Mēs sēžam viesistabā un skatāmies televizoru."
+    },
+    {
+      "id": "nb_0267",
+      "category": "Mājas un istabas",
+      "nb": "gulv",
+      "lv": "grīda",
+      "example_nb": "Gulvet er varmt på badet.",
+      "example_lv": "Vannas istabā grīda ir silta."
+    },
+    {
+      "id": "nb_0268",
+      "category": "Mājas un istabas",
+      "nb": "vegg",
+      "lv": "siena",
+      "example_nb": "Det henger et fint bilde på veggen.",
+      "example_lv": "Pie sienas karājas skaista bilde."
+    },
+    {
+      "id": "nb_0269",
+      "category": "Mājas un istabas",
+      "nb": "tak",
+      "lv": "jumts / griesti",
+      "example_nb": "Det ligger mye snø på taket.",
+      "example_lv": "Uz jumta ir daudz sniega."
+    },
+    {
+      "id": "nb_0270",
+      "category": "Mājas un istabas",
+      "nb": "trapp",
+      "lv": "kāpnes",
+      "example_nb": "Gå forsiktig ned trappen.",
+      "example_lv": "Ej uzmanīgi lejā pa kāpnēm."
+    },
+    {
+      "id": "nb_0271",
+      "category": "Mājas un istabas",
+      "nb": "skap",
+      "lv": "skapis",
+      "example_nb": "Koppene står i det øverste skapet.",
+      "example_lv": "Tases stāv augšējā skapī."
+    },
+    {
+      "id": "nb_0272",
+      "category": "Mājas un istabas",
+      "nb": "speil",
+      "lv": "spogulis",
+      "example_nb": "Det er et stort speil i gangen.",
+      "example_lv": "Priekšnamā ir liels spogulis."
+    },
+    {
+      "id": "nb_0273",
+      "category": "Mājas un istabas",
+      "nb": "håndkle",
+      "lv": "dvielis",
+      "example_nb": "Her er et rent håndkle til deg.",
+      "example_lv": "Lūk, tev tīrs dvielis."
+    },
+    {
+      "id": "nb_0274",
+      "category": "Mājas un istabas",
+      "nb": "såpe",
+      "lv": "ziepes",
+      "example_nb": "Det står mild såpe ved vasken.",
+      "example_lv": "Pie izlietnes ir maigas ziepes."
+    },
+    {
+      "id": "nb_0275",
+      "category": "Mājas un istabas",
+      "nb": "veske",
+      "lv": "soma / rokassoma",
+      "example_nb": "Lommeboken ligger i vesken min.",
+      "example_lv": "Maciņš ir manā somā."
+    },
+    {
+      "id": "nb_0276",
+      "category": "Mājas un istabas",
+      "nb": "bok",
+      "lv": "grāmata",
+      "example_nb": "Jeg leser en spennende bok nå.",
+      "example_lv": "Tagad es lasu aizraujošu grāmatu."
+    },
+    {
+      "id": "nb_0277",
+      "category": "Mājas un istabas",
+      "nb": "avis",
+      "lv": "avīze",
+      "example_nb": "Han leser avisen hver morgen.",
+      "example_lv": "Viņš katru rītu lasa avīzi."
+    },
+    {
+      "id": "nb_0278",
+      "category": "Laikapstākļi un daba",
+      "nb": "fjord",
+      "lv": "fjords",
+      "example_nb": "Utsikten over fjorden er nydelig.",
+      "example_lv": "Skats uz fjordu ir brīnišķīgs."
+    },
+    {
+      "id": "nb_0279",
+      "category": "Laikapstākļi un daba",
+      "nb": "fjell",
+      "lv": "kalns / kalni",
+      "example_nb": "Det ligger snø på fjellene.",
+      "example_lv": "Kalnos guļ sniegs."
+    },
+    {
+      "id": "nb_0280",
+      "category": "Laikapstākļi un daba",
+      "nb": "sjø",
+      "lv": "jūra",
+      "example_nb": "Det lukter friskt ved sjøen.",
+      "example_lv": "Pie jūras ir svaiga smarža."
+    },
+    {
+      "id": "nb_0281",
+      "category": "Laikapstākļi un daba",
+      "nb": "skog",
+      "lv": "mežs",
+      "example_nb": "Vi liker å plukke bær i skogen.",
+      "example_lv": "Mums patīk mežā lasīt ogas."
+    },
+    {
+      "id": "nb_0282",
+      "category": "Laikapstākļi un daba",
+      "nb": "blomst",
+      "lv": "puķe / zieds",
+      "example_nb": "Tusen takk for de vakre blomstene!",
+      "example_lv": "Liels paldies par skaistajām puķēm!"
+    },
+    {
+      "id": "nb_0283",
+      "category": "Laikapstākļi un daba",
+      "nb": "himmel",
+      "lv": "debesis",
+      "example_nb": "Himmelen er helt blå i dag.",
+      "example_lv": "Šodien debesis ir pilnīgi zilas."
+    },
+    {
+      "id": "nb_0284",
+      "category": "Krāsas",
+      "nb": "hvit",
+      "lv": "balts / balta",
+      "example_nb": "De bor i et hvitt trehus.",
+      "example_lv": "Viņi dzīvo baltā koka mājā."
+    },
+    {
+      "id": "nb_0285",
+      "category": "Krāsas",
+      "nb": "svart",
+      "lv": "melns / melna",
+      "example_nb": "Jeg drikker kaffen min svart.",
+      "example_lv": "Es dzeru melnu kafiju."
+    },
+    {
+      "id": "nb_0286",
+      "category": "Krāsas",
+      "nb": "rød",
+      "lv": "sarkans / sarkana",
+      "example_nb": "Hun har på seg en rød jakke.",
+      "example_lv": "Viņai mugurā ir sarkana jaka."
+    },
+    {
+      "id": "nb_0287",
+      "category": "Krāsas",
+      "nb": "blå",
+      "lv": "zils / zila",
+      "example_nb": "Det norske flagget er rødt, hvitt og blått.",
+      "example_lv": "Norvēģijas karogs ir sarkans, balts un zils."
+    },
+    {
+      "id": "nb_0288",
+      "category": "Krāsas",
+      "nb": "grønn",
+      "lv": "zaļš / zaļa",
+      "example_nb": "Gresset blir grønt om våren.",
+      "example_lv": "Pavasarī zāle kļūst zaļa."
+    },
+    {
+      "id": "nb_0289",
+      "category": "Krāsas",
+      "nb": "gul",
+      "lv": "dzeltens / dzeltena",
+      "example_nb": "Bladene på treet er gule nå.",
+      "example_lv": "Koka lapas tagad ir dzeltenas."
+    },
+    {
+      "id": "nb_0290",
+      "category": "Krāsas",
+      "nb": "grå",
+      "lv": "pelēks / pelēka",
+      "example_nb": "Det er grått vær i dag.",
+      "example_lv": "Šodien ir pelēks laiks."
+    },
+    {
+      "id": "nb_0291",
+      "category": "Ģimene un cilvēki",
+      "nb": "menneske",
+      "lv": "cilvēks",
+      "example_nb": "Hun er et veldig varmt menneske.",
+      "example_lv": "Viņa ir ļoti sirsnīgs cilvēks."
+    },
+    {
+      "id": "nb_0292",
+      "category": "Ģimene un cilvēki",
+      "nb": "søster",
+      "lv": "māsa",
+      "example_nb": "Søsteren min bor i Latvia.",
+      "example_lv": "Mana māsa dzīvo Latvijā."
+    },
+    {
+      "id": "nb_0293",
+      "category": "Ģimene un cilvēki",
+      "nb": "bror",
+      "lv": "brālis",
+      "example_nb": "Broren min ringer hver søndag.",
+      "example_lv": "Mans brālis zvana katru svētdienu."
+    },
+    {
+      "id": "nb_0294",
+      "category": "Ikdiena un saziņa",
+      "nb": "jobb",
+      "lv": "darbs",
+      "example_nb": "Han er på jobb til klokka fire.",
+      "example_lv": "Viņš ir darbā līdz pulksten četriem."
+    },
+    {
+      "id": "nb_0295",
+      "category": "Ikdiena un saziņa",
+      "nb": "skole",
+      "lv": "skola",
+      "example_nb": "Barnebarnet mitt begynner på skolen i høst.",
+      "example_lv": "Mans mazbērns šoruden sāks iet skolā."
+    },
+    {
+      "id": "nb_0296",
+      "category": "Ikdiena un saziņa",
+      "nb": "navn",
+      "lv": "vārds (personas)",
+      "example_nb": "Unnskyld, hva var navnet ditt igjen?",
+      "example_lv": "Atvainojiet, kāds vēlreiz bija jūsu vārds?"
+    },
+    {
+      "id": "nb_0297",
+      "category": "Ikdiena un saziņa",
+      "nb": "adresse",
+      "lv": "adrese",
+      "example_nb": "Her står adressen min på lappen.",
+      "example_lv": "Šeit uz lapiņas ir mana adrese."
+    },
+    {
+      "id": "nb_0298",
+      "category": "Ikdiena un saziņa",
+      "nb": "problem",
+      "lv": "problēma",
+      "example_nb": "Ingen problem, vi fikser det!",
+      "example_lv": "Nekādu problēmu, mēs to nokārtosim!"
+    },
+    {
+      "id": "nb_0299",
+      "category": "Ikdiena un saziņa",
+      "nb": "svar",
+      "lv": "atbilde",
+      "example_nb": "Takk for raskt svar!",
+      "example_lv": "Paldies par ātro atbildi!"
+    },
+    {
+      "id": "nb_0300",
+      "category": "Ikdiena un saziņa",
+      "nb": "spørsmål",
+      "lv": "jautājums",
+      "example_nb": "Jeg har et lite spørsmål til deg.",
+      "example_lv": "Man tev ir neliels jautājums."
+    },
+    {
+      "id": "nb_0301",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "egentlig",
+      "lv": "patiesībā / īstenībā",
+      "example_nb": "Hva mener du egentlig med det?",
+      "example_lv": "Ko tu īstenībā ar to domā?"
+    },
+    {
+      "id": "nb_0302",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "likevel",
+      "lv": "tomēr / tik un tā",
+      "example_nb": "Det regnet, men vi dro ut likevel.",
+      "example_lv": "Lija lietus, bet mēs tik un tā izgājām ārā."
+    },
+    {
+      "id": "nb_0303",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "selv om",
+      "lv": "lai gan / kaut gan",
+      "example_nb": "Hun smilte selv om hun var trøtt.",
+      "example_lv": "Viņa smaidīja, lai gan bija nogurusi."
+    },
+    {
+      "id": "nb_0304",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "forresten",
+      "lv": "starp citu",
+      "example_nb": "Forresten, så du filmen i går kveld?",
+      "example_lv": "Starp citu, vai tu vakar vakarā redzēji filmu?"
+    },
+    {
+      "id": "nb_0305",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "dessverre",
+      "lv": "diemžēl",
+      "example_nb": "Jeg kan dessverre ikke bli med i dag.",
+      "example_lv": "Es diemžēl šodien nevaru pievienoties."
+    },
+    {
+      "id": "nb_0306",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "heldigvis",
+      "lv": "par laimi",
+      "example_nb": "Heldigvis rakk vi det siste toget.",
+      "example_lv": "Par laimi mēs paspējām uz pēdējo vilcienu."
+    },
+    {
+      "id": "nb_0307",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "nettopp",
+      "lv": "tieši / tikko",
+      "example_nb": "Det er nettopp det jeg mener!",
+      "example_lv": "Tieši to es arī domāju!"
+    },
+    {
+      "id": "nb_0308",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "akkurat",
+      "lv": "tikko / tieši",
+      "example_nb": "Jeg kom akkurat inn døren nå.",
+      "example_lv": "Es tikko ienācu pa durvīm."
+    },
+    {
+      "id": "nb_0309",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "plutselig",
+      "lv": "pēkšņi",
+      "example_nb": "Plutselig begynte alle å le.",
+      "example_lv": "Pēkšņi visi sāka smieties."
+    },
+    {
+      "id": "nb_0310",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "nemlig",
+      "lv": "jo / proti",
+      "example_nb": "Han vet det, han var nemlig der.",
+      "example_lv": "Viņš to zina, jo viņš tur bija."
+    },
+    {
+      "id": "nb_0311",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "derfor",
+      "lv": "tāpēc",
+      "example_nb": "Veien var stengt, derfor kom jeg sent.",
+      "example_lv": "Ceļš bija slēgts, tāpēc es atnācu vēlu."
+    },
+    {
+      "id": "nb_0312",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "uansett",
+      "lv": "lai kas arī / jebkurā gadījumā",
+      "example_nb": "Vi finner en løsning uansett hva som skjer.",
+      "example_lv": "Mēs atradīsim risinājumu, lai kas arī notiktu."
+    },
+    {
+      "id": "nb_0313",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "tross alt",
+      "lv": "tomēr / par spīti visam",
+      "example_nb": "Han prøvde tross alt så godt han kunne.",
+      "example_lv": "Viņš taču centās, cik vien labi spēja."
+    },
+    {
+      "id": "nb_0314",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "altså",
+      "lv": "tātad / nu",
+      "example_nb": "Du mener altså at vi bør vente?",
+      "example_lv": "Tu tātad domā, ka mums vajadzētu pagaidīt?"
+    },
+    {
+      "id": "nb_0315",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "tydeligvis",
+      "lv": "acīmredzot",
+      "example_nb": "De har tydeligvis allerede dratt hjem.",
+      "example_lv": "Viņi acīmredzot jau ir devušies mājās."
+    },
+    {
+      "id": "nb_0316",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "sannsynligvis",
+      "lv": "visticamāk / droši vien",
+      "example_nb": "Hun kommer sannsynligvis litt etter fem.",
+      "example_lv": "Viņa visticamāk atnāks mazliet pēc pieciem."
+    },
+    {
+      "id": "nb_0317",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "sikkert",
+      "lv": "droši vien / noteikti",
+      "example_nb": "Det går sikkert helt fint i morgen.",
+      "example_lv": "Rīt viss droši vien būs pilnīgi kārtībā."
+    },
+    {
+      "id": "nb_0318",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "selvfølgelig",
+      "lv": "protams",
+      "example_nb": "Selvfølgelig kan jeg hjelpe deg med det.",
+      "example_lv": "Protams, es varu tev ar to palīdzēt."
+    },
+    {
+      "id": "nb_0319",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "endelig",
+      "lv": "beidzot / galīgs",
+      "example_nb": "Endelig har vi litt fri sammen!",
+      "example_lv": "Beidzot mums kopā ir mazliet brīva laika!"
+    },
+    {
+      "id": "nb_0320",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "allerede",
+      "lv": "jau",
+      "example_nb": "Har du allerede sett den nye episoden?",
+      "example_lv": "Vai tu jau redzēji jauno sēriju?"
+    },
+    {
+      "id": "nb_0321",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "fremdeles",
+      "lv": "joprojām / vēl arvien",
+      "example_nb": "Han bor fremdeles i den samme byen.",
+      "example_lv": "Viņš joprojām dzīvo tajā pašā pilsētā."
+    },
+    {
+      "id": "nb_0322",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "straks",
+      "lv": "tiklīdz / tūlīt",
+      "example_nb": "Jeg ringer deg tilbake straks møtet er over.",
+      "example_lv": "Es tev atzvanīšu, tiklīdz sapulce būs beigusies."
+    },
+    {
+      "id": "nb_0323",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "vanligvis",
+      "lv": "parasti",
+      "example_nb": "Vanligvis ser vi på nyhetene klokka ni.",
+      "example_lv": "Parasti mēs skatāmies ziņas pulksten deviņos."
+    },
+    {
+      "id": "nb_0324",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "sjelden",
+      "lv": "reti",
+      "example_nb": "Det skjer sjelden noe så spennende her.",
+      "example_lv": "Šeit reti notiek kaut kas tik aizraujošs."
+    },
+    {
+      "id": "nb_0325",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "nesten",
+      "lv": "gandrīz",
+      "example_nb": "Jeg glemte nesten å ta med nøklene.",
+      "example_lv": "Es gandrīz aizmirsu paņemt līdzi atslēgas."
+    },
+    {
+      "id": "nb_0326",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "helt",
+      "lv": "pilnībā / varonis",
+      "example_nb": "Jeg er helt enig med deg i det.",
+      "example_lv": "Es pilnībā piekrītu tev šajā jautājumā."
+    },
+    {
+      "id": "nb_0327",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "på grunn av",
+      "lv": "dēļ",
+      "example_nb": "Kampen ble utsatt på grunn av snøstorm.",
+      "example_lv": "Spēle tika atlikta sniegputeņa dēļ."
+    },
+    {
+      "id": "nb_0328",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "i hvert fall",
+      "lv": "jebkurā gadījumā / vismaz",
+      "example_nb": "Vi kan i hvert fall prøve én gang til.",
+      "example_lv": "Mēs vismaz varam pamēģināt vēl vienu reizi."
+    },
+    {
+      "id": "nb_0329",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "så klart",
+      "lv": "protams",
+      "example_nb": "Så klart husker jeg deg!",
+      "example_lv": "Protams, ka es tevi atceros!"
+    },
+    {
+      "id": "nb_0330",
+      "level": "A2-B1",
+      "category": "Sarunas un pārejas",
+      "nb": "imidlertid",
+      "lv": "tomēr / taču",
+      "example_nb": "Planen så enkel ut; det ble imidlertid vanskelig.",
+      "example_lv": "Plāns izskatījās vienkāršs, taču kļuva sarežģīts."
+    },
+    {
+      "id": "nb_0331",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "skjønne",
+      "lv": "saprast",
+      "example_nb": "Jeg skjønner godt hvorfor hun ble sint.",
+      "example_lv": "Es labi saprotu, kāpēc viņa sadusmojās."
+    },
+    {
+      "id": "nb_0332",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "lure på",
+      "lv": "prātot",
+      "example_nb": "Jeg lurer på hvem som vant konkurransen.",
+      "example_lv": "Es prātoju, kurš uzvarēja konkursā."
+    },
+    {
+      "id": "nb_0333",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "finne ut",
+      "lv": "noskaidrot / uzzināt",
+      "example_nb": "Vi må finne ut hva som egentlig skjedde.",
+      "example_lv": "Mums jānoskaidro, kas īstenībā notika."
+    },
+    {
+      "id": "nb_0334",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "bry seg om",
+      "lv": "rūpēties par / interesēties par",
+      "example_nb": "Han bryr seg veldig mye om familien sin.",
+      "example_lv": "Viņam ļoti rūp sava ģimene."
+    },
+    {
+      "id": "nb_0335",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "stole på",
+      "lv": "uzticēties",
+      "example_nb": "Du kan alltid stole på at jeg stiller opp.",
+      "example_lv": "Tu vienmēr vari paļauties uz to, ka es tevi atbalstīšu."
+    },
+    {
+      "id": "nb_0336",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "passe på",
+      "lv": "pieskatīt / uzmanīties",
+      "example_nb": "Kan du passe på vesken min et øyeblikk?",
+      "example_lv": "Vai vari mirkli pieskatīt manu somu?"
+    },
+    {
+      "id": "nb_0337",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "gi opp",
+      "lv": "padoties",
+      "example_nb": "Ikke gi opp, du er nesten i mål!",
+      "example_lv": "Nepadodies, tu jau esi gandrīz pie mērķa!"
+    },
+    {
+      "id": "nb_0338",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "komme an på",
+      "lv": "būt atkarīgam no",
+      "example_nb": "Det kommer an på hvor mye tid vi har.",
+      "example_lv": "Tas ir atkarīgs no tā, cik daudz laika mums ir."
+    },
+    {
+      "id": "nb_0339",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "høres ut",
+      "lv": "izklausīties",
+      "example_nb": "Det høres ut som en veldig god idé.",
+      "example_lv": "Tas izklausās pēc ļoti labas idejas."
+    },
+    {
+      "id": "nb_0340",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "virke",
+      "lv": "šķist / darboties",
+      "example_nb": "Han virker mye roligere i dag enn i går.",
+      "example_lv": "Šodien viņš šķiet daudz mierīgāks nekā vakar."
+    },
+    {
+      "id": "nb_0341",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "bety",
+      "lv": "nozīmēt",
+      "example_nb": "Hva betyr dette uttrykket på norsk?",
+      "example_lv": "Ko šis izteiciens nozīmē norvēģiski?"
+    },
+    {
+      "id": "nb_0342",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "forklare",
+      "lv": "paskaidrot",
+      "example_nb": "Kan du forklare meg hva som foregår?",
+      "example_lv": "Vai vari man paskaidrot, kas notiek?"
+    },
+    {
+      "id": "nb_0343",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "bestemme seg",
+      "lv": "izlemt",
+      "example_nb": "Jeg klarer ikke å bestemme meg for hvilken film vi skal se.",
+      "example_lv": "Es nevaru izlemt, kuru filmu mums skatīties."
+    },
+    {
+      "id": "nb_0344",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "oppleve",
+      "lv": "piedzīvot / pieredzēt",
+      "example_nb": "Vi opplevde mye fint på turen nordover.",
+      "example_lv": "Ceļojumā uz ziemeļiem mēs piedzīvojām daudz jauka."
+    },
+    {
+      "id": "nb_0345",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "savne",
+      "lv": "ilgoties pēc / pietrūkt",
+      "example_nb": "Jeg savner deg når du er bortreist.",
+      "example_lv": "Man tevis pietrūkst, kad tu esi prom ceļojumā."
+    },
+    {
+      "id": "nb_0346",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "angre",
+      "lv": "nožēlot",
+      "example_nb": "Han angrer på at han sa noe så dumt.",
+      "example_lv": "Viņš nožēlo, ka pateica ko tik muļķīgu."
+    },
+    {
+      "id": "nb_0347",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "klare",
+      "lv": "spēt / tikt galā",
+      "example_nb": "Tror du at vi klarer å fikse dette selv?",
+      "example_lv": "Vai tu domā, ka mēs paši spēsim to salabot?"
+    },
+    {
+      "id": "nb_0348",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "lykkes",
+      "lv": "izdoties / gūt panākumus",
+      "example_nb": "Til slutt lyktes hun med å åpne egen kafé.",
+      "example_lv": "Beigās viņai izdevās atvērt savu kafejnīcu."
+    },
+    {
+      "id": "nb_0349",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "slippe",
+      "lv": "nebūt jādara / palaist vaļā",
+      "example_nb": "I dag slipper vi å stå i kø.",
+      "example_lv": "Šodien mums nav jāstāv rindā."
+    },
+    {
+      "id": "nb_0350",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "unngå",
+      "lv": "izvairīties no",
+      "example_nb": "Jeg prøver å unngå unødvendig stress.",
+      "example_lv": "Es cenšos izvairīties no lieka stresa."
+    },
+    {
+      "id": "nb_0351",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "overraske",
+      "lv": "pārsteigt",
+      "example_nb": "Svaret hennes overrasket alle i rommet.",
+      "example_lv": "Viņas atbilde pārsteidza visus istabā."
+    },
+    {
+      "id": "nb_0352",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "love",
+      "lv": "apsolīt",
+      "example_nb": "Jeg lover å gi deg beskjed med en gang.",
+      "example_lv": "Es apsolu tev paziņot uzreiz."
+    },
+    {
+      "id": "nb_0353",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "håpe",
+      "lv": "cerēt",
+      "example_nb": "Jeg håper at alt ordner seg for dem.",
+      "example_lv": "Es ceru, ka viņiem viss nokārtosies."
+    },
+    {
+      "id": "nb_0354",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "ønske",
+      "lv": "vēlēties",
+      "example_nb": "Hva ønsker du deg til bursdagen din?",
+      "example_lv": "Ko tu vēlies savā dzimšanas dienā?"
+    },
+    {
+      "id": "nb_0355",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "glede seg",
+      "lv": "priecāties (gaidot)",
+      "example_nb": "Jeg gleder meg veldig til å se deg igjen!",
+      "example_lv": "Es ļoti gaidu, kad atkal tevi satikšu!"
+    },
+    {
+      "id": "nb_0356",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "grue seg",
+      "lv": "uztraukties (pirms kāda notikuma)",
+      "example_nb": "Han gruer seg litt til jobbintervjuet i morgen.",
+      "example_lv": "Viņš mazliet uztraucas pirms rītdienas darba intervijas."
+    },
+    {
+      "id": "nb_0357",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "krangle",
+      "lv": "strīdēties",
+      "example_nb": "De kranglet om hvem som hadde skylden.",
+      "example_lv": "Viņi strīdējās par to, kurš bija vainīgs."
+    },
+    {
+      "id": "nb_0358",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "tilgi",
+      "lv": "piedot",
+      "example_nb": "Det er ikke alltid lett å tilgi en løgn.",
+      "example_lv": "Ne vienmēr ir viegli piedot melus."
+    },
+    {
+      "id": "nb_0359",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "innse",
+      "lv": "apjaust / saprast",
+      "example_nb": "Hun innså plutselig at hun hadde tatt feil.",
+      "example_lv": "Viņa pēkšņi apjauta, ka bija kļūdījusies."
+    },
+    {
+      "id": "nb_0360",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "merke",
+      "lv": "pamanīt / sajust",
+      "example_nb": "Jeg merket med en gang at noe var galt.",
+      "example_lv": "Es uzreiz pamanīju, ka kaut kas nav kārtībā."
+    },
+    {
+      "id": "nb_0361",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "kjenne igjen",
+      "lv": "pazīt / atpazīt",
+      "example_nb": "Jeg kjente deg nesten ikke igjen med ny frisyre!",
+      "example_lv": "Ar jauno frizūru es tevi gandrīz neatpazinu!"
+    },
+    {
+      "id": "nb_0362",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "følge med",
+      "lv": "sekot līdzi",
+      "example_nb": "Følger du med på den nye serien på NRK?",
+      "example_lv": "Vai tu seko līdzi jaunajam seriālam NRK kanālā?"
+    },
+    {
+      "id": "nb_0363",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "bli enig",
+      "lv": "vienoties / nonākt pie vienprātības",
+      "example_nb": "Til slutt ble vi enige om planen.",
+      "example_lv": "Beigās mēs vienojāmies par plānu."
+    },
+    {
+      "id": "nb_0364",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "sette pris på",
+      "lv": "novērtēt",
+      "example_nb": "Jeg setter stor pris på hjelpen din.",
+      "example_lv": "Es ļoti novērtēju tavu palīdzību."
+    },
+    {
+      "id": "nb_0365",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "bli vant til",
+      "lv": "pierast pie",
+      "example_nb": "Man blir fort vant til det norske været.",
+      "example_lv": "Pie Norvēģijas laikapstākļiem ātri pierod."
+    },
+    {
+      "id": "nb_0366",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "late som",
+      "lv": "izlikties",
+      "example_nb": "Han bare lot som om han ikke hørte meg.",
+      "example_lv": "Viņš vienkārši izlikās, ka mani nedzird."
+    },
+    {
+      "id": "nb_0367",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "nekte",
+      "lv": "atteikties / noliegt",
+      "example_nb": "Han nektet å svare på spørsmålet.",
+      "example_lv": "Viņš atteicās atbildēt uz jautājumu."
+    },
+    {
+      "id": "nb_0368",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "innrømme",
+      "lv": "atzīt / atzīties",
+      "example_nb": "Jeg må innrømme at jeg ble litt overrasket.",
+      "example_lv": "Man jāatzīst, ka es biju mazliet pārsteigta."
+    },
+    {
+      "id": "nb_0369",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "fortjene",
+      "lv": "pelnīt / būt pelnījušam",
+      "example_nb": "Du fortjener virkelig en god pause nå.",
+      "example_lv": "Tu tiešām esi pelnījusi labu atpūtu tagad."
+    },
+    {
+      "id": "nb_0370",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "overtale",
+      "lv": "pārliecināt / pierunāt",
+      "example_nb": "Hun klarte å overtale ham til å bli med.",
+      "example_lv": "Viņai izdevās viņu pierunāt nākt līdzi."
+    },
+    {
+      "id": "nb_0371",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "endre",
+      "lv": "mainīt",
+      "example_nb": "Man kan alltid endre mening senere.",
+      "example_lv": "Viedokli vienmēr var mainīt vēlāk."
+    },
+    {
+      "id": "nb_0372",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "fortsette",
+      "lv": "turpināt",
+      "example_nb": "Vi fortsetter samtalen etter middag.",
+      "example_lv": "Mēs turpināsim sarunu pēc vakariņām."
+    },
+    {
+      "id": "nb_0373",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "velge",
+      "lv": "izvēlēties",
+      "example_nb": "Det er vanskelig å velge mellom disse to.",
+      "example_lv": "Ir grūti izvēlēties starp šiem abiem."
+    },
+    {
+      "id": "nb_0374",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "passe",
+      "lv": "derēt / pieskatīt",
+      "example_nb": "Passer det at jeg kommer klokka seks?",
+      "example_lv": "Vai tev der, ja es atnākšu pulksten sešos?"
+    },
+    {
+      "id": "nb_0375",
+      "level": "A2-B1",
+      "category": "Ikdienas un TV darbības",
+      "nb": "ta feil",
+      "lv": "kļūdīties",
+      "example_nb": "Alle kan ta feil av og til.",
+      "example_lv": "Ikviens reizēm var kļūdīties."
+    },
+    {
+      "id": "nb_0376",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "flau",
+      "lv": "samulsis / neērti",
+      "example_nb": "Jeg ble så flau da jeg glemte navnet hans.",
+      "example_lv": "Es tā samulsu, kad aizmirsu viņa vārdu."
+    },
+    {
+      "id": "nb_0377",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "stolt",
+      "lv": "lepns",
+      "example_nb": "Foreldrene hennes var veldig stolte av henne.",
+      "example_lv": "Viņas vecāki bija ļoti lepni par viņu."
+    },
+    {
+      "id": "nb_0378",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "bekymret",
+      "lv": "uztraucies / noraizējies",
+      "example_nb": "Ikke vær bekymret, alt kommer til å gå bra.",
+      "example_lv": "Neuztraucies, viss būs kārtībā."
+    },
+    {
+      "id": "nb_0379",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "skuffet",
+      "lv": "vīlies",
+      "example_nb": "Han ble skuffet da konserten ble avlyst.",
+      "example_lv": "Viņš bija vīlies, kad koncerts tika atcelts."
+    },
+    {
+      "id": "nb_0380",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "lettet",
+      "lv": "sajutis atvieglojumu",
+      "example_nb": "Jeg ble så lettet da telefonen endelig ringte.",
+      "example_lv": "Man kļuva tik viegli ap sirdi, kad telefons beidzot iezvanījās."
+    },
+    {
+      "id": "nb_0381",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "nysgjerrig",
+      "lv": "ziņkārīgs",
+      "example_nb": "Nå ble jeg skikkelig nysgjerrig på hva som skjedde!",
+      "example_lv": "Tagad es kļuvu patiešām ziņkārīga par to, kas notika!"
+    },
+    {
+      "id": "nb_0382",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "irriterende",
+      "lv": "kaitinošs",
+      "example_nb": "Det er så irriterende når nettet er tregt.",
+      "example_lv": "Ir tik kaitinoši, kad internets ir lēns."
+    },
+    {
+      "id": "nb_0383",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "pinlig",
+      "lv": "neveikls / apkaunojošs",
+      "example_nb": "Det ble en ganske pinlig stillhet i rommet.",
+      "example_lv": "Istabā iestājās diezgan neveikls klusums."
+    },
+    {
+      "id": "nb_0384",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "rar",
+      "lv": "dīvains / savāds",
+      "example_nb": "Det var en litt rar følelse å komme tilbake.",
+      "example_lv": "Bija mazliet dīvaina sajūta atgriezties."
+    },
+    {
+      "id": "nb_0385",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "utrolig",
+      "lv": "neticams",
+      "example_nb": "Det er helt utrolig hvor fort tiden går.",
+      "example_lv": "Ir pilnīgi neticami, cik ātri skrien laiks."
+    },
+    {
+      "id": "nb_0386",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "ærlig",
+      "lv": "godīgs",
+      "example_nb": "Takk for at du er helt ærlig med meg.",
+      "example_lv": "Paldies, ka esi ar mani pilnīgi godīga."
+    },
+    {
+      "id": "nb_0387",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "modig",
+      "lv": "drosmīgs",
+      "example_nb": "Det var modig av henne å si ifra.",
+      "example_lv": "Tas bija drosmīgi no viņas puses pateikt savu viedokli."
+    },
+    {
+      "id": "nb_0388",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "tålmodig",
+      "lv": "pacietīgs",
+      "example_nb": "Man må være tålmodig når man lærer et nytt språk.",
+      "example_lv": "Mācoties jaunu valodu, jābūt pacietīgam."
+    },
+    {
+      "id": "nb_0389",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "stresset",
+      "lv": "saspringts / satraukts",
+      "example_nb": "Jeg blir alltid litt stresset før en flyreise.",
+      "example_lv": "Pirms lidojuma es vienmēr esmu mazliet saspringta."
+    },
+    {
+      "id": "nb_0390",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "fornøyd",
+      "lv": "apmierināts",
+      "example_nb": "Er du fornøyd med det nye stedet?",
+      "example_lv": "Vai esi apmierināta ar jauno vietu?"
+    },
+    {
+      "id": "nb_0391",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "takknemlig",
+      "lv": "pateicīgs",
+      "example_nb": "Jeg er veldig takknemlig for alt du gjør.",
+      "example_lv": "Es esmu ļoti pateicīga par visu, ko tu dari."
+    },
+    {
+      "id": "nb_0392",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "sjalu",
+      "lv": "greizsirdīgs",
+      "example_nb": "Han ble litt sjalu da de snakket lenge sammen.",
+      "example_lv": "Viņš kļuva mazliet greizsirdīgs, kad viņi ilgi runājās."
+    },
+    {
+      "id": "nb_0393",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "ensom",
+      "lv": "vientuļš",
+      "example_nb": "Det kan føles ensomt å flytte til et nytt land.",
+      "example_lv": "Pārcelšanās uz jaunu valsti var likt justies vientuļai."
+    },
+    {
+      "id": "nb_0394",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "sint",
+      "lv": "dusmīgs",
+      "example_nb": "Er du fortsatt sint på meg?",
+      "example_lv": "Vai tu vēl joprojām esi dusmīga uz mani?"
+    },
+    {
+      "id": "nb_0395",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "redd",
+      "lv": "baidīties / nobijies",
+      "example_nb": "Jeg er ikke redd for mørket lenger.",
+      "example_lv": "Es vairs nebaidos no tumsas."
+    },
+    {
+      "id": "nb_0396",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "alvorlig",
+      "lv": "nopietns",
+      "example_nb": "Vi må ha en alvorlig prat i kveld.",
+      "example_lv": "Šovakar mums vajag nopietni parunāt."
+    },
+    {
+      "id": "nb_0397",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "hyggelig",
+      "lv": "jauks / patīkams",
+      "example_nb": "Det var kjempehyggelig å møte deg!",
+      "example_lv": "Bija ļoti patīkami tevi satikt!"
+    },
+    {
+      "id": "nb_0398",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "morsom",
+      "lv": "smieklīgs / jautrs",
+      "example_nb": "Den serien er faktisk veldig morsom.",
+      "example_lv": "Tas seriāls patiesībā ir ļoti smieklīgs."
+    },
+    {
+      "id": "nb_0399",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "kjedelig",
+      "lv": "žēl / garlaicīgs",
+      "example_nb": "Så kjedelig at du mistet toget!",
+      "example_lv": "Cik žēl, ka tu nokavēji vilcienu!"
+    },
+    {
+      "id": "nb_0400",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "spennende",
+      "lv": "aizraujošs",
+      "example_nb": "Slutten på episoden var kjempespennende!",
+      "example_lv": "Sērijas beigas bija ļoti aizraujošas!"
+    },
+    {
+      "id": "nb_0401",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "vanskelig",
+      "lv": "grūts / sarežģīts",
+      "example_nb": "Det var et vanskelig valg å ta.",
+      "example_lv": "Tā bija grūta izvēle."
+    },
+    {
+      "id": "nb_0402",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "enkel",
+      "lv": "vienkāršs",
+      "example_nb": "Løsningen var enklere enn vi trodde.",
+      "example_lv": "Risinājums bija vienkāršāks, nekā mēs domājām."
+    },
+    {
+      "id": "nb_0403",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "viktig",
+      "lv": "svarīgs",
+      "example_nb": "Det er viktig å ta vare på helsen.",
+      "example_lv": "Ir svarīgi rūpēties par veselību."
+    },
+    {
+      "id": "nb_0404",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "sikker",
+      "lv": "pārliecināts / drošs",
+      "example_nb": "Jeg er helt sikker på at jeg la den her.",
+      "example_lv": "Es esmu pilnīgi pārliecināta, ka noliku to šeit."
+    },
+    {
+      "id": "nb_0405",
+      "level": "A2-B1",
+      "category": "Emocijas un raksturs",
+      "nb": "rettferdig",
+      "lv": "taisnīgs",
+      "example_nb": "Det føles ikke helt rettferdig.",
+      "example_lv": "Tas neliekas pilnīgi taisnīgi."
+    },
+    {
+      "id": "nb_0406",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "samtale",
+      "lv": "saruna",
+      "example_nb": "Vi hadde en lang og god samtale over kaffe.",
+      "example_lv": "Pie kafijas mums bija gara un laba saruna."
+    },
+    {
+      "id": "nb_0407",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "mening",
+      "lv": "viedoklis / jēga",
+      "example_nb": "Hva er din mening om denne saken?",
+      "example_lv": "Kāds ir tavs viedoklis par šo jautājumu?"
+    },
+    {
+      "id": "nb_0408",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "grunn",
+      "lv": "iemesls / pamats",
+      "example_nb": "Det må være en god grunn til at han dro.",
+      "example_lv": "Tam noteikti ir labs iemesls, kāpēc viņš aizbrauca."
+    },
+    {
+      "id": "nb_0409",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "sjanse",
+      "lv": "iespēja / izredze",
+      "example_nb": "Gi meg én sjanse til å vise hva jeg kan.",
+      "example_lv": "Dod man vienu iespēju parādīt, ko es protu."
+    },
+    {
+      "id": "nb_0410",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "valg",
+      "lv": "izvēle / vēlēšanas",
+      "example_nb": "Jeg hadde egentlig ikke noe annet valg.",
+      "example_lv": "Man patiesībā nebija citas izvēles."
+    },
+    {
+      "id": "nb_0411",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "forskjell",
+      "lv": "atšķirība",
+      "example_nb": "Det er stor forskjell på disse to ordene.",
+      "example_lv": "Starp šiem diviem vārdiem ir liela atšķirība."
+    },
+    {
+      "id": "nb_0412",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "forhold",
+      "lv": "attiecības / apstākļi",
+      "example_nb": "De har hatt et nært forhold i mange år.",
+      "example_lv": "Viņiem jau daudzus gadus ir tuvas attiecības."
+    },
+    {
+      "id": "nb_0413",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "tillit",
+      "lv": "uzticība",
+      "example_nb": "Tillit tar lang tid å bygge opp.",
+      "example_lv": "Uzticības veidošana prasa ilgu laiku."
+    },
+    {
+      "id": "nb_0414",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "hemmelighet",
+      "lv": "noslēpums",
+      "example_nb": "Kan du holde på en liten hemmelighet?",
+      "example_lv": "Vai tu vari paturēt nelielu noslēpumu?"
+    },
+    {
+      "id": "nb_0415",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "løgn",
+      "lv": "meli",
+      "example_nb": "Hele historien viste seg å være en løgn.",
+      "example_lv": "Viss stāsts izrādījās meli."
+    },
+    {
+      "id": "nb_0416",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "sannhet",
+      "lv": "patiesība",
+      "example_nb": "Det er alltid best å si sannheten.",
+      "example_lv": "Vienmēr ir vislabāk pateikt patiesību."
+    },
+    {
+      "id": "nb_0417",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "nyheter",
+      "lv": "ziņas",
+      "example_nb": "Jeg pleier å høre på nyheter om morgenen.",
+      "example_lv": "No rītiem es parasti klausos ziņas."
+    },
+    {
+      "id": "nb_0418",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "samfunn",
+      "lv": "sabiedrība",
+      "example_nb": "Vi lever i et ganske åpent samfunn.",
+      "example_lv": "Mēs dzīvojam diezgan atvērtā sabiedrībā."
+    },
+    {
+      "id": "nb_0419",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "fremtid",
+      "lv": "nākotne",
+      "example_nb": "Hun ser lyst på fremtiden.",
+      "example_lv": "Viņa ar optimismu raugās nākotnē."
+    },
+    {
+      "id": "nb_0420",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "erfaring",
+      "lv": "pieredze",
+      "example_nb": "Han har mye erfaring med denne typen arbeid.",
+      "example_lv": "Viņam ir liela pieredze šāda veida darbā."
+    },
+    {
+      "id": "nb_0421",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "følelse",
+      "lv": "sajūta / jūtas",
+      "example_nb": "Jeg har en god følelse for i dag.",
+      "example_lv": "Man ir laba sajūta par šodienu."
+    },
+    {
+      "id": "nb_0422",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "avtale",
+      "lv": "tikšanās / vienošanās",
+      "example_nb": "Vi har en avtale på kaféen klokka tre.",
+      "example_lv": "Mums ir sarunāta tikšanās kafejnīcā pulksten trijos."
+    },
+    {
+      "id": "nb_0423",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "beskjed",
+      "lv": "ziņa / paziņojums",
+      "example_nb": "Send meg en beskjed når du har kommet frem.",
+      "example_lv": "Atsūti man ziņu, kad nokļūsi galamērķī."
+    },
+    {
+      "id": "nb_0424",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "utfordring",
+      "lv": "izaicinājums",
+      "example_nb": "Det er en spennende utfordring å prøve noe nytt.",
+      "example_lv": "Mēģināt ko jaunu ir aizraujošs izaicinājums."
+    },
+    {
+      "id": "nb_0425",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "løsning",
+      "lv": "risinājums",
+      "example_nb": "Sammen fant de en smart løsning.",
+      "example_lv": "Kopā viņi atrada gudru risinājumu."
+    },
+    {
+      "id": "nb_0426",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "mulighet",
+      "lv": "iespēja",
+      "example_nb": "Dette er en flott mulighet til å øve norsk.",
+      "example_lv": "Šī ir lieliska iespēja patrenēt norvēģu valodu."
+    },
+    {
+      "id": "nb_0427",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "ansvar",
+      "lv": "atbildība",
+      "example_nb": "Alle har ansvar for å bidra litt.",
+      "example_lv": "Katram ir atbildība mazliet dot ieguldījumu."
+    },
+    {
+      "id": "nb_0428",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "rykte",
+      "lv": "baumas / reputācija",
+      "example_nb": "Ikke tro på alle rykter du hører.",
+      "example_lv": "Netici visām baumām, ko dzirdi."
+    },
+    {
+      "id": "nb_0429",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "bevis",
+      "lv": "pierādījums",
+      "example_nb": "Politiet fant ingen sikre bevis i saken.",
+      "example_lv": "Policija šajā lietā neatrada pārliecinošus pierādījumus."
+    },
+    {
+      "id": "nb_0430",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "feil",
+      "lv": "kļūda / nepareizs",
+      "example_nb": "Det skjedde en liten feil med bestillingen.",
+      "example_lv": "Ar pasūtījumu gadījās maza kļūda."
+    },
+    {
+      "id": "nb_0431",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "plan",
+      "lv": "plāns",
+      "example_nb": "Har du noen planer for helgen?",
+      "example_lv": "Vai tev ir kādi plāni nedēļas nogalei?"
+    },
+    {
+      "id": "nb_0432",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "mål",
+      "lv": "mērķis / mērs",
+      "example_nb": "Målet mitt er å forstå norsk TV uten tekst.",
+      "example_lv": "Mans mērķis ir saprast norvēģu TV bez subtitriem."
+    },
+    {
+      "id": "nb_0433",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "resultat",
+      "lv": "rezultāts",
+      "example_nb": "Vi venter spent på resultatet av testen.",
+      "example_lv": "Mēs ar nepacietību gaidām testa rezultātu."
+    },
+    {
+      "id": "nb_0434",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "situasjon",
+      "lv": "situācija",
+      "example_nb": "Det var en ganske uvanlig situasjon.",
+      "example_lv": "Tā bija diezgan neparasta situācija."
+    },
+    {
+      "id": "nb_0435",
+      "level": "A2-B1",
+      "category": "Dzīve, ziņas un attiecības",
+      "nb": "virkelighet",
+      "lv": "realitāte / īstenība",
+      "example_nb": "I virkeligheten var alt mye enklere.",
+      "example_lv": "Īstenībā viss bija daudz vienkāršāk."
+    },
+    {
+      "id": "nb_0436",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "det går bra",
+      "lv": "viss kārtībā / būs labi",
+      "example_nb": "Ikke tenk på det, det går bra!",
+      "example_lv": "Nedomā par to, viss ir kārtībā!"
+    },
+    {
+      "id": "nb_0437",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "hva skjer?",
+      "lv": "kas notiek?",
+      "example_nb": "Hei, hva skjer i kveld?",
+      "example_lv": "Čau, kas šovakar notiek?"
+    },
+    {
+      "id": "nb_0438",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "ta det med ro",
+      "lv": "nesteidzies / mierīgi",
+      "example_nb": "Ta det med ro, vi har god tid.",
+      "example_lv": "Nesteidzies, mums ir pietiekami daudz laika."
+    },
+    {
+      "id": "nb_0439",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "det gir mening",
+      "lv": "tam ir jēga / tas ir loģiski",
+      "example_nb": "Når du sier det slik, gir det mening.",
+      "example_lv": "Kad tu to pasaki tā, tam ir jēga."
+    },
+    {
+      "id": "nb_0440",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "det stemmer",
+      "lv": "tā ir / pareizi",
+      "example_nb": "Ja, det stemmer at jeg bor i Bergen.",
+      "example_lv": "Jā, tā ir, es dzīvoju Bergenā."
+    },
+    {
+      "id": "nb_0441",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "det er synd",
+      "lv": "žēl",
+      "example_nb": "Det er synd at du ikke kunne komme.",
+      "example_lv": "Žēl, ka tu nevarēji atnākt."
+    },
+    {
+      "id": "nb_0442",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "ingen årsak",
+      "lv": "nav par ko",
+      "example_nb": "Tusen takk for hjelpen! — Ingen årsak.",
+      "example_lv": "Liels paldies par palīdzību! — Nav par ko."
+    },
+    {
+      "id": "nb_0443",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "det gjør ikke noe",
+      "lv": "nekas / tas nekas",
+      "example_nb": "Beklager at jeg er sen! — Det gjør ikke noe.",
+      "example_lv": "Atvaino, ka kavēju! — Tas nekas."
+    },
+    {
+      "id": "nb_0444",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "er du sikker?",
+      "lv": "vai esi pārliecināts / pārliecināta?",
+      "example_nb": "Er du sikker på at døren er låst?",
+      "example_lv": "Vai esi pārliecināts, ka durvis ir aizslēgtas?"
+    },
+    {
+      "id": "nb_0445",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "jeg aner ikke",
+      "lv": "man nav ne jausmas",
+      "example_nb": "Hvor la jeg brillene? Jeg aner ikke.",
+      "example_lv": "Kur es noliku brilles? Man nav ne jausmas."
+    },
+    {
+      "id": "nb_0446",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "på en måte",
+      "lv": "savā ziņā / kaut kādā veidā",
+      "example_nb": "På en måte har begge parter litt rett.",
+      "example_lv": "Savā ziņā abām pusēm ir mazliet taisnība."
+    },
+    {
+      "id": "nb_0447",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "til slutt",
+      "lv": "beigās / galu galā",
+      "example_nb": "Til slutt klarte de å finne veien hjem.",
+      "example_lv": "Beigās viņiem izdevās atrast ceļu mājās."
+    },
+    {
+      "id": "nb_0448",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "med en gang",
+      "lv": "uzreiz / tūlīt pat",
+      "example_nb": "Jeg skal lese meldingen med en gang.",
+      "example_lv": "Es izlasīšu ziņu uzreiz."
+    },
+    {
+      "id": "nb_0449",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "av og til",
+      "lv": "reizēm / laiku pa laikam",
+      "example_nb": "Av og til er det deilig å bare slappe av.",
+      "example_lv": "Reizēm ir patīkami vienkārši atpūsties."
+    },
+    {
+      "id": "nb_0450",
+      "level": "A2-B1",
+      "category": "Sarunvalodas frāzes",
+      "nb": "i alle fall",
+      "lv": "katrā ziņā / vismaz",
+      "example_nb": "Vi sees i alle fall på lørdag!",
+      "example_lv": "Katrā ziņā tiksimies sestdien!"
+    }
   ]
 }

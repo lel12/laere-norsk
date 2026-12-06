@@ -22,6 +22,37 @@
   ];
   const SURVIVAL_SET = new Set(SURVIVAL_ORDER);
 
+  function isPack3Word(word) {
+    if (!word) return false;
+    if (word.level === "A2-B1") return true;
+    if (typeof word.id === "string" && /^nb_\d{4}$/.test(word.id)) {
+      return parseInt(word.id.slice(3), 10) >= 301;
+    }
+    return false;
+  }
+
+  /** Weave unseen Pack 3 (spoken/TV A2-B1) and A1 pools at a calm 2:1 ratio with graceful exhaustion fallback. */
+  function mixFreshPools(freshP3, freshA1, hasAnyProgress) {
+    const p3 = freshP3.slice();
+    const a1 = freshA1.slice();
+    const out = [];
+
+    // Brand-new learner with zero progress starts gently with survival basics (nb_0001..nb_0010)
+    if (!hasAnyProgress) {
+      while (a1.length > 0 && SURVIVAL_SET.has(a1[0].word.id)) {
+        out.push(a1.shift());
+      }
+    }
+
+    // After survival opening (or immediately once learner has any progress), mix 2 Pack 3 + 1 A1
+    while (p3.length > 0 || a1.length > 0) {
+      if (p3.length > 0) out.push(p3.shift());
+      if (p3.length > 0) out.push(p3.shift());
+      if (a1.length > 0) out.push(a1.shift());
+    }
+    return out;
+  }
+
   function localDayKey(nowMs) {
     const d = new Date(nowMs);
     const y = d.getFullYear();
@@ -250,8 +281,18 @@
     dueHard.sort((a, b) => a.sortKey - b.sortKey);
     dueKnown.sort((a, b) => a.sortKey - b.sortKey);
 
-    // Mix unseen words round-robin across topics (keeping core survival basics early!)
-    const fresh = interleaveFreshByCategory(freshRaw, seed);
+    // Mix unseen words round-robin across topics, routing 2 of every 3 new slots to Pack 3 (spoken/TV A2-B1)
+    // once the learner has any progress (never touching hard/due review slots or rewriting progress!).
+    const hasAnyProgress = Object.keys(progressMap || {}).length > 0;
+    const freshP3Raw = [];
+    const freshA1Raw = [];
+    for (const it of freshRaw) {
+      if (isPack3Word(it.word)) freshP3Raw.push(it);
+      else freshA1Raw.push(it);
+    }
+    const freshP3 = interleaveFreshByCategory(freshP3Raw, (seed ^ 0x9E3779B9) >>> 0);
+    const freshA1 = interleaveFreshByCategory(freshA1Raw, seed);
+    const fresh = mixFreshPools(freshP3, freshA1, hasAnyProgress);
 
     const pickHard = dueHard.splice(0, slots.hard);
     const pickRev = dueKnown.splice(0, slots.review);
@@ -290,6 +331,7 @@
     LADDER,
     DAY_MS,
     SURVIVAL_ORDER,
+    isPack3Word,
     localDayKey,
     normalizeRecord,
     rateWord,
