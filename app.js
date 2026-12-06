@@ -8,7 +8,7 @@
  */
 (() => {
   const S = window.LaereScheduler;
-  const APP_VERSION = "1.2.7";
+  const APP_VERSION = "1.3.0";
   const AUDIO_CACHE_NAME = "laere-norsk-audio-v1";
   const SS_SW_RELOAD_KEY = "laere_norsk_sw_reload_ts_v1";
   const SS_SITTING_KEY = "laere_norsk_sitting_v1";

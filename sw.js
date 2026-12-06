@@ -8,7 +8,7 @@
  */
 const APP_CACHE_PREFIX = "laere-norsk-app-";
 const LEGACY_CACHE_PREFIX = "laere-norsk-v";
-const APP_CACHE = "laere-norsk-app-v1.2.7";
+const APP_CACHE = "laere-norsk-app-v1.3.0";
 const AUDIO_CACHE = "laere-norsk-audio-v1";
 
 const CORE_ASSETS = [
